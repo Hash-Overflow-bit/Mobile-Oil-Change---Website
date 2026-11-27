@@ -1,0 +1,203 @@
+@import "tailwindcss";
+
+/* ---------- Brand tokens (pulled from the logo) ---------- */
+@theme {
+  --color-navy-950: #061430;
+  --color-navy-900: #0a1f44;
+  --color-navy-800: #123a7a;
+  --color-royal-600: #1f5bc4;
+  --color-royal-500: #2f6fd6;
+  --color-sky-400: #4a90e2;
+  --color-sky-200: #bfe0ff;
+  --color-silver-300: #c9d1dc;
+  --color-silver-100: #eef1f5;
+  --color-ink: #0e1726;
+  --color-muted: #5b6678;
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+}
+
+/* In-page links land below the 80px sticky header */
+html {
+  scroll-padding-top: 5rem;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+body {
+  background: #ffffff;
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+}
+
+/* ---------- Motion: transform/opacity/background-position only (cheap for the GPU) ---------- */
+
+/* Moving blue gradient for accent words */
+.text-gradient-blue {
+  background: linear-gradient(
+    100deg,
+    var(--color-navy-800) 0%,
+    var(--color-royal-500) 30%,
+    var(--color-sky-400) 50%,
+    var(--color-royal-500) 70%,
+    var(--color-navy-800) 100%
+  );
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: gradient-pan 7s ease-in-out infinite alternate;
+}
+@keyframes gradient-pan {
+  from { background-position: 0% 50%; }
+  to { background-position: 100% 50%; }
+}
+
+/* Light version of the moving gradient, for accent words on dark backgrounds */
+.text-gradient-light {
+  background: linear-gradient(100deg, var(--color-sky-200) 0%, var(--color-sky-400) 35%, #ffffff 55%, var(--color-sky-400) 75%, var(--color-sky-200) 100%);
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: gradient-pan 7s ease-in-out infinite alternate;
+}
+
+/* Note: no entrance (fade/slide-in) animations above the fold. They replay on every
+   refresh and make content vanish and jump. Use them only for sections further down the page. */
+
+/* Light sweep across buttons on hover */
+.btn-shine { position: relative; overflow: hidden; isolation: isolate; }
+.btn-shine::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(110deg, transparent 30%, rgb(255 255 255 / 0.28) 50%, transparent 70%);
+  transform: translateX(-120%);
+  transition: transform 0.7s ease;
+}
+.btn-shine:hover::after { transform: translateX(120%); }
+
+/* Nav link underline */
+.nav-link { position: relative; }
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -6px;
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--color-royal-500), var(--color-sky-400));
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s ease;
+}
+.nav-link:hover::after,
+.nav-link.is-active::after { transform: scaleX(1); }
+
+
+/* ---------- Service-area map (Leaflet) ---------- */
+.leaflet-container { font-family: var(--font-sans); }
+.leaflet-popup-content { margin: 10px 14px; font-size: 13px; line-height: 1.45; color: var(--color-navy-900); }
+.leaflet-popup-content-wrapper { border-radius: 12px; }
+.eml-popup-muted { color: var(--color-muted); }
+/* Tone the colourful OSM tiles down to a soft grey so the blue zones and markers stand out */
+.eml-tiles { filter: grayscale(1) contrast(0.92) brightness(1.06); }
+
+/* Home-base marker with a soft pulse */
+.eml-base { position: relative; display: block; width: 22px; height: 22px; }
+.eml-base::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  background: rgb(18 58 122 / 0.3);
+  animation: eml-pulse 2s ease-out infinite;
+}
+.eml-base > span {
+  position: absolute;
+  inset: 4px;
+  border-radius: 9999px;
+  background: var(--color-navy-800);
+  border: 3px solid #fff;
+  box-shadow: 0 2px 6px rgb(0 0 0 / 0.3);
+}
+@keyframes eml-pulse {
+  from { transform: scale(0.7); opacity: 1; }
+  to { transform: scale(2.4); opacity: 0; }
+}
+.eml-base-label {
+  font-weight: 800;
+  color: var(--color-navy-900);
+  border: 0;
+  box-shadow: 0 2px 8px rgb(10 31 68 / 0.15);
+}
+.eml-base-label::before { display: none; }
+
+/* Route line from the base to the chosen town: dashes travel outward */
+.eml-route { animation: eml-route 0.9s linear infinite; }
+@keyframes eml-route { to { stroke-dashoffset: -22; } }
+
+/* Respect users who turn animations off */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* ---------- Legal pages: long-form reading text ---------- */
+.legal-prose {
+  color: var(--color-ink);
+  font-size: 1rem;
+  line-height: 1.75;
+}
+.legal-prose > * + * {
+  margin-top: 1rem;
+}
+.legal-prose h3 {
+  margin-top: 1.75rem;
+  font-size: 1.0625rem;
+  font-weight: 700;
+  color: var(--color-navy-900);
+}
+.legal-prose h3 + * {
+  margin-top: 0.5rem;
+}
+.legal-prose ul {
+  list-style: disc;
+  padding-left: 1.25rem;
+}
+.legal-prose ul > li + li {
+  margin-top: 0.5rem;
+}
+.legal-prose li::marker {
+  color: var(--color-royal-500);
+}
+.legal-prose strong {
+  font-weight: 600;
+  color: var(--color-navy-900);
+}
+.legal-prose a {
+  font-weight: 600;
+  color: var(--color-royal-600);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+.legal-prose a:hover {
+  color: var(--color-navy-900);
+}
+.legal-prose .callout {
+  border-left: 3px solid var(--color-royal-500);
+  background: var(--color-silver-100);
+  border-radius: 0 0.75rem 0.75rem 0;
+  padding: 1rem 1.25rem;
+}
+

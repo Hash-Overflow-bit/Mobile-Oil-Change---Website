@@ -10,9 +10,9 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "Mobile European Oil Change in Westchester | European Mobile Lube",
+  title: "Mobile European Oil Change & Roadside Service in Westchester | European Mobile Lube",
   description:
-    "Full-synthetic, OEM-spec oil changes for BMW, Mercedes, Audi, VW, Porsche and more, done in your driveway across Westchester County. Flat-rate from $145. Book online.",
+    "Full-synthetic, OEM-spec oil changes with a free waterless car wash for BMW, Mercedes, Audi, VW, Porsche and more, at your home, office or fleet lot across Westchester County. From $185. Plus fast roadside help: jump-starts, flat tires, fuel and lockouts.",
 };
 
 export const viewport: Viewport = {

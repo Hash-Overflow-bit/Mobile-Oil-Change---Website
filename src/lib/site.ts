@@ -22,6 +22,7 @@ export const site = {
   nav: [
     { label: "How It Works", href: "/#how-it-works" },
     { label: "Pricing", href: "/#pricing" },
+    { label: "Roadside", href: "/#roadside" },
     { label: "Service Areas", href: "/#service-area" },
     { label: "Why Us", href: "/#why-trust-us" },
     { label: "Contact", href: "/#contact" },

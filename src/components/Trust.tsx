@@ -30,7 +30,7 @@ const points = [
   },
   { icon: icons.recycle, title: "Proper oil disposal", text: "Used oil is sealed and taken to a licensed recycling facility." },
   { icon: icons.wrench, title: "European specialists", text: "We only work on European cars, with the exact filter for your engine." },
-  { icon: icons.card, title: "Pay after the service", text: "Cash, Zelle or card, collected only once the job is done." },
+  { icon: icons.card, title: "Pay your way", text: "Cash or Zelle once the job is done, or by card online when you book." },
 ];
 
 function Icon({ children }: { children: React.ReactNode }) {

@@ -1,4 +1,5 @@
-import { travelFee } from "@/lib/serviceArea";
+import { travelFee, zoneRadiusMiles } from "@/lib/serviceArea";
+import { roadside } from "@/lib/roadside";
 import ServiceAreaExplorer from "@/components/ServiceAreaExplorer";
 
 export default function ServiceArea() {
@@ -14,8 +15,9 @@ export default function ServiceArea() {
             We come to you <span className="text-gradient-blue inline-block">across Westchester.</span>
           </h2>
           <p className="mt-4 text-base leading-relaxed text-muted sm:text-lg">
-            Based in Yonkers. Free travel within 10 miles, ${travelFee.extended} for 10–15 miles (waived for 2+ cars at
-            the same address).
+            Based in Yonkers. Oil changes: free travel within {zoneRadiusMiles.core} miles, ${travelFee.extended} for{" "}
+            {zoneRadiusMiles.core}–{zoneRadiusMiles.extended} miles (waived for 2+ cars at the same address). Roadside:
+            base price within {roadside.baseRadiusMiles} miles.
           </p>
         </div>
 

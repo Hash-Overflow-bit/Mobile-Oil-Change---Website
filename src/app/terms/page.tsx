@@ -4,13 +4,14 @@ import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import LegalPage, { type LegalSection } from "@/components/legal/LegalPage";
 import { site } from "@/lib/site";
-import { tiers, extraOilPerQuart } from "@/lib/pricing";
-import { travelFee } from "@/lib/serviceArea";
+import { tiers, extraOilPerQuart, discounts, usd } from "@/lib/pricing";
+import { travelFee, zoneRadiusMiles } from "@/lib/serviceArea";
+import { roadside } from "@/lib/roadside";
 
 export const metadata: Metadata = {
   title: "Terms & Conditions | European Mobile Lube",
   description:
-    "The terms that apply when you book a mobile oil change with European Mobile Lube in Westchester County, NY: booking, service location, pricing, payment, warranty records and text messages.",
+    "The terms that apply when you book a mobile oil change or roadside service with European Mobile Lube in Westchester County, NY: booking, service location, pricing, payment, roadside rules, warranty records and text messages.",
 };
 
 const sections: LegalSection[] = [
@@ -43,13 +44,19 @@ const sections: LegalSection[] = [
     content: (
       <>
         <p>
-          We provide mobile full-synthetic oil and filter changes for European vehicles at a location you choose within
-          our service area in {site.area}. Every standard oil service includes:
+          We provide two kinds of service for European vehicles in {site.area}: mobile full-synthetic oil services at
+          a home, office or fleet lot you choose, and emergency roadside assistance (see{" "}
+          <a href="#roadside">Roadside assistance</a>). Every standard oil service includes:
         </p>
         <ul>
           <li>Draining the old oil and refilling with an oil that meets your manufacturer&apos;s approved specification;</li>
           <li>A new oil filter that meets the manufacturer&apos;s specification;</li>
-          <li>An oil-service reminder reset, where your vehicle supports it;</li>
+          <li>An electronic oil-service reminder reset, where your vehicle supports it;</li>
+          <li>
+            For passenger vehicles, a complimentary waterless exterior wash, glass wipe-down and tire shine (see{" "}
+            <a href="#car-wash">Complimentary waterless wash</a>). Sprinter services include a cab and windshield
+            wipe-down instead;
+          </li>
           <li>A visual inspection checklist; and</li>
           <li>A digital service record.</li>
         </ul>
@@ -136,29 +143,33 @@ const sections: LegalSection[] = [
         <ul>
           <li>
             <strong>Final price.</strong> Your final price is confirmed after we check your VIN. If your vehicle needs
-            more oil than the tier includes, extra oil is ${extraOilPerQuart} per quart. We will tell you about any
+            more oil than the tier includes, extra oil is {usd(extraOilPerQuart)} per quart. We will tell you about any
             change before work begins.
           </li>
           <li>
-            <strong>Quotes.</strong> V8, AMG, M, Turbo S and other high-performance vehicles are priced by individual
+            <strong>Quotes.</strong> V10, V12 and other vehicles that do not fit a listed tier are priced by individual
             quote. A quote is valid only for the vehicle and service it describes.
           </li>
           <li>
-            <strong>Travel.</strong> Travel is included in our Core zone (about 10 miles from our Yonkers base). Our
-            Extended zone (about 10&ndash;15 miles) has a ${travelFee.extended} travel fee, waived when two or more
-            vehicles are serviced at the same address on the same visit.
+            <strong>Travel.</strong> Travel for oil services is included in our Core zone (within about{" "}
+            {zoneRadiusMiles.core} miles of our Yonkers base). Our Extended zone (about {zoneRadiusMiles.core}&ndash;
+            {zoneRadiusMiles.extended} miles) has a ${travelFee.extended} travel fee, waived when two or more vehicles
+            are serviced at the same address on the same visit. Roadside travel rules are in{" "}
+            <a href="#roadside">Roadside assistance</a>.
           </li>
           <li>
-            <strong>Add-ons.</strong> Optional items such as air filters, cabin filters and wiper blades are charged at
-            the price shown when you book or as agreed with you before fitting.
+            <strong>Add-ons.</strong> Engine and cabin air filters (from $20) and wiper blades are charged at the price
+            shown when you book or as agreed with you before fitting.
           </li>
           <li>
             <strong>Tax.</strong> New York State and local sales tax is added where it applies, based on your service
             location.
           </li>
           <li>
-            <strong>Promotions.</strong> Discounts, such as multi-vehicle offers, apply only as stated in the offer,
-            cannot be combined unless stated, and may end at any time.
+            <strong>Discounts.</strong> We take ${discounts.multiVehicle} off per vehicle when two or more oil services
+            are booked at the same location, and ${discounts.roadsideBundle} off when an oil service is combined with a
+            roadside call. Discounts apply only as stated, cannot be combined unless we say so, and may change for
+            future bookings.
           </li>
         </ul>
         <p>
@@ -174,18 +185,93 @@ const sections: LegalSection[] = [
     content: (
       <>
         <p>
-          Payment is due when the service is complete. We accept cash, Zelle and major credit and debit cards. Card
-          payments are processed by our payment provider; we do not store your full card number.
+          Payment is due when the service is complete. On site we accept cash and Zelle. You can also pay by credit or
+          debit card online when you book; card payments are processed by our payment provider (Square), and we do not
+          store your full card number.
         </p>
         <p>
-          <strong>Extended-zone deposit.</strong> For a single-vehicle booking in our Extended zone, we may ask for a $
-          {travelFee.extended} deposit by Zelle to hold your appointment. The deposit is credited toward your final
-          invoice. It is not an extra charge. How the deposit is handled if you cancel is explained in our{" "}
-          <Link href="/cancellation-policy">Cancellation &amp; Refund Policy</Link>.
+          Roadside calls need a ${roadside.deposit} deposit by Zelle before we dispatch, as explained in{" "}
+          <a href="#roadside">Roadside assistance</a>.
         </p>
         <p>
           If a payment is declined or not made, we may refuse future bookings until the balance is paid and may take
           reasonable steps to recover the amount owed.
+        </p>
+      </>
+    ),
+  },
+  {
+    id: "roadside",
+    title: "Roadside assistance",
+    content: (
+      <>
+        <p>
+          Our roadside services are jump-starts with a battery test, flat-tire changes using your spare, emergency fuel
+          delivery (up to 2 gallons), non-destructive lockout entry and AGM battery replacement. Current prices are
+          shown on our website.
+        </p>
+        <h3>Distance, hours and deposit</h3>
+        <ul>
+          <li>
+            Base prices apply within {roadside.baseRadiusMiles} miles of our Yonkers base. From{" "}
+            {roadside.baseRadiusMiles} to {roadside.maxRadiusMiles} miles we add ${roadside.extendedFee}. Further out,
+            we quote by phone before dispatching.
+          </li>
+          <li>
+            We add ${roadside.afterHoursFee} for calls outside our standard hours or on Sunday. After-hours dispatch
+            depends on availability.
+          </li>
+          <li>
+            We ask for a ${roadside.deposit} deposit by Zelle before we dispatch. It is credited toward your total.
+            How it is refunded is explained in our <Link href="/cancellation-policy">Cancellation &amp; Refund Policy</Link>
+            .
+          </li>
+          <li>Arrival times we give are estimates and can change with traffic, weather and other calls.</li>
+        </ul>
+        <h3>Service-specific conditions</h3>
+        <ul>
+          <li>
+            <strong>Lockouts:</strong> before opening a vehicle we must see a photo ID and reasonable proof that you
+            own it or are authorized to use it. We may refuse if we cannot verify this. We use non-destructive tools,
+            but we are not responsible for locks, seals or trim that were already damaged or worn.
+          </li>
+          <li>
+            <strong>Flat tires:</strong> we fit your vehicle&apos;s own spare, which must be safe to use. We are not
+            responsible for the condition of the spare. If your wheel-lock key is missing, we will try to remove the
+            lock with the correct tool, but we cannot guarantee it.
+          </li>
+          <li>
+            <strong>Fuel delivery:</strong> please confirm the correct fuel type for your vehicle when you call. Fuel
+            delivery is meant to get you to a station, not to refill the tank.
+          </li>
+          <li>
+            <strong>Jump-starts and batteries:</strong> we use protected jump packs suited to modern electronics. A
+            jump-start does not fix an underlying electrical fault. Replacement batteries are charged in addition to
+            the installation price, and battery registration is done where your vehicle supports it.
+          </li>
+        </ul>
+        <p className="callout">
+          If you are in danger, for example on a highway shoulder or after a collision, call 911 first. We may decline
+          a roadside job if the location is not safe for our technician.
+        </p>
+      </>
+    ),
+  },
+  {
+    id: "car-wash",
+    title: "Complimentary waterless wash",
+    content: (
+      <>
+        <p>
+          Passenger-vehicle oil services include a free waterless exterior wash, glass wipe-down and tire shine, done
+          while the oil drains. We use a polymer waterless wash product and clean microfiber towels. No water or hose
+          connection is needed.
+        </p>
+        <p>
+          The wash is a courtesy clean, not a paint correction or detail. It does not remove existing scratches, swirl
+          marks, chips or stains, and we are not responsible for them. We may skip or shorten it when it would not be
+          safe for the paint, for example on heavy mud, road salt or sand, or in rain. The wash has no cash value and
+          its price is not deducted if it is skipped.
         </p>
       </>
     ),
@@ -349,8 +435,8 @@ const sections: LegalSection[] = [
         <ul>
           <li>
             <strong>What we send.</strong> Appointment confirmations, arrival updates and reminders (for example, 2
-            hours before your appointment), a follow-up after your service that may include a review link, and service
-            reminders when your next oil change is due.
+            hours before your appointment), roadside dispatch updates, a follow-up after your service that may include
+            a review link, and service reminders when your next oil change is due.
           </li>
           <li>
             <strong>Frequency.</strong> Message frequency varies, typically 2&ndash;5 messages per appointment plus
@@ -444,13 +530,15 @@ export default function TermsPage() {
           intro={
             <p>
               Clear terms for a simple service. This page explains what you can expect from us, what we need from
-              you, and how booking, pricing, payment and text messages work.
+              you, and how booking, pricing, payment, roadside calls and text messages work.
             </p>
           }
           summary={[
-            "We service your vehicle at a location you choose in our Westchester service area. You make sure we're allowed to work there and can access the car.",
+            "We service your vehicle at a home, office or lot you choose in our Westchester service area. You make sure we're allowed to work there and can access the car.",
             "Prices are flat-rate and confirmed after a VIN check. Any change is agreed with you before we start.",
-            "You pay after the service is complete: cash, Zelle or card.",
+            "Passenger-car oil services include a free waterless wash. It's a courtesy clean, not a paint correction.",
+            "Pay with cash or Zelle when the job is done, or by card online when you book.",
+            `Roadside calls need a $${roadside.deposit} Zelle deposit to dispatch. Lockouts require photo ID and proof of ownership.`,
             "Free cancellation or rescheduling up to 4 hours before your appointment.",
             "We use manufacturer-approved oil and filters and give you a service record for your warranty file.",
             "If something isn't right, tell us within 7 days and we'll inspect it and make it right if it's ours.",

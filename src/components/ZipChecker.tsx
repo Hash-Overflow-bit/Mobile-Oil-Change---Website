@@ -3,6 +3,7 @@
 import { useId, useState } from "react";
 import Link from "next/link";
 import { checkZip, travelFee, type ZipResult } from "@/lib/serviceArea";
+import { roadsideReach } from "@/lib/roadside";
 import { site } from "@/lib/site";
 
 // Answers as soon as 5 digits are typed; onResult lets the map fly to the matching town.
@@ -36,7 +37,7 @@ export default function ZipChecker({ onResult }: { onResult?: (result: ZipResult
       />
 
       <div aria-live="polite" className="mt-3 min-h-[3rem] text-sm leading-relaxed">
-        {result === null && <p className="text-muted">Enter a 5-digit ZIP to see your travel fee.</p>}
+        {result === null && <p className="text-muted">Enter a 5-digit ZIP to see your travel fee for oil changes and roadside help.</p>}
 
         {result?.status === "core" && (
           <p className="text-navy-900">
@@ -57,6 +58,8 @@ export default function ZipChecker({ onResult }: { onResult?: (result: ZipResult
           </p>
         )}
 
+        {result && result.status !== "none" && <RoadsideNote miles={result.miles} />}
+
         {result?.status === "none" && (
           <p className="text-navy-900">
             <span className="font-bold">We don&apos;t cover {zip} yet.</span> Call us at{" "}
@@ -68,5 +71,25 @@ export default function ZipChecker({ onResult }: { onResult?: (result: ZipResult
         )}
       </div>
     </div>
+  );
+}
+
+function RoadsideNote({ miles }: { miles: number }) {
+  const reach = roadsideReach(miles);
+  return (
+    <p className="mt-1.5 text-muted">
+      <span className="font-semibold text-navy-900">Roadside:</span>{" "}
+      {reach.status === "base" && "base price, no distance fee."}
+      {reach.status === "extended" && `+$${reach.fee} distance fee.`}
+      {reach.status === "quote" && (
+        <>
+          call{" "}
+          <a href={site.phoneHref} className="font-semibold text-royal-600 hover:text-navy-900">
+            {site.phoneDisplay}
+          </a>{" "}
+          for a quote.
+        </>
+      )}
+    </p>
   );
 }

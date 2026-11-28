@@ -29,7 +29,7 @@ const steps = [
     number: "03",
     icon: icons.check,
     title: "Drive away",
-    text: "Fresh OEM-spec oil, a new filter, service-light reset and a digital receipt, in about 30–45 minutes.",
+    text: "Fresh OEM-spec oil, a new filter and a service-light reset. We wash your car while the oil drains, then send your digital service record.",
   },
 ];
 

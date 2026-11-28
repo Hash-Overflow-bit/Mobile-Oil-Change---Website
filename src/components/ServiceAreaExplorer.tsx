@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { towns, travelFee } from "@/lib/serviceArea";
+import { towns, travelFee, zoneRadiusMiles } from "@/lib/serviceArea";
 import BookButton from "@/components/BookButton";
 import ServiceAreaMap from "@/components/ServiceAreaMap";
 import ZipChecker from "@/components/ZipChecker";
@@ -33,7 +33,7 @@ export default function ServiceAreaExplorer() {
       <div>
         <div className="flex items-center gap-2">
           <span aria-hidden className="h-2.5 w-2.5 rounded-full bg-navy-800" />
-          <h3 className="text-xs font-semibold uppercase tracking-[0.2em] text-navy-900">Core zone · $0 travel</h3>
+          <h3 className="text-xs font-semibold uppercase tracking-[0.2em] text-navy-900">Core zone · up to {zoneRadiusMiles.core} mi · $0 travel</h3>
         </div>
         <ul className="mt-3 flex flex-wrap gap-2">
           {core.map((t) => (
@@ -53,7 +53,7 @@ export default function ServiceAreaExplorer() {
         <div className="mt-8 flex items-center gap-2">
           <span aria-hidden className="h-2.5 w-2.5 rounded-full bg-sky-400" />
           <h3 className="text-xs font-semibold uppercase tracking-[0.2em] text-navy-900">
-            Extended zone · +${travelFee.extended} travel
+            Extended zone · {zoneRadiusMiles.core}–{zoneRadiusMiles.extended} mi · +${travelFee.extended}
           </h3>
         </div>
         <ul className="mt-3 flex flex-wrap gap-2">

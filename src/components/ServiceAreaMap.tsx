@@ -169,10 +169,10 @@ export default function ServiceAreaMap({ selected, onSelect }: Props) {
       )}
       <div className="pointer-events-none absolute right-3 top-3 z-[500] hidden flex-col sm:flex gap-1.5 rounded-xl bg-white/95 px-3 py-2 text-xs font-semibold text-navy-900 shadow-md">
         <span className="flex items-center gap-2">
-          <span className="h-2.5 w-2.5 rounded-full bg-navy-800" /> Core · 10 mi · $0
+          <span className="h-2.5 w-2.5 rounded-full bg-navy-800" /> Core · {zoneRadiusMiles.core} mi · $0
         </span>
         <span className="flex items-center gap-2">
-          <span className="h-2.5 w-2.5 rounded-full bg-sky-400" /> Extended · 15 mi · +${travelFee.extended}
+          <span className="h-2.5 w-2.5 rounded-full bg-sky-400" /> Extended · {zoneRadiusMiles.extended} mi · +${travelFee.extended}
         </span>
       </div>
     </div>

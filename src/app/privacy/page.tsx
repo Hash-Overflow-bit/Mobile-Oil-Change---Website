@@ -49,6 +49,11 @@ const sections: LegalSection[] = [
             <strong>Booking details:</strong> the service you choose, appointment time, payment preference and your
             messages to us.
           </li>
+          <li>
+            <strong>Roadside calls:</strong> where your vehicle is (an address, landmark or a location you text us),
+            and, for lockouts, the photo ID and proof of ownership we check before opening the vehicle. We look at ID
+            to verify it and do not keep a copy unless you send one to us.
+          </li>
         </ul>
 
         <h3>Information created when we service your vehicle</h3>
@@ -60,9 +65,9 @@ const sections: LegalSection[] = [
 
         <h3>Payment information</h3>
         <p>
-          Card payments are processed by our payment provider (Square). We do not receive or store your full card
-          number. Zelle payments are made through your own bank, and we only see the details your bank shares with
-          the recipient, such as your name and the amount.
+          Card payments made online when you book are processed by our payment provider (Square). We do not receive
+          or store your full card number. Zelle payments, including roadside deposits, are made through your own bank,
+          and we only see the details your bank shares with the recipient, such as your name and the amount.
         </p>
 
         <h3>Information collected automatically</h3>
@@ -86,7 +91,7 @@ const sections: LegalSection[] = [
         <ul>
           <li>Schedule, confirm, remind you of and carry out your appointment;</li>
           <li>Confirm the correct oil, filter and price for your vehicle using your VIN;</li>
-          <li>Find and get to your service location;</li>
+          <li>Find and get to your service location, or to your vehicle on a roadside call;</li>
           <li>Take payment and keep accounting and tax records;</li>
           <li>Provide your service record and keep your vehicle&apos;s maintenance history;</li>
           <li>Tell you when your next service is due, if you have agreed to receive reminders;</li>
@@ -310,7 +315,7 @@ export default function PrivacyPage() {
             "We collect your contact details, service address and vehicle details (including VIN) so we can book and complete your oil change.",
             "We never sell your personal information.",
             "We never share your mobile number or text-message consent with anyone for their marketing.",
-            "Card payments are handled by our payment provider. We never see or store your full card number.",
+            "Card payments made online are handled by Square. We never see or store your full card number.",
             "Our website has no advertising cookies or tracking pixels.",
             "You can ask to see, correct or delete your information, and reply STOP to end text messages at any time.",
           ]}

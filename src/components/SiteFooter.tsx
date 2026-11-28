@@ -2,12 +2,14 @@ import Image from "next/image";
 import Link from "next/link";
 import { site } from "@/lib/site";
 import { tiers } from "@/lib/pricing";
+import { roadsideServices } from "@/lib/roadside";
 
 const year = new Date().getFullYear();
 
 const companyLinks = [
   { label: "How It Works", href: "/#how-it-works" },
   { label: "Pricing", href: "/#pricing" },
+  { label: "Roadside", href: "/#roadside" },
   { label: "Service Areas", href: "/#service-area" },
   { label: "Why Us", href: "/#why-trust-us" },
   { label: "Book Now", href: site.bookHref },
@@ -83,7 +85,8 @@ export default function SiteFooter() {
               </span>
             </Link>
             <p className="mt-5 max-w-xs text-sm leading-relaxed">
-              Mobile full-synthetic oil changes for European cars, across {site.area.replace(", NY", "")}.
+              Mobile full-synthetic oil changes and roadside help for European cars, across{" "}
+              {site.area.replace(", NY", "")}.
             </p>
           </div>
 
@@ -98,8 +101,8 @@ export default function SiteFooter() {
                 </li>
               ))}
               <li>
-                <Link href="/#pricing" className={linkClass}>
-                  V8 / Performance · Quote
+                <Link href="/#roadside" className={linkClass}>
+                  Roadside assistance · from {roadsideServices[0].price}
                 </Link>
               </li>
             </ul>
@@ -140,7 +143,11 @@ export default function SiteFooter() {
               </li>
               <li className="flex gap-3">
                 <ContactIcon d={iconPaths.clock} />
-                <span>{site.hours}</span>
+                <span>
+                  {site.hours}
+                  <br />
+                  Roadside after hours on request
+                </span>
               </li>
               <li className="flex gap-3">
                 <ContactIcon d={iconPaths.pin} />

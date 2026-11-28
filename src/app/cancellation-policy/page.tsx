@@ -4,12 +4,12 @@ import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import LegalPage, { type LegalSection } from "@/components/legal/LegalPage";
 import { site } from "@/lib/site";
-import { travelFee } from "@/lib/serviceArea";
+import { roadside } from "@/lib/roadside";
 
 export const metadata: Metadata = {
   title: "Cancellation & Refund Policy | European Mobile Lube",
   description:
-    "How to cancel or reschedule a European Mobile Lube appointment, late-cancellation and no-show fees, weather rescheduling, deposits and refunds.",
+    "How to cancel or reschedule a European Mobile Lube oil service, late-cancellation and no-show fees, weather rescheduling, roadside deposits and refunds.",
 };
 
 const lateFee = 25;
@@ -71,10 +71,7 @@ const sections: LegalSection[] = [
             not permitted, as described in our <Link href="/terms#location">Terms &amp; Conditions</Link>.
           </li>
         </ul>
-        <p>
-          The fee is added to your next booking. If you paid an Extended-zone deposit, the deposit is kept to cover the
-          fee instead, so you are never charged twice.
-        </p>
+        <p>The fee is added to your next booking. It is never charged twice.</p>
         <p>
           We understand emergencies happen. If you had a genuine emergency, tell us and we will consider waiving the
           fee.
@@ -111,25 +108,28 @@ const sections: LegalSection[] = [
     ),
   },
   {
-    id: "deposits",
-    title: "Extended-zone deposits",
+    id: "roadside-deposits",
+    title: "Roadside deposits",
     content: (
       <>
         <p>
-          For a single-vehicle booking in our Extended zone, we may ask for a <strong>${travelFee.extended} deposit by
-          Zelle</strong> to hold your appointment. It is credited toward your final invoice. It is not an extra charge.
+          Roadside calls need a <strong>${roadside.deposit} deposit by Zelle</strong> before we dispatch. It is credited
+          toward your total. It is not an extra charge.
         </p>
         <ul>
           <li>
-            <strong>You cancel {noticeHours}+ hours before:</strong> we refund the deposit in full, or carry it over to
-            your new appointment.
+            <strong>You cancel before our technician sets off:</strong> we refund the deposit in full.
           </li>
           <li>
-            <strong>We cancel or reschedule, or the weather does:</strong> we refund it in full or carry it over, as you
-            prefer.
+            <strong>You cancel after we set off,</strong> or the vehicle is gone or nobody is there when we arrive: the
+            deposit is kept to cover the trip.
           </li>
           <li>
-            <strong>Late cancellation or no-show:</strong> the deposit is kept as the late-cancellation fee.
+            <strong>We cannot help or cannot reach you in a reasonable time:</strong> we refund the deposit in full.
+          </li>
+          <li>
+            <strong>We cannot open a vehicle because ownership cannot be verified:</strong> the deposit is kept to cover
+            the trip.
           </li>
         </ul>
       </>
@@ -161,11 +161,12 @@ const sections: LegalSection[] = [
         <h3>How refunds are paid</h3>
         <ul>
           <li>
-            <strong>Card:</strong> refunded to the original card. Banks usually show it within 5&ndash;10 business
-            days.
+            <strong>Card (paid online at booking):</strong> refunded to the original card. Banks usually show it
+            within 5&ndash;10 business days.
           </li>
           <li>
-            <strong>Zelle:</strong> refunded by Zelle to the account that paid, usually within 2 business days.
+            <strong>Zelle (including roadside deposits):</strong> refunded by Zelle to the account that paid, usually
+            within 2 business days.
           </li>
           <li>
             <strong>Cash:</strong> refunded by Zelle or in cash, as agreed with you.
@@ -194,7 +195,7 @@ export default function CancellationPolicyPage() {
             `Cancel or reschedule free of charge up to ${noticeHours} hours before your appointment.`,
             `Late cancellations and no-shows have a $${lateFee} fee, added to your next booking.`,
             "Heavy rain or snow? We'll reschedule you for free. We decide by the morning of your appointment.",
-            `Extended-zone deposits ($${travelFee.extended}) are credited to your bill and refunded if you cancel in time.`,
+            `Roadside deposits ($${roadside.deposit}) are credited to your bill and refunded in full if you cancel before we set off.`,
             "You pay after the service, and you're never charged for work we didn't complete.",
           ]}
           sections={sections}

@@ -8,7 +8,7 @@ export const policies: { key: PolicyKey; href: string; title: string; blurb: str
     key: "terms",
     href: "/terms",
     title: "Terms & Conditions",
-    blurb: "The agreement that covers booking, service at your location, pricing, payment and text messages.",
+    blurb: "The agreement that covers booking, service at your location, pricing, payment, roadside calls and text messages.",
   },
   {
     key: "privacy",
@@ -20,6 +20,6 @@ export const policies: { key: PolicyKey; href: string; title: string; blurb: str
     key: "cancellation",
     href: "/cancellation-policy",
     title: "Cancellation & Refund Policy",
-    blurb: "How to reschedule or cancel, late-cancellation and weather rules, deposits and refunds.",
+    blurb: "How to reschedule or cancel, late-cancellation and weather rules, roadside deposits and refunds.",
   },
 ];

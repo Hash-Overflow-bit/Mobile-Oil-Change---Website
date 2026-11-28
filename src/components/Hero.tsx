@@ -1,6 +1,11 @@
 import Image, { type StaticImageData } from "next/image";
 import Link from "next/link";
 import { site } from "@/lib/site";
+import { tiers } from "@/lib/pricing";
+import { roadsideServices } from "@/lib/roadside";
+
+const fromPrice = Math.min(...tiers.map((t) => t.price));
+const roadsideFrom = roadsideServices[0].price;
 import BookButton from "@/components/BookButton";
 // Static imports: Next knows each photo's size at build time and generates a tiny blurred preview,
 // so a tile is never an empty box while the full photo downloads.
@@ -8,7 +13,7 @@ import drivewayPhoto from "@/assets/hero/oil-change-driveway.webp";
 import engineBayPhoto from "@/assets/hero/engine-bay.webp";
 import engineDetailPhoto from "@/assets/hero/engine-detail.webp";
 
-const trustPoints = ["Fully insured", "OEM-spec oil & filters", "$0 travel within 10 mi", "Cash · Zelle · Card"];
+const trustPoints = ["Free waterless wash", "OEM-spec oil & filters", "$0 travel within 15 mi", "Fully insured"];
 
 const makes = ["BMW", "Mercedes-Benz", "Audi", "VW", "Volvo", "Porsche", "MINI", "Land Rover"];
 
@@ -96,8 +101,8 @@ export default function Hero() {
         </h1>
 
         <p className="mt-6 max-w-md text-base leading-relaxed text-muted sm:text-lg xl:absolute xl:bottom-3 xl:left-0 xl:mt-0 xl:max-w-[300px] xl:text-base">
-          We bring OEM-approved synthetic oil, the correct filter and a service-light reset to your driveway across{" "}
-          {site.area.replace(", NY", "")}. Skip the dealer.
+          OEM-approved synthetic oil, the correct filter, a service-light reset and a free waterless wash, at your
+          home, office or fleet lot across {site.area.replace(", NY", "")}. Skip the dealer.
         </p>
       </div>
 
@@ -111,12 +116,30 @@ export default function Hero() {
         </Link>
       </div>
 
+      {/* Roadside: emergencies call, they don't book */}
+      <a
+        href={site.phoneHref}
+        className="mt-5 inline-flex max-w-full items-center gap-3 rounded-full bg-navy-900/[0.04] py-2 pl-2 pr-4 text-sm text-ink transition-colors hover:bg-navy-900/[0.08]"
+      >
+        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-royal-500 to-navy-800 text-white">
+          <svg aria-hidden viewBox="0 0 24 24" className="h-4 w-4" fill="currentColor">
+            <path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z" />
+          </svg>
+        </span>
+        <span>
+          <span className="font-semibold text-navy-900">Stuck?</span> Roadside help from {roadsideFrom}.{" "}
+          <span className="whitespace-nowrap font-semibold text-royal-600">Call {site.phoneDisplay}</span>
+        </span>
+      </a>
+
       {/* Price + trust points (left) and Pinterest-style photo grid (right) */}
       <div className="mt-14 grid items-center gap-12 lg:mt-20 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-16">
         <div>
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-royal-600">Flat-rate · All-in</p>
-          <p className="mt-2 text-5xl font-extrabold tracking-tight text-navy-900 sm:text-6xl">From $145</p>
-          <p className="mt-2 text-sm text-muted sm:text-base">Oil, filter, labor, reset and travel within 10 miles included.</p>
+          <p className="mt-2 text-5xl font-extrabold tracking-tight text-navy-900 sm:text-6xl">From ${fromPrice}</p>
+          <p className="mt-2 text-sm text-muted sm:text-base">
+            Oil, filter, labor, reset, a waterless wash and travel within 15 miles included.
+          </p>
           <ul className="mt-6 flex flex-wrap gap-2">
             {trustPoints.map((point) => (
               <li key={point} className="rounded-full bg-silver-100 px-3.5 py-1.5 text-sm font-medium text-ink">

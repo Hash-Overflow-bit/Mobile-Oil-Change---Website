@@ -92,7 +92,7 @@ function PhotoGrid() {
 export default function Hero() {
   return (
     <section className="mx-auto max-w-[1360px] px-4 pb-24 pt-10 sm:px-6 lg:px-10 lg:pt-14">
-      {/* Staggered headline: line 1 left, line 2 right; intro text sits in the gap on wide screens */}
+      {/* Staggered headline: line 1 left, line 2 right. The intro always sits below it: in the gap it overlapped line 1 once the copy grew. */}
       <div className="relative">
         <h1 className="whitespace-nowrap text-[clamp(2rem,10.5vw,7rem)] font-extrabold uppercase leading-[0.92] tracking-[-0.045em] text-navy-900">
           <span className="block">Oil Changes</span>
@@ -101,7 +101,7 @@ export default function Hero() {
           </span>
         </h1>
 
-        <p className="mt-6 max-w-md text-base leading-relaxed text-muted sm:text-lg xl:absolute xl:bottom-3 xl:left-0 xl:mt-0 xl:max-w-[300px] xl:text-base">
+        <p className="mt-6 max-w-xl text-base leading-relaxed text-muted sm:text-lg">
           OEM-approved synthetic oil, the correct filter, a service-light reset and a free waterless wash, at your
           home, office or fleet lot across {site.area.replace(", NY", "")}. Skip the dealer.
         </p>

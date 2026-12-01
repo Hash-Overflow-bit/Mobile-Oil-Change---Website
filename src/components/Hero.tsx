@@ -3,6 +3,7 @@ import Link from "next/link";
 import { site } from "@/lib/site";
 import { tiers } from "@/lib/pricing";
 import { roadsideServices } from "@/lib/roadside";
+import { zoneRadiusMiles } from "@/lib/serviceArea";
 
 const fromPrice = Math.min(...tiers.map((t) => t.price));
 const roadsideFrom = roadsideServices[0].price;
@@ -13,7 +14,7 @@ import drivewayPhoto from "@/assets/hero/oil-change-driveway.webp";
 import engineBayPhoto from "@/assets/hero/engine-bay.webp";
 import engineDetailPhoto from "@/assets/hero/engine-detail.webp";
 
-const trustPoints = ["Free waterless wash", "OEM-spec oil & filters", "$0 travel within 15 mi", "Fully insured"];
+const trustPoints = ["Free waterless wash", "OEM-spec oil & filters", `$0 travel within ${zoneRadiusMiles.core} mi`, "Fully insured"];
 
 const makes = ["BMW", "Mercedes-Benz", "Audi", "VW", "Volvo", "Porsche", "MINI", "Land Rover"];
 
@@ -138,7 +139,7 @@ export default function Hero() {
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-royal-600">Flat-rate · All-in</p>
           <p className="mt-2 text-5xl font-extrabold tracking-tight text-navy-900 sm:text-6xl">From ${fromPrice}</p>
           <p className="mt-2 text-sm text-muted sm:text-base">
-            Oil, filter, labor, reset, a waterless wash and travel within 15 miles included.
+            Oil, filter, labor, reset, a waterless wash and travel within {zoneRadiusMiles.core} miles included.
           </p>
           <ul className="mt-6 flex flex-wrap gap-2">
             {trustPoints.map((point) => (

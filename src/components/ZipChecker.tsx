@@ -2,7 +2,7 @@
 
 import { useId, useState } from "react";
 import Link from "next/link";
-import { checkZip, travelFee, type ZipResult } from "@/lib/serviceArea";
+import { checkZip, travelFee, extendedDeposit, type ZipResult } from "@/lib/serviceArea";
 import { roadsideReach } from "@/lib/roadside";
 import { site } from "@/lib/site";
 
@@ -51,7 +51,8 @@ export default function ZipChecker({ onResult }: { onResult?: (result: ZipResult
         {result?.status === "extended" && (
           <p className="text-navy-900">
             <span className="font-bold">{result.town} is in our Extended zone.</span> +${travelFee.extended} travel,
-            waived for 2+ cars at the same address.{" "}
+            waived for 2+ cars at the same address. Single-car bookings need a ${extendedDeposit} deposit to
+            hold the slot, credited to your bill.{" "}
             <Link href={site.bookHref} className="font-semibold text-royal-600 hover:text-navy-900">
               Book now →
             </Link>

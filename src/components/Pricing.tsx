@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { site } from "@/lib/site";
 import { tiers, extraOilPerQuart, addOns, discounts, usd, type Tier } from "@/lib/pricing";
+import { zoneRadiusMiles } from "@/lib/serviceArea";
 
 function Arrow() {
   return (
@@ -98,7 +99,7 @@ export default function Pricing() {
             Flat-rate. <span className="text-gradient-blue inline-block">No surprises.</span>
           </h2>
           <p className="mt-4 text-base leading-relaxed text-muted sm:text-lg">
-            Parts, labor, a free waterless wash and travel within 15 miles included. Final price confirmed after a quick
+            Parts, labor, a free waterless wash and travel within {zoneRadiusMiles.core} miles included. Final price confirmed after a quick
             VIN check.
           </p>
         </div>

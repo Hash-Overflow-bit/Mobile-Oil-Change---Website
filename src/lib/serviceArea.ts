@@ -15,12 +15,14 @@ export type Town = {
   lng: number;
 };
 
-// Oil changes: free travel within 15 miles, $25 for 15–20 miles (waived for 2+ vehicles at one address).
+// Oil changes: free travel within 10 miles, $25 for 10–15 miles (waived for 2+ vehicles at one address).
+// A single vehicle in the Extended zone needs a deposit to hold the slot (credited to the bill).
 export const travelFee = { core: 0, extended: 25 } as const;
+export const extendedDeposit = 25;
 
 // Map centre for the zone rings. Deliberately the city of Yonkers, not the dispatch street address.
 export const base = { name: "Yonkers", lat: 40.9312, lng: -73.8988 };
-export const zoneRadiusMiles = { core: 15, extended: 20 } as const;
+export const zoneRadiusMiles = { core: 10, extended: 15 } as const;
 
 // Straight-line ("as the crow flies") distance in miles. Driving distance is longer.
 export function milesFromBase(lat: number, lng: number): number {
@@ -33,16 +35,17 @@ export function milesFromBase(lat: number, lng: number): number {
 }
 
 // The zone is worked out from each town's distance, so the lists always match the map rings.
-const townList: Omit<Town, "zone" | "miles">[] = [
+// `zone` pins a town the client named in the $0 zone even though its centre sits just past 10 mi.
+const townList: (Omit<Town, "zone" | "miles"> & { zone?: Zone })[] = [
   { name: "Yonkers", zips: ["10701", "10703", "10704", "10705", "10710"], lat: 40.9312, lng: -73.8988 },
-  { name: "White Plains", zips: ["10601", "10603", "10604", "10605", "10606", "10607"], lat: 41.034, lng: -73.7629 },
+  { name: "White Plains", zone: "core", zips: ["10601", "10603", "10604", "10605", "10606", "10607"], lat: 41.034, lng: -73.7629 },
   { name: "New Rochelle", zips: ["10801", "10804", "10805"], lat: 40.9115, lng: -73.7824 },
   { name: "Mount Vernon", zips: ["10550", "10552", "10553"], lat: 40.9126, lng: -73.8371 },
   { name: "Scarsdale", zips: ["10583"], lat: 40.9887, lng: -73.7846 },
   { name: "Greenburgh", zips: [], lat: 41.033, lng: -73.815 },
   { name: "Hartsdale", zips: ["10530"], lat: 41.019, lng: -73.7985 },
   { name: "Elmsford", zips: ["10523"], lat: 41.0551, lng: -73.8204 },
-  { name: "Tarrytown", zips: ["10591"], lat: 41.0762, lng: -73.8587 },
+  { name: "Tarrytown", zone: "core", zips: ["10591"], lat: 41.0762, lng: -73.8587 },
   { name: "Sleepy Hollow", zips: [], lat: 41.0857, lng: -73.8585 },
   { name: "Dobbs Ferry", zips: ["10522"], lat: 41.0145, lng: -73.8726 },
   { name: "Irvington", zips: ["10533"], lat: 41.0392, lng: -73.8682 },
@@ -75,7 +78,7 @@ const townList: Omit<Town, "zone" | "miles">[] = [
 export const towns: Town[] = townList
   .map((t) => {
     const miles = milesFromBase(t.lat, t.lng);
-    const zone: Zone = miles <= zoneRadiusMiles.core ? "core" : "extended";
+    const zone: Zone = t.zone ?? (miles <= zoneRadiusMiles.core ? "core" : "extended");
     return { ...t, miles, zone };
   })
   .filter((t) => t.miles <= zoneRadiusMiles.extended)

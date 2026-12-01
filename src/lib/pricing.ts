@@ -1,5 +1,6 @@
 // Oil-service tiers, add-ons and discounts. One source of truth for the homepage,
-// footer, legal pages and (later) the booking flow. Prices from the client's 2026 price sheet.
+// footer, legal pages and (later) the booking flow. Prices from the client's Dec 2026 booking draft
+// (V8 price and the free wash are our suggestions, pending the client's OK).
 export type Tier = {
   id: string;
   name: string;
@@ -26,7 +27,7 @@ export const tiers: Tier[] = [
   {
     id: "euro-4-cyl",
     name: "Euro 4-Cylinder",
-    price: 185,
+    price: 145,
     quarts: 6,
     oil: "Up to 6 qt OEM-approved full-synthetic oil",
     fits: "BMW 330i, Audi A4, VW GTI, Mercedes C300",
@@ -36,7 +37,7 @@ export const tiers: Tier[] = [
   {
     id: "euro-6-cyl",
     name: "Euro 6-Cyl / V6",
-    price: 235,
+    price: 175,
     quarts: 8,
     oil: "Up to 8 qt OEM-approved full-synthetic oil",
     fits: "BMW X5 40i, BMW M340i, Audi SQ5, Porsche Macan S, Mercedes E450",
@@ -47,7 +48,7 @@ export const tiers: Tier[] = [
   {
     id: "euro-v8",
     name: "Euro V8",
-    price: 285,
+    price: 215,
     quarts: 10,
     oil: "Up to 10 qt OEM-approved full-synthetic oil",
     fits: "BMW X5 M60i, Mercedes GLE 580, AMG C63, Audi RS 6, Porsche Cayenne S",
@@ -57,7 +58,7 @@ export const tiers: Tier[] = [
   {
     id: "sprinter-diesel",
     name: "Sprinter Diesel PM",
-    price: 320,
+    price: 235,
     quarts: 13,
     oil: "Up to 13 qt MB 229.51 / 229.52 synthetic diesel oil",
     fits: "Mercedes-Benz Sprinter 2500 / 3500",
@@ -72,11 +73,11 @@ export const tiers: Tier[] = [
   },
 ];
 
-export const extraOilPerQuart = 12.6;
+export const extraOilPerQuart = 12;
 
 export const addOns = [
   { name: "Engine & cabin air filters", price: "From $20", note: "Installed on-site during your oil service" },
-  { name: "Wiper blades", price: "Quoted at booking", note: "OEM-fit blades for your model" },
+  { name: "Wiper blades", price: "From $20", note: "OEM-fit blades for your model" },
 ];
 
 export const discounts = {
@@ -84,7 +85,7 @@ export const discounts = {
   roadsideBundle: 25, // oil change + any roadside call
 };
 
-/** 12.6 -> "$12.60", 185 -> "$185" */
+/** 12.6 -> "$12.60", 145 -> "$145" */
 export function usd(amount: number): string {
   return Number.isInteger(amount) ? `$${amount}` : `$${amount.toFixed(2)}`;
 }

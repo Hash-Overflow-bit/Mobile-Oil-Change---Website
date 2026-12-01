@@ -6,10 +6,8 @@ export const site = {
   // Primary number (Westchester 914) — shown in the header, buttons and ZIP checker.
   phoneDisplay: "(914) 510-7716",
   phoneHref: "tel:+19145107716",
-  // Second number — shown in the footer.
+  // Second number is the WhatsApp line: its links open a WhatsApp chat, not a call (FaceTime on a Mac).
   phone2Display: "(646) 652-9547",
-  phone2Href: "tel:+16466529547",
-  // WhatsApp chat goes to the second number.
   whatsappHref: "https://wa.me/16466529547",
   // PLACEHOLDER: replace with the real inbox before launch (mail to this address may bounce).
   email: "info@europeanmobilelube.com",

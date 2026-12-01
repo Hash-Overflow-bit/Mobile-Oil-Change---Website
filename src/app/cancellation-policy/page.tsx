@@ -42,8 +42,11 @@ const sections: LegalSection[] = [
         <ul>
           <li>The reschedule or cancel link in your booking confirmation email;</li>
           <li>
-            Call or text us at <a href={site.phoneHref}>{site.phoneDisplay}</a> or{" "}
-            <a href={site.phone2Href}>{site.phone2Display}</a>; or
+            Call or text us at <a href={site.phoneHref}>{site.phoneDisplay}</a>, or message us on WhatsApp at{" "}
+            <a href={site.whatsappHref} target="_blank" rel="noopener noreferrer">
+              {site.phone2Display}
+            </a>
+            ; or
           </li>
           <li>
             Email us at <a href={`mailto:${site.email}`}>{site.email}</a>.

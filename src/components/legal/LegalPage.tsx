@@ -1,4 +1,5 @@
 import Link from "next/link";
+import WhatsAppIcon from "@/components/WhatsAppIcon";
 import type { ReactNode } from "react";
 import { site } from "@/lib/site";
 import { effectiveDate, policies, type PolicyKey } from "@/lib/legal";
@@ -148,8 +149,15 @@ export default function LegalPage({ policy, title, intro, summary, sections }: P
                       {site.phoneDisplay}
                     </a>
                     <br />
-                    <a href={site.phone2Href} className="inline-block py-1 hover:text-sky-200">
+                    <a
+                      href={site.whatsappHref}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 py-1 hover:text-sky-200"
+                    >
                       {site.phone2Display}
+                      <WhatsAppIcon className="h-4 w-4 text-[#25D366]" />
+                      <span className="text-[#25D366]">WhatsApp</span>
                     </a>
                   </dd>
                 </div>

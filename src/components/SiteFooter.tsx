@@ -131,20 +131,17 @@ export default function SiteFooter() {
                   <a href={site.phoneHref} className={`font-semibold text-white ${linkClass}`}>
                     {site.phoneDisplay}
                   </a>
-                  <span className="flex flex-wrap items-center gap-x-3 gap-y-1">
-                    <a href={site.phone2Href} className={linkClass}>
-                      {site.phone2Display}
-                    </a>
-                    <a
-                      href={site.whatsappHref}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 py-1 text-[#25D366] transition-colors hover:text-white"
-                    >
-                      <WhatsAppIcon className="h-4 w-4" />
-                      WhatsApp
-                    </a>
-                  </span>
+                  <a
+                    href={site.whatsappHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`WhatsApp ${site.phone2Display}`}
+                    className="inline-flex items-center gap-1.5 py-1 transition-colors hover:text-white"
+                  >
+                    {site.phone2Display}
+                    <WhatsAppIcon className="h-4 w-4 text-[#25D366]" />
+                    <span className="text-[#25D366]">WhatsApp</span>
+                  </a>
                 </span>
               </li>
               <li className="flex gap-3">

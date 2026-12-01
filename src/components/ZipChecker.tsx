@@ -2,7 +2,7 @@
 
 import { useId, useState } from "react";
 import Link from "next/link";
-import { checkZip, travelFee, extendedDeposit, type ZipResult } from "@/lib/serviceArea";
+import { checkZip, travelFee, extendedDeposit, serviceWindows, type ServiceWindow, type ZipResult } from "@/lib/serviceArea";
 import { roadsideReach } from "@/lib/roadside";
 import { site } from "@/lib/site";
 
@@ -59,6 +59,7 @@ export default function ZipChecker({ onResult }: { onResult?: (result: ZipResult
           </p>
         )}
 
+        {result && result.status !== "none" && <WindowNote window={result.window} />}
         {result && result.status !== "none" && <RoadsideNote miles={result.miles} />}
 
         {result?.status === "none" && (
@@ -72,6 +73,15 @@ export default function ZipChecker({ onResult }: { onResult?: (result: ZipResult
         )}
       </div>
     </div>
+  );
+}
+
+function WindowNote({ window }: { window: ServiceWindow }) {
+  const w = serviceWindows[window];
+  return (
+    <p className="mt-1.5 text-muted">
+      <span className="font-semibold text-navy-900">Your service window:</span> {w.label}, {w.time} · Mon–Sat
+    </p>
   );
 }
 

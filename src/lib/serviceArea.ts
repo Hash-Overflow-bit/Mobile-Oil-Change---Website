@@ -6,9 +6,36 @@
 
 export type Zone = "core" | "extended";
 
+// Daily route waves: the ZIP decides the time of day, every day Mon–Sat is open.
+export type ServiceWindow = "morning" | "midday" | "afternoon";
+export const serviceWindows: Record<ServiceWindow, { label: string; time: string }> = {
+  morning: { label: "Morning", time: "8:00 – 11:00 AM" },
+  midday: { label: "Midday", time: "11:15 AM – 2:30 PM" },
+  afternoon: { label: "Afternoon", time: "2:45 – 6:00 PM" },
+};
+
+// Client's corridors, plus our placement of the towns the client didn't list (agreed Dec 2026).
+const townWindow: Record<string, ServiceWindow> = {
+  // South & west, close to base
+  Yonkers: "morning", "Hastings-on-Hudson": "morning", Bronxville: "morning", Eastchester: "morning",
+  Tuckahoe: "morning", Scarsdale: "morning", Hartsdale: "morning", Edgemont: "morning",
+  // River towns & central / north
+  "White Plains": "midday", Greenburgh: "midday", Elmsford: "midday", Tarrytown: "midday",
+  "Dobbs Ferry": "midday", Irvington: "midday", Ardsley: "midday", "Sleepy Hollow": "midday",
+  Valhalla: "midday", Hawthorne: "midday", Thornwood: "midday", Pleasantville: "midday",
+  // Sound shore & east, looping back to base
+  "New Rochelle": "afternoon", Pelham: "afternoon", "Mount Vernon": "afternoon", Larchmont: "afternoon",
+  Mamaroneck: "afternoon", Harrison: "afternoon", Rye: "afternoon", Purchase: "afternoon",
+  "Rye Brook": "afternoon", "Port Chester": "afternoon",
+};
+
+// East Yonkers rides the afternoon loop back toward base.
+const zipWindow: Record<string, ServiceWindow> = { "10704": "afternoon", "10710": "afternoon" };
+
 export type Town = {
   name: string;
   zone: Zone;
+  window: ServiceWindow;
   miles: number; // straight-line distance from the Yonkers base
   zips: string[];
   lat: number;
@@ -36,7 +63,7 @@ export function milesFromBase(lat: number, lng: number): number {
 
 // The zone is worked out from each town's distance, so the lists always match the map rings.
 // `zone` pins a town the client named in the $0 zone even though its centre sits just past 10 mi.
-const townList: (Omit<Town, "zone" | "miles"> & { zone?: Zone })[] = [
+const townList: (Omit<Town, "zone" | "miles" | "window"> & { zone?: Zone })[] = [
   { name: "Yonkers", zips: ["10701", "10703", "10704", "10705", "10710"], lat: 40.9312, lng: -73.8988 },
   { name: "White Plains", zone: "core", zips: ["10601", "10603", "10604", "10605", "10606", "10607"], lat: 41.034, lng: -73.7629 },
   { name: "New Rochelle", zips: ["10801", "10804", "10805"], lat: 40.9115, lng: -73.7824 },
@@ -82,11 +109,20 @@ export const towns: Town[] = townList
     return { ...t, miles, zone };
   })
   .filter((t) => t.miles <= zoneRadiusMiles.extended)
+  .map((t) => {
+    const window = townWindow[t.name];
+    if (!window) throw new Error(`No service window set for ${t.name}`);
+    return { ...t, window };
+  })
   .sort((a, b) => a.miles - b.miles);
 
-export type ZipResult = { status: Zone; town: string; miles: number } | { status: "none" };
+export type ZipResult =
+  | { status: Zone; town: string; miles: number; window: ServiceWindow }
+  | { status: "none" };
 
 export function checkZip(zip: string): ZipResult {
   const town = towns.find((t) => t.zips.includes(zip));
-  return town ? { status: town.zone, town: town.name, miles: town.miles } : { status: "none" };
+  return town
+    ? { status: town.zone, town: town.name, miles: town.miles, window: zipWindow[zip] ?? town.window }
+    : { status: "none" };
 }

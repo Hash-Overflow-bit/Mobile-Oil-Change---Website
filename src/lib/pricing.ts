@@ -1,6 +1,6 @@
 // Oil-service tiers, add-ons and discounts. One source of truth for the homepage,
 // footer, legal pages and (later) the booking flow. Prices from the client's Dec 2026 booking draft
-// (V8 price and the free wash are our suggestions, pending the client's OK).
+// V8 follows the same +$30 step as 4-cyl -> 6-cyl. Free wash confirmed by the client.
 export type Tier = {
   id: string;
   name: string;
@@ -48,7 +48,7 @@ export const tiers: Tier[] = [
   {
     id: "euro-v8",
     name: "Euro V8",
-    price: 215,
+    price: 205,
     quarts: 10,
     oil: "Up to 10 qt OEM-approved full-synthetic oil",
     fits: "BMW X5 M60i, Mercedes GLE 580, AMG C63, Audi RS 6, Porsche Cayenne S",

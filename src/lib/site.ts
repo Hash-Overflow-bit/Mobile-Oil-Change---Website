@@ -9,6 +9,8 @@ export const site = {
   // Second number — shown in the footer.
   phone2Display: "(646) 652-9547",
   phone2Href: "tel:+16466529547",
+  // WhatsApp chat goes to the second number.
+  whatsappHref: "https://wa.me/16466529547",
   // PLACEHOLDER: replace with the real inbox before launch (mail to this address may bounce).
   email: "info@europeanmobilelube.com",
   address: {

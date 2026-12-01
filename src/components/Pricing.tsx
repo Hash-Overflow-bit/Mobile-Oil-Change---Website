@@ -61,7 +61,7 @@ function PriceCard({ tier }: { tier: Tier }) {
       {/* mt-auto pins every button to the card bottom so they line up */}
       <div className="mt-auto pt-8">
         <Link
-          href={site.bookHref}
+          href={`${site.bookHref}?tier=${tier.id}`}
           className={`btn-shine flex h-12 w-full items-center justify-center gap-2 rounded-xl font-semibold ${
             dark
               ? "bg-white text-navy-900"

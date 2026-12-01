@@ -1,4 +1,5 @@
 import Image from "next/image";
+import WhatsAppIcon from "@/components/WhatsAppIcon";
 import Link from "next/link";
 import { site } from "@/lib/site";
 import MobileMenu from "@/components/MobileMenu";
@@ -66,6 +67,17 @@ export default function SiteHeader() {
                   <a href={site.phoneHref} className="flex items-center gap-2 rounded-lg px-3 py-3 font-semibold text-royal-600 hover:bg-silver-100">
                     <PhoneIcon />
                     {site.phoneDisplay}
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href={site.whatsappHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center gap-2 rounded-lg px-3 py-3 font-semibold text-[#128C7E] hover:bg-silver-100"
+                  >
+                    <WhatsAppIcon className="h-4 w-4" />
+                    WhatsApp us
                   </a>
                 </li>
               </ul>

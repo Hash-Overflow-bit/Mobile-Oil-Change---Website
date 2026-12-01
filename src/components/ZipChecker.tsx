@@ -42,7 +42,7 @@ export default function ZipChecker({ onResult }: { onResult?: (result: ZipResult
         {result?.status === "core" && (
           <p className="text-navy-900">
             <span className="font-bold">{result.town} is in our Core zone.</span> $0 travel.{" "}
-            <Link href={site.bookHref} className="font-semibold text-royal-600 hover:text-navy-900">
+            <Link href={`${site.bookHref}?zip=${zip}`} className="font-semibold text-royal-600 hover:text-navy-900">
               Book now →
             </Link>
           </p>
@@ -53,7 +53,7 @@ export default function ZipChecker({ onResult }: { onResult?: (result: ZipResult
             <span className="font-bold">{result.town} is in our Extended zone.</span> +${travelFee.extended} travel,
             waived for 2+ cars at the same address. Single-car bookings need a ${extendedDeposit} deposit to
             hold the slot, credited to your bill.{" "}
-            <Link href={site.bookHref} className="font-semibold text-royal-600 hover:text-navy-900">
+            <Link href={`${site.bookHref}?zip=${zip}`} className="font-semibold text-royal-600 hover:text-navy-900">
               Book now →
             </Link>
           </p>

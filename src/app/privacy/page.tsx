@@ -147,6 +147,7 @@ const sections: LegalSection[] = [
           <li>Online scheduling (Acuity Scheduling, a Squarespace company);</li>
           <li>Payment processing (Square);</li>
           <li>Text messaging (Twilio);</li>
+          <li>WhatsApp (Meta), if you choose to message us there. Those chats are covered by WhatsApp&apos;s own terms and privacy policy;</li>
           <li>Workflow automation that moves booking details between our tools (Zapier);</li>
           <li>Email, file storage and customer-records software; and</li>
           <li>Website hosting.</li>

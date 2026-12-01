@@ -1,4 +1,5 @@
 import Image from "next/image";
+import WhatsAppIcon from "@/components/WhatsAppIcon";
 import Link from "next/link";
 import { site } from "@/lib/site";
 import { tiers } from "@/lib/pricing";
@@ -130,9 +131,20 @@ export default function SiteFooter() {
                   <a href={site.phoneHref} className={`font-semibold text-white ${linkClass}`}>
                     {site.phoneDisplay}
                   </a>
-                  <a href={site.phone2Href} className={linkClass}>
-                    {site.phone2Display}
-                  </a>
+                  <span className="flex flex-wrap items-center gap-x-3 gap-y-1">
+                    <a href={site.phone2Href} className={linkClass}>
+                      {site.phone2Display}
+                    </a>
+                    <a
+                      href={site.whatsappHref}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 py-1 text-[#25D366] transition-colors hover:text-white"
+                    >
+                      <WhatsAppIcon className="h-4 w-4" />
+                      WhatsApp
+                    </a>
+                  </span>
                 </span>
               </li>
               <li className="flex gap-3">

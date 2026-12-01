@@ -1,4 +1,5 @@
 import { site } from "@/lib/site";
+import WhatsAppIcon from "@/components/WhatsAppIcon";
 import { roadside, roadsideServices, type RoadsideService } from "@/lib/roadside";
 import { discounts } from "@/lib/pricing";
 
@@ -24,6 +25,7 @@ function ServiceIcon({ id }: { id: RoadsideService["id"] }) {
 }
 
 const smsHref = site.phoneHref.replace("tel:", "sms:");
+const waHref = `${site.whatsappHref}?text=${encodeURIComponent("Hi, I need roadside help. My location: ")}`;
 
 export default function Roadside() {
   return (
@@ -65,6 +67,15 @@ export default function Roadside() {
               className="inline-flex h-13 items-center justify-center gap-2 rounded-xl border border-white/20 px-6 font-semibold text-white transition-colors hover:border-sky-400 hover:text-sky-200"
             >
               Text us your location
+            </a>
+            <a
+              href={waHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex h-13 items-center justify-center gap-2 rounded-xl border border-[#25D366]/50 px-6 font-semibold text-[#25D366] transition-colors hover:bg-[#25D366]/10"
+            >
+              <WhatsAppIcon />
+              WhatsApp your location
             </a>
           </div>
         </div>

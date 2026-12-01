@@ -76,8 +76,8 @@ export const tiers: Tier[] = [
 export const extraOilPerQuart = 12;
 
 export const addOns = [
-  { name: "Engine & cabin air filters", price: "From $20", note: "Installed on-site during your oil service" },
-  { name: "Wiper blades", price: "From $20", note: "OEM-fit blades for your model" },
+  { name: "Engine & cabin air filters", price: "From $20", from: 20, note: "Installed on-site during your oil service" },
+  { name: "Wiper blades", price: "From $20", from: 20, note: "OEM-fit blades for your model" },
 ];
 
 export const discounts = {
@@ -85,7 +85,8 @@ export const discounts = {
   roadsideBundle: 25, // oil change + any roadside call
 };
 
-/** 12.6 -> "$12.60", 145 -> "$145" */
+/** 12.6 -> "$12.60", 145 -> "$145", 1320 -> "$1,320" */
 export function usd(amount: number): string {
-  return Number.isInteger(amount) ? `$${amount}` : `$${amount.toFixed(2)}`;
+  const digits = Number.isInteger(amount) ? 0 : 2;
+  return `$${amount.toLocaleString("en-US", { minimumFractionDigits: digits, maximumFractionDigits: digits })}`;
 }

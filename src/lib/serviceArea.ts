@@ -27,6 +27,9 @@ const townWindow: Record<string, ServiceWindow> = {
   "New Rochelle": "afternoon", Pelham: "afternoon", "Mount Vernon": "afternoon", Larchmont: "afternoon",
   Mamaroneck: "afternoon", Harrison: "afternoon", Rye: "afternoon", Purchase: "afternoon",
   "Rye Brook": "afternoon", "Port Chester": "afternoon",
+  // Outer towns (15–20 mi), grouped with midday so the route stays on the north side of base
+  "Briarcliff Manor": "midday", Ossining: "midday", Armonk: "midday", Chappaqua: "midday", Millwood: "midday",
+  "Croton-on-Hudson": "midday",
 };
 
 // East Yonkers rides the afternoon loop back toward base.
@@ -42,14 +45,13 @@ export type Town = {
   lng: number;
 };
 
-// Oil changes: free travel within 10 miles, $25 for 10–15 miles (waived for 2+ vehicles at one address).
-// A single vehicle in the Extended zone needs a deposit to hold the slot (credited to the bill).
+// Oil changes (client's Dec 2026 price list): $0 travel within 15 miles, $25 for 15–20 miles
+// (waived for 2+ vehicles at one address). No deposit for oil services.
 export const travelFee = { core: 0, extended: 25 } as const;
-export const extendedDeposit = 25;
 
 // Map centre for the zone rings. Deliberately the city of Yonkers, not the dispatch street address.
 export const base = { name: "Yonkers", lat: 40.9312, lng: -73.8988 };
-export const zoneRadiusMiles = { core: 10, extended: 15 } as const;
+export const zoneRadiusMiles = { core: 15, extended: 20 } as const;
 
 // Straight-line ("as the crow flies") distance in miles. Driving distance is longer.
 export function milesFromBase(lat: number, lng: number): number {

@@ -5,7 +5,7 @@ import SiteFooter from "@/components/SiteFooter";
 import LegalPage, { type LegalSection } from "@/components/legal/LegalPage";
 import { site } from "@/lib/site";
 import { tiers, extraOilPerQuart, discounts, usd } from "@/lib/pricing";
-import { travelFee, extendedDeposit, zoneRadiusMiles } from "@/lib/serviceArea";
+import { travelFee, zoneRadiusMiles } from "@/lib/serviceArea";
 import { roadside } from "@/lib/roadside";
 
 export const metadata: Metadata = {
@@ -154,10 +154,8 @@ const sections: LegalSection[] = [
             <strong>Travel.</strong> Travel for oil services is included in our Core zone (within about{" "}
             {zoneRadiusMiles.core} miles of our Yonkers base). Our Extended zone (about {zoneRadiusMiles.core}&ndash;
             {zoneRadiusMiles.extended} miles) has a ${travelFee.extended} travel fee, waived when two or more vehicles
-            are serviced at the same address on the same visit. A single-vehicle booking in the Extended zone needs a $
-            {extendedDeposit} deposit to hold the slot, credited to your bill (see our{" "}
-            <Link href="/cancellation-policy#deposits">Cancellation Policy</Link>). Roadside travel rules are in{" "}
-            <a href="#roadside">Roadside assistance</a>.
+            are serviced at the same address on the same visit. Oil services have no deposit. Roadside travel rules are
+            in <a href="#roadside">Roadside assistance</a>.
           </li>
           <li>
             <strong>Add-ons.</strong> Engine and cabin air filters and wiper blades (each from $20) are charged at the price

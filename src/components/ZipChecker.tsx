@@ -2,7 +2,7 @@
 
 import { useId, useState } from "react";
 import Link from "next/link";
-import { checkZip, travelFee, extendedDeposit, serviceWindows, type ServiceWindow, type ZipResult } from "@/lib/serviceArea";
+import { checkZip, travelFee, serviceWindows, type ServiceWindow, type ZipResult } from "@/lib/serviceArea";
 import { roadsideReach } from "@/lib/roadside";
 import { site } from "@/lib/site";
 
@@ -51,8 +51,7 @@ export default function ZipChecker({ onResult }: { onResult?: (result: ZipResult
         {result?.status === "extended" && (
           <p className="text-navy-900">
             <span className="font-bold">{result.town} is in our Extended zone.</span> +${travelFee.extended} travel,
-            waived for 2+ cars at the same address. Single-car bookings need a ${extendedDeposit} deposit to
-            hold the slot, credited to your bill.{" "}
+            waived for 2+ cars at the same address.{" "}
             <Link href={`${site.bookHref}?zip=${zip}`} className="font-semibold text-royal-600 hover:text-navy-900">
               Book now →
             </Link>
@@ -64,11 +63,11 @@ export default function ZipChecker({ onResult }: { onResult?: (result: ZipResult
 
         {result?.status === "none" && (
           <p className="text-navy-900">
-            <span className="font-bold">We don&apos;t cover {zip} yet.</span> Call us at{" "}
+            <span className="font-bold">We may cover your area!</span> Call or text us at{" "}
             <a href={site.phoneHref} className="font-semibold text-royal-600 hover:text-navy-900">
               {site.phoneDisplay}
             </a>{" "}
-            and we&apos;ll let you know when we expand.
+            and we&apos;ll confirm if we can reach you.
           </p>
         )}
       </div>
@@ -80,7 +79,7 @@ function WindowNote({ window }: { window: ServiceWindow }) {
   const w = serviceWindows[window];
   return (
     <p className="mt-1.5 text-muted">
-      <span className="font-semibold text-navy-900">Your service window:</span> {w.label}, {w.time} · Mon–Sat
+      <span className="font-semibold text-navy-900">Your service window:</span> {w.label}, {w.time} · Mon–Sun
     </p>
   );
 }

@@ -5,7 +5,6 @@ import SiteFooter from "@/components/SiteFooter";
 import LegalPage, { type LegalSection } from "@/components/legal/LegalPage";
 import { site } from "@/lib/site";
 import { roadside } from "@/lib/roadside";
-import { extendedDeposit, zoneRadiusMiles } from "@/lib/serviceArea";
 
 export const metadata: Metadata = {
   title: "Cancellation & Refund Policy | European Mobile Lube",
@@ -112,34 +111,6 @@ const sections: LegalSection[] = [
     ),
   },
   {
-    id: "deposits",
-    title: "Extended-zone deposits",
-    content: (
-      <>
-        <p>
-          Oil services in our Extended zone ({zoneRadiusMiles.core}&ndash;{zoneRadiusMiles.extended} miles from
-          Yonkers) for a <strong>single vehicle</strong> need a <strong>${extendedDeposit} deposit by Zelle</strong> to
-          hold the slot. It is credited toward your total. It is not an extra charge. No deposit is needed when two or
-          more vehicles are booked at the same address.
-        </p>
-        <ul>
-          <li>
-            <strong>You cancel or reschedule {noticeHours} or more hours before your appointment:</strong> we refund the
-            deposit in full, or carry it over to your new time.
-          </li>
-          <li>
-            <strong>You cancel late or are not there when we arrive:</strong> the deposit is kept and counts as the
-            late-cancellation fee. You are not charged the fee again.
-          </li>
-          <li>
-            <strong>We reschedule (for example, for weather):</strong> the deposit carries over or is refunded in full,
-            as you prefer.
-          </li>
-        </ul>
-      </>
-    ),
-  },
-  {
     id: "roadside-deposits",
     title: "Roadside deposits",
     content: (
@@ -227,7 +198,6 @@ export default function CancellationPolicyPage() {
             `Cancel or reschedule free of charge up to ${noticeHours} hours before your appointment.`,
             `Late cancellations and no-shows have a $${lateFee} fee, added to your next booking.`,
             "Heavy rain or snow? We'll reschedule you for free. We decide by the morning of your appointment.",
-            `Single-car bookings ${zoneRadiusMiles.core}–${zoneRadiusMiles.extended} miles out need a $${extendedDeposit} deposit, credited to your bill.`,
             `Roadside deposits ($${roadside.deposit}) are credited to your bill and refunded in full if you cancel before we set off.`,
             "You pay after the service, and you're never charged for work we didn't complete.",
           ]}

@@ -32,11 +32,14 @@ export default function BookingFlow() {
   const params = useSearchParams();
   const zipId = useId();
   const step2Ref = useRef<HTMLElement>(null);
+  const scheduleRef = useRef<HTMLElement>(null);
 
   const [zipState, setZipState] = useState<ZipState>({ zip: "", coverage: null, checked: false });
   const [tierId, setTierId] = useState<string>("");
   const [cars, setCars] = useState(1);
   const [extras, setExtras] = useState<string[]>([]);
+  // The Acuity calendar stays hidden until the customer taps "Pick your time".
+  const [showCalendar, setShowCalendar] = useState(false);
 
   // Pre-fill from homepage links: /book?zip=10701 and /book?tier=euro-v8
   useEffect(() => {
@@ -46,6 +49,11 @@ export default function BookingFlow() {
     if (tier) setTierId(tier.id);
   }, [params]);
 
+  // Once revealed, scroll the calendar into view.
+  useEffect(() => {
+    if (showCalendar) scheduleRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+  }, [showCalendar]);
+
   const { zip, coverage, checked } = zipState;
   const tier = findTier(tierId);
   const step = !coverage ? 1 : !tier ? 2 : 3;
@@ -53,6 +61,7 @@ export default function BookingFlow() {
   function onZip(value: string) {
     const next = readZip(value);
     setZipState(next);
+    setShowCalendar(false);
     // On phones, bring step 2 into view once the ZIP is confirmed.
     if (next.coverage && !zipState.coverage && window.innerWidth < 1024) {
       requestAnimationFrame(() => step2Ref.current?.scrollIntoView({ behavior: "smooth", block: "start" }));
@@ -85,8 +94,8 @@ export default function BookingFlow() {
               {checked && !coverage && (
                 <div className="rounded-xl bg-silver-100 p-4 text-navy-900">
                   <p>
-                    <span className="font-bold">We don&apos;t cover {zip} yet.</span> We service within{" "}
-                    {zoneRadiusMiles.extended} miles of Yonkers. Call or text us and we&apos;ll see what we can do.
+                    <span className="font-bold">We may cover your area!</span> Call or text us and we&apos;ll confirm
+                    if we can reach you — we&apos;re always looking to expand.
                   </p>
                   <ContactButtons className="mt-4" />
                 </div>
@@ -153,7 +162,14 @@ export default function BookingFlow() {
         <aside className="lg:sticky lg:top-28">
           <StepCard n={3} title="Pick a time & book" locked={step < 3}>
             {coverage && tier ? (
-              <Summary zip={zip} coverage={coverage} tier={tier} cars={cars} extras={extras} />
+              <Summary
+                zip={zip}
+                coverage={coverage}
+                tier={tier}
+                cars={cars}
+                extras={extras}
+                onPickTime={() => setShowCalendar(true)}
+              />
             ) : (
               <p className="text-sm text-muted">
                 {coverage ? "Choose your car above to see your price." : "Enter your ZIP code to get started."}
@@ -163,10 +179,26 @@ export default function BookingFlow() {
         </aside>
       </div>
 
-      {acuity && coverage && tier && (
-        <section aria-label="Choose your appointment time" className="mt-10">
+      {acuity && coverage && tier && showCalendar && (
+        <section
+          ref={scheduleRef}
+          id="schedule"
+          aria-label="Choose your appointment time"
+          className="mt-10 scroll-mt-24"
+        >
+          <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
+            <p className="text-sm font-semibold text-navy-900">Pick your {windowText(coverage.window)} time</p>
+            <a
+              href={acuityUrl(acuity, coverage)}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-sm font-semibold text-royal-600 hover:underline"
+            >
+              Open booking page in a new tab ↗
+            </a>
+          </div>
           <iframe
-            src={acuityUrl(acuity, coverage, cars)}
+            src={acuityUrl(acuity, coverage)}
             title="Schedule your appointment"
             className="h-[900px] w-full rounded-2xl border border-silver-300/70"
           />
@@ -302,12 +334,14 @@ function Summary({
   tier,
   cars,
   extras,
+  onPickTime,
 }: {
   zip: string;
   coverage: Coverage;
   tier: Tier;
   cars: number;
   extras: string[];
+  onPickTime: () => void;
 }) {
   const est = estimate(tier, cars, coverage, extras);
   const body = smsBody({ zip, coverage, tier, cars, addOns: extras, total: est.total, isFrom: est.isFrom });
@@ -344,48 +378,47 @@ function Summary({
         Plus sales tax. Final price confirmed after a VIN check. Pay after the service: cash, Zelle or card.
       </p>
 
-      {est.deposit > 0 && (
-        <p className="mt-3 rounded-xl bg-silver-100 p-3 text-xs leading-relaxed text-navy-900">
-          <span className="font-semibold">{usd(est.deposit)} deposit</span> holds single-car slots in the Extended zone.
-          It comes off your total.
-        </p>
+      {acuity ? (
+        <button
+          type="button"
+          onClick={onPickTime}
+          className="btn-shine mt-5 flex h-13 w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-navy-900 via-navy-800 to-royal-600 font-semibold text-white shadow-xl shadow-royal-600/25"
+        >
+          <CalendarIcon />
+          Pick your time
+        </button>
+      ) : (
+        <a
+          href={smsHref(body)}
+          className="btn-shine mt-5 flex h-13 w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-navy-900 via-navy-800 to-royal-600 font-semibold text-white shadow-xl shadow-royal-600/25"
+        >
+          <CalendarIcon />
+          Book Now
+        </a>
       )}
-
-      {!acuity && (
-        <>
-          <a
-            href={smsHref(body)}
-            className="btn-shine mt-5 flex h-13 w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-navy-900 via-navy-800 to-royal-600 font-semibold text-white shadow-xl shadow-royal-600/25"
-          >
-            <CalendarIcon />
-            Book Now
-          </a>
-          <div className="mt-3 grid grid-cols-2 gap-3">
-            <a
-              href={whatsappHref(body)}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex h-12 items-center justify-center gap-2 rounded-xl border border-[#25D366]/50 bg-[#25D366]/10 text-sm font-semibold text-[#128C7E] transition-colors hover:bg-[#25D366]/20"
-            >
-              <WhatsAppIcon />
-              WhatsApp
-            </a>
-            <a
-              href={site.phoneHref}
-              className="flex h-12 items-center justify-center gap-2 rounded-xl border border-navy-900/15 text-sm font-semibold text-navy-900 transition-colors hover:border-royal-500 hover:text-royal-600"
-            >
-              Call us
-            </a>
-          </div>
-          <p className="mt-4 text-xs leading-relaxed text-muted">
-            Book Now opens a text to us, and WhatsApp opens a chat, with these details filled in. Add your preferred day
-            and time and we&apos;ll confirm.
-            Same-day bookings need {bookingRules.sameDayNoticeHours} hours&apos; notice; next-day bookings close at{" "}
-            {bookingRules.nextDayCutoff}.
-          </p>
-        </>
-      )}
-      {acuity && <p className="mt-4 text-sm font-semibold text-royal-600">Pick your time in the calendar below ↓</p>}
+      <div className="mt-3 grid grid-cols-2 gap-3">
+        <a
+          href={whatsappHref(body)}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="flex h-12 items-center justify-center gap-2 rounded-xl border border-[#25D366]/50 bg-[#25D366]/10 text-sm font-semibold text-[#128C7E] transition-colors hover:bg-[#25D366]/20"
+        >
+          <WhatsAppIcon />
+          WhatsApp
+        </a>
+        <a
+          href={site.phoneHref}
+          className="flex h-12 items-center justify-center gap-2 rounded-xl border border-navy-900/15 text-sm font-semibold text-navy-900 transition-colors hover:border-royal-500 hover:text-royal-600"
+        >
+          Call us
+        </a>
+      </div>
+      <p className="mt-4 text-xs leading-relaxed text-muted">
+        {acuity
+          ? `Choose a ${windowText(coverage.window)} time in the calendar below. Prefer to chat? WhatsApp opens with these details filled in.`
+          : "Book Now opens a text to us, and WhatsApp opens a chat, with these details filled in. Add your preferred day and time and we'll confirm."}{" "}
+        Same-day bookings need {bookingRules.sameDayNoticeHours} hours&apos; notice.
+      </p>
     </div>
   );
 }

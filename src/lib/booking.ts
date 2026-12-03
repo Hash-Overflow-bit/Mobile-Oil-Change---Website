@@ -1,26 +1,30 @@
 // Booking flow: rules, price estimate and the hand-off to scheduling.
-// Until Acuity is connected the last step is "Text us to book" (a pre-filled SMS).
-// To switch to the embedded Acuity calendar, fill in `acuity` below — no other code changes.
+// With `acuity` set, the last step embeds the Acuity calendar for the customer's window.
+// Set `acuity` to null to fall back to "Book Now" (a pre-filled SMS) — no other code changes.
 import { tiers, addOns, discounts, usd, type Tier } from "@/lib/pricing";
-import { extendedDeposit, serviceWindows, travelFee, type ServiceWindow, type ZipResult } from "@/lib/serviceArea";
+import { serviceWindows, travelFee, type ServiceWindow, type ZipResult } from "@/lib/serviceArea";
 import { site } from "@/lib/site";
 
 type AcuityConfig = {
   owner: string;
-  // One calendar per route window (non-overlapping hours, so one technician can't be double-booked).
-  calendars: Record<ServiceWindow, string>;
-  appointmentTypes: {
-    single: string; // 1 car, 60 min
-    multi: string; // 2+ cars, 120 min, no travel fee
-    extendedSingle: string; // 1 car in the Extended zone, $25 deposit
-  };
+  calendarID: string;
+  // One appointment type per route window; each has its own hours in Acuity (Starter plan: one calendar,
+  // 1 booking per slot, so the technician can't be double-booked across windows).
+  appointmentTypes: Record<ServiceWindow, string>;
 };
 
-// TODO: set once the client shares Acuity access.
-export const acuity: AcuityConfig | null = null;
+export const acuity: AcuityConfig | null = {
+  owner: "40807569",
+  calendarID: "14752969",
+  appointmentTypes: {
+    morning: "101074881",
+    midday: "101074890",
+    afternoon: "101074909",
+  },
+};
 
 export const bookingRules = {
-  days: "Mon–Sat",
+  days: "Mon–Sun",
   sameDayNoticeHours: 2,
   nextDayCutoff: "6 PM the evening before",
   maxCarsOnline: 6,
@@ -33,7 +37,6 @@ export type EstimateLine = { label: string; amount: number; note?: string };
 export type Estimate = {
   lines: EstimateLine[];
   total: number;
-  deposit: number; // part of the total, paid to hold the slot
   isFrom: boolean; // add-ons are "from" prices, so the total is a starting price
 };
 
@@ -60,8 +63,7 @@ export function estimate(tier: Tier, cars: number, coverage: Coverage, extras: s
   }
 
   const total = lines.reduce((sum, l) => sum + l.amount, 0);
-  const deposit = coverage.status === "extended" && !multi ? extendedDeposit : 0;
-  return { lines, total, deposit, isFrom: picked.length > 0 };
+  return { lines, total, isFrom: picked.length > 0 };
 }
 
 export function findTier(id: string | null | undefined): Tier | undefined {
@@ -106,17 +108,11 @@ export function smsHref(body: string): string {
   return `${site.phoneHref.replace("tel:", "sms:")}?&body=${encodeURIComponent(body)}`;
 }
 
-export function acuityUrl(cfg: AcuityConfig, coverage: Coverage, cars: number): string {
-  const type =
-    cars >= 2
-      ? cfg.appointmentTypes.multi
-      : coverage.status === "extended"
-        ? cfg.appointmentTypes.extendedSingle
-        : cfg.appointmentTypes.single;
+export function acuityUrl(cfg: AcuityConfig, coverage: Coverage): string {
   const params = new URLSearchParams({
     owner: cfg.owner,
-    calendarID: cfg.calendars[coverage.window],
-    appointmentType: type,
+    calendarID: cfg.calendarID,
+    appointmentType: cfg.appointmentTypes[coverage.window],
   });
   return `https://app.acuityscheduling.com/schedule.php?${params}`;
 }

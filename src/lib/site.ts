@@ -18,7 +18,7 @@ export const site = {
   },
   bookHref: "/book",
   area: "Westchester County, NY",
-  hours: "Mon–Sat, 8 AM – 6 PM",
+  hours: "Mon–Sun, 8 AM – 6 PM",
   nav: [
     { label: "How It Works", href: "/#how-it-works" },
     { label: "Pricing", href: "/#pricing" },

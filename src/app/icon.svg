@@ -59,8 +59,8 @@
   <!-- name -->
   <g font-family="'Arial Black','Helvetica Neue',Arial,sans-serif" font-weight="900" text-anchor="middle"
      fill="url(#letters)" stroke="#0A1F44" stroke-width="1.5" paint-order="stroke">
-    <text x="256" y="214" font-size="46" textLength="300" lengthAdjust="spacingAndGlyphs">EUROPEAN</text>
-    <text x="256" y="268" font-size="50" textLength="384" lengthAdjust="spacingAndGlyphs">MOBILE LUBE</text>
+    <text x="256" y="214" font-size="46" textLength="210" lengthAdjust="spacingAndGlyphs">QUICK</text>
+    <text x="256" y="268" font-size="42" textLength="400" lengthAdjust="spacingAndGlyphs">MOBILE EURO LUBE</text>
   </g>
   <text x="256" y="300" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="18"
         text-anchor="middle" fill="#C9D1DC" textLength="218" lengthAdjust="spacing">PREMIUM SERVICE</text>

@@ -29,8 +29,8 @@ export default function SiteHeader() {
         <Link href="/" className="flex shrink-0 items-center gap-2.5 sm:gap-3" aria-label={`${site.name} home`}>
           <Image src="/brand/eml-badge.svg" alt="" width={56} height={56} priority className="h-11 w-11 sm:h-14 sm:w-14" />
           <span className="whitespace-nowrap leading-none max-[359px]:hidden">
-            <span className="block text-[10px] font-semibold tracking-[0.3em] text-royal-600">EUROPEAN</span>
-            <span className="block text-base font-extrabold tracking-tight text-navy-900 sm:text-xl">Mobile Lube</span>
+            <span className="block text-[10px] font-semibold tracking-[0.3em] text-royal-600">QUICK</span>
+            <span className="block text-base font-extrabold tracking-tight text-navy-900 sm:text-xl">Mobile Euro Lube</span>
           </span>
         </Link>
 

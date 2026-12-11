@@ -81,8 +81,8 @@ export default function SiteFooter() {
             <Link href="/" className="inline-flex items-center gap-3" aria-label={`${site.name} home`}>
               <Image src="/brand/eml-badge.svg" alt="" width={72} height={72} className="h-[72px] w-[72px]" />
               <span className="leading-none">
-                <span className="block text-[10px] font-semibold tracking-[0.3em] text-sky-400">EUROPEAN</span>
-                <span className="block text-xl font-extrabold tracking-tight text-white">Mobile Lube</span>
+                <span className="block text-[10px] font-semibold tracking-[0.3em] text-sky-400">QUICK</span>
+                <span className="block text-xl font-extrabold tracking-tight text-white">Mobile Euro Lube</span>
               </span>
             </Link>
             <p className="mt-5 max-w-xs text-sm leading-relaxed">
@@ -200,7 +200,7 @@ export default function SiteFooter() {
           color: "transparent",
         }}
       >
-        EML
+        QMEL
       </div>
     </footer>
   );

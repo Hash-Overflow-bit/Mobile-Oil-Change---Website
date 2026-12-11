@@ -6,9 +6,9 @@ import LegalPage, { type LegalSection } from "@/components/legal/LegalPage";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Privacy Policy | European Mobile Lube",
+  title: "Privacy Policy | Quick Mobile Euro Lube",
   description:
-    "How European Mobile Lube collects, uses, shares and protects your personal information, including text-message (SMS) privacy, and the choices you have.",
+    "How Quick Mobile Euro Lube collects, uses, shares and protects your personal information, including text-message (SMS) privacy, and the choices you have.",
 };
 
 const sections: LegalSection[] = [

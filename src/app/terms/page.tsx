@@ -9,9 +9,9 @@ import { travelFee, zoneRadiusMiles } from "@/lib/serviceArea";
 import { roadside } from "@/lib/roadside";
 
 export const metadata: Metadata = {
-  title: "Terms & Conditions | European Mobile Lube",
+  title: "Terms & Conditions | Quick Mobile Euro Lube",
   description:
-    "The terms that apply when you book a mobile oil change or roadside service with European Mobile Lube in Westchester County, NY: booking, service location, pricing, payment, roadside rules, warranty records and text messages.",
+    "The terms that apply when you book a mobile oil change or roadside service with Quick Mobile Euro Lube in Westchester County, NY: booking, service location, pricing, payment, roadside rules, warranty records and text messages.",
 };
 
 const sections: LegalSection[] = [

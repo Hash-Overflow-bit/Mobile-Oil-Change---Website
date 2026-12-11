@@ -108,11 +108,66 @@ export function smsHref(body: string): string {
   return `${site.phoneHref.replace("tel:", "sms:")}?&body=${encodeURIComponent(body)}`;
 }
 
-export function acuityUrl(cfg: AcuityConfig, coverage: Coverage): string {
+// Acuity intake form field IDs for the "Vehicle & Service Details" form (id=3440426).
+const FIELD = {
+  address: "19521934",
+  vehicle: "19521935",
+  engineType: "19521937",
+  numVehicles: "19521940",
+  addOns: "19521950",
+  notes: "19521953",
+};
+
+// Map website tier IDs to the exact option text in the Acuity engine-type dropdown.
+const TIER_TO_ACUITY: Record<string, string> = {
+  "euro-4-cyl": "European 4-cylinder ($185)",
+  "euro-6-cyl": "European 6-cylinder / V6 ($235)",
+  "euro-v8": "European V8 ($285)",
+  "sprinter-diesel": "Sprinter diesel PM ($320)",
+};
+
+export type AcuityFill = {
+  zip: string;
+  coverage: Coverage;
+  tier: Tier;
+  cars: number;
+  extras: string[];
+  total: number;
+  isFrom: boolean;
+};
+
+export function acuityUrl(cfg: AcuityConfig, coverage: Coverage, fill?: AcuityFill): string {
   const params = new URLSearchParams({
     owner: cfg.owner,
     calendarID: cfg.calendarID,
     appointmentType: cfg.appointmentTypes[coverage.window],
   });
+
+  if (fill) {
+    // Pre-fill service address with town + ZIP as a starting point (customer adds street).
+    params.set(`field:${FIELD.address}`, `${fill.coverage.town}, NY ${fill.zip}`);
+
+    // Pre-fill engine type dropdown with the Acuity option that matches the chosen tier.
+    const acuityEngine = TIER_TO_ACUITY[fill.tier.id];
+    if (acuityEngine) params.set(`field:${FIELD.engineType}`, acuityEngine);
+
+    // Pre-fill number of vehicles.
+    params.set(`field:${FIELD.numVehicles}`, String(fill.cars));
+
+    // Pre-fill parking/notes with a booking summary Jose can read at a glance.
+    const zone =
+      fill.coverage.status === "extended"
+        ? fill.cars >= 2
+          ? "Extended zone (travel waived, 2+ cars)"
+          : `Extended zone (+${usd(travelFee.extended)} travel)`
+        : "Core zone (free travel)";
+    const addOnLine = fill.extras.length ? ` · Add-ons: ${fill.extras.join(", ").replace(/&/g, "and")}` : "";
+    const est = `${fill.isFrom ? "from " : ""}${usd(fill.total)}`;
+    params.set(
+      `field:${FIELD.notes}`,
+      `[Booking summary] ZIP: ${fill.zip} · ${fill.coverage.town} · ${zone} · ${windowText(fill.coverage.window)} · ${fill.tier.name}${fill.cars > 1 ? ` ×${fill.cars}` : ""}${addOnLine} · Est. ${est}`,
+    );
+  }
+
   return `https://app.acuityscheduling.com/schedule.php?${params}`;
 }

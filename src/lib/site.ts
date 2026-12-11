@@ -1,7 +1,7 @@
 // Business details used across the site.
-// TODO: email still to confirm.
+
 export const site = {
-  name: "European Mobile Lube",
+  name: "Quick Mobile Euro Lube",
   tagline: "Luxury vehicle care at your doorstep",
   // Primary number (Westchester 914) — shown in the header, buttons and ZIP checker.
   phoneDisplay: "(914) 510-7716",
@@ -9,8 +9,7 @@ export const site = {
   // Second number is the WhatsApp line: its links open a WhatsApp chat, not a call (FaceTime on a Mac).
   phone2Display: "(646) 652-9547",
   whatsappHref: "https://wa.me/16466529547",
-  // PLACEHOLDER: replace with the real inbox before launch (mail to this address may bounce).
-  email: "info@europeanmobilelube.com",
+  email: "info@quickmobileeurolube.com",
   address: {
     street: "23 Saw Mill River Road",
     city: "Yonkers",

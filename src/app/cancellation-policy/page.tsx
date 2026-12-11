@@ -7,9 +7,9 @@ import { site } from "@/lib/site";
 import { roadside } from "@/lib/roadside";
 
 export const metadata: Metadata = {
-  title: "Cancellation & Refund Policy | European Mobile Lube",
+  title: "Cancellation & Refund Policy | Quick Mobile Euro Lube",
   description:
-    "How to cancel or reschedule a European Mobile Lube oil service, late-cancellation and no-show fees, weather rescheduling, roadside deposits and refunds.",
+    "How to cancel or reschedule a Quick Mobile Euro Lube oil service, late-cancellation and no-show fees, weather rescheduling, roadside deposits and refunds.",
 };
 
 const lateFee = 25;

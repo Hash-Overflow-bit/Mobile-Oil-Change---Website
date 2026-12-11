@@ -14,6 +14,7 @@ import {
   smsHref,
   whatsappHref,
   windowText,
+  type AcuityFill,
   type Coverage,
 } from "@/lib/booking";
 import { site } from "@/lib/site";
@@ -179,31 +180,36 @@ export default function BookingFlow() {
         </aside>
       </div>
 
-      {acuity && coverage && tier && showCalendar && (
-        <section
-          ref={scheduleRef}
-          id="schedule"
-          aria-label="Choose your appointment time"
-          className="mt-10 scroll-mt-24"
-        >
-          <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
-            <p className="text-sm font-semibold text-navy-900">Pick your {windowText(coverage.window)} time</p>
-            <a
-              href={acuityUrl(acuity, coverage)}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-sm font-semibold text-royal-600 hover:underline"
-            >
-              Open booking page in a new tab ↗
-            </a>
-          </div>
-          <iframe
-            src={acuityUrl(acuity, coverage)}
-            title="Schedule your appointment"
-            className="h-[900px] w-full rounded-2xl border border-silver-300/70"
-          />
-        </section>
-      )}
+      {acuity && coverage && tier && showCalendar && (() => {
+        const est = estimate(tier, cars, coverage, extras);
+        const fill: AcuityFill = { zip, coverage, tier, cars, extras, total: est.total, isFrom: est.isFrom };
+        const url = acuityUrl(acuity, coverage, fill);
+        return (
+          <section
+            ref={scheduleRef}
+            id="schedule"
+            aria-label="Choose your appointment time"
+            className="mt-10 scroll-mt-24"
+          >
+            <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
+              <p className="text-sm font-semibold text-navy-900">Pick your {windowText(coverage.window)} time</p>
+              <a
+                href={url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-sm font-semibold text-royal-600 hover:underline"
+              >
+                Open booking page in a new tab ↗
+              </a>
+            </div>
+            <iframe
+              src={url}
+              title="Schedule your appointment"
+              className="h-[900px] w-full rounded-2xl border border-silver-300/70"
+            />
+          </section>
+        );
+      })()}
     </div>
   );
 }

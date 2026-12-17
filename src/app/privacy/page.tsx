@@ -110,8 +110,8 @@ const sections: LegalSection[] = [
     content: (
       <>
         <p>
-          If you agree to receive text messages, we use your mobile number to send appointment confirmations,
-          reminders, arrival updates, a follow-up after your service and service-due reminders. Our text messages
+          If you agree to receive text messages, we use your mobile number to send a booking confirmation,
+          one reminder before your appointment and one follow-up after your service asking for a review. Our text messages
           are sent through a messaging provider (Twilio).
         </p>
         <p className="callout">

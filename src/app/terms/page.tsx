@@ -430,17 +430,17 @@ const sections: LegalSection[] = [
       <>
         <p>
           When you book with us and provide your mobile number, you can choose to receive text messages from {site.name}
-          . These terms apply to our text messaging program.
+          by checking the optional text-message box on our booking form. These terms apply to our text messaging
+          program.
         </p>
         <ul>
           <li>
-            <strong>What we send.</strong> Appointment confirmations, arrival updates and reminders (for example, 2
-            hours before your appointment), roadside dispatch updates, a follow-up after your service that may include
-            a review link, and service reminders when your next oil change is due.
+            <strong>What we send.</strong> Three kinds of messages about your appointment: a booking confirmation,
+            one reminder the day before your appointment, and one follow-up after your service asking for a Google
+            review (it includes a review link). We do not send promotional messages through this program.
           </li>
           <li>
-            <strong>Frequency.</strong> Message frequency varies, typically 2&ndash;5 messages per appointment plus
-            occasional service-due reminders.
+            <strong>Frequency.</strong> Up to 3 messages per appointment.
           </li>
           <li>
             <strong>Cost.</strong> Message and data rates may apply, according to your mobile plan.

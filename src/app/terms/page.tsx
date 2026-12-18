@@ -23,7 +23,7 @@ const sections: LegalSection[] = [
         <p>
           These Terms &amp; Conditions (the &ldquo;Terms&rdquo;) are an agreement between you and {site.name} (&ldquo;
           {site.name},&rdquo; &ldquo;we,&rdquo; &ldquo;us&rdquo; or &ldquo;our&rdquo;), a mobile vehicle-maintenance
-          business based at {site.address.street}, {site.address.city}, {site.address.region}.
+          business operated by {site.legalName} (doing business as {site.name}) and based at {site.address.street}, {site.address.city}, {site.address.region}.
         </p>
         <p>
           They apply when you use our website, book an appointment, receive a service from us or receive text messages

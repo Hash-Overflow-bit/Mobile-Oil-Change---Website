@@ -173,7 +173,7 @@ export default function SiteFooter() {
         {/* Bottom bar */}
         <div className="flex flex-col gap-3 border-t border-white/10 py-6 text-xs sm:flex-row sm:items-center sm:justify-between">
           <p>
-            © {year} {site.name}. Fully insured.
+            © {year} {site.name}, a trade name of {site.legalName}. Fully insured.
           </p>
           <nav aria-label="Legal" className="flex flex-wrap gap-x-5">
             <Link href="/privacy" className={linkClass}>

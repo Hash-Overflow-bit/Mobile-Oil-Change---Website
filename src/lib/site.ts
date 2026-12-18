@@ -2,6 +2,7 @@
 
 export const site = {
   name: "Quick Mobile Euro Lube",
+  legalName: "Sebastian Online Store Corp",
   tagline: "Luxury vehicle care at your doorstep",
   // Primary number (Westchester 914) — shown in the header, buttons and ZIP checker.
   phoneDisplay: "(914) 510-7716",

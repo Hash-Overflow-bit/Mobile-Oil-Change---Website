@@ -19,7 +19,7 @@ const sections: LegalSection[] = [
       <>
         <p>
           This Privacy Policy explains how {site.name} (&ldquo;we,&rdquo; &ldquo;us&rdquo; or &ldquo;our&rdquo;),
-          based at {site.address.street}, {site.address.city}, {site.address.region}, collects, uses, shares and
+          operated by {site.legalName} (doing business as {site.name}) and based at {site.address.street}, {site.address.city}, {site.address.region}, collects, uses, shares and
           protects personal information when you visit our website, book an appointment, receive a service or
           communicate with us.
         </p>

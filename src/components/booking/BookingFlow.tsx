@@ -202,14 +202,35 @@ export default function BookingFlow() {
                 Open booking page in a new tab ↗
               </a>
             </div>
-            <iframe
-              src={url}
-              title="Schedule your appointment"
-              className="h-[900px] w-full rounded-2xl border border-silver-300/70"
-            />
+            <CalendarFrame key={url} url={url} />
           </section>
         );
       })()}
+    </div>
+  );
+}
+
+// The scheduling page can take a few seconds to load; show a message instead of a blank box.
+function CalendarFrame({ url }: { url: string }) {
+  const [loaded, setLoaded] = useState(false);
+  return (
+    <div className="relative h-[900px] w-full">
+      <iframe
+        src={url}
+        title="Schedule your appointment"
+        onLoad={() => setLoaded(true)}
+        className="h-full w-full rounded-2xl border border-silver-300/70"
+      />
+      {!loaded && (
+        <div
+          role="status"
+          className="absolute inset-0 flex flex-col items-center justify-start gap-4 rounded-2xl border border-silver-300/70 bg-white pt-24"
+        >
+          <span aria-hidden className="h-9 w-9 animate-spin rounded-full border-[3px] border-silver-300 border-t-royal-500" />
+          <p className="font-semibold text-navy-900">Loading available times…</p>
+          <p className="max-w-xs px-4 text-center text-sm text-muted">This can take a few seconds.</p>
+        </div>
+      )}
     </div>
   );
 }

@@ -27,10 +27,13 @@ export default function ServiceArea() {
 
         <nav aria-label="Mobile oil change by town" className="mt-14">
           <h3 className="text-xs font-semibold uppercase tracking-[0.2em] text-navy-900">Mobile oil change by town</h3>
-          <ul className="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-sm">
+          <ul className="mt-3 flex flex-wrap gap-2 text-sm">
             {towns.map((t) => (
               <li key={t.name}>
-                <Link href={townPath(t.name)} className="inline-block py-1 font-medium text-royal-600 hover:text-navy-900">
+                <Link
+                  href={townPath(t.name)}
+                  className="inline-flex min-h-11 items-center rounded-full bg-white px-4 font-semibold text-royal-600 shadow-sm shadow-navy-900/5 transition-colors hover:bg-navy-900/5 hover:text-navy-900"
+                >
                   {t.name}
                 </Link>
               </li>

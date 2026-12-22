@@ -185,6 +185,9 @@ export default function SiteFooter() {
             <Link href="/cancellation-policy" className={linkClass}>
               Cancellation Policy
             </Link>
+            <Link href="/es" hrefLang="es" lang="es" className={linkClass}>
+              Español
+            </Link>
           </nav>
         </div>
       </div>

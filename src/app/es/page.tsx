@@ -19,16 +19,23 @@ export const metadata: Metadata = {
   twitter: { card: "summary", title, description },
 };
 
+const tierNamesEs: Record<string, string> = {
+  "euro-4-cyl": "Euro 4 cilindros",
+  "euro-6-cyl": "Euro 6 cilindros / V6",
+  "euro-v8": "Euro V8",
+  "sprinter-diesel": "Sprinter diésel",
+};
+
 const steps = [
   { n: "1", t: "Reserve en línea", d: "Indique su auto y su código postal, y vea su precio antes de reservar." },
-  { n: "2", t: "Vamos a usted", d: "Le confirmamos la cita y llegamos a su casa, oficina o flotilla en la ventana de horario de su zona." },
+  { n: "2", t: "Vamos a usted", d: "Le confirmamos la cita y llegamos a su casa, oficina o flotilla en el horario asignado a su zona." },
   { n: "3", t: "Listo para manejar", d: "Aceite sintético con especificación del fabricante, filtro OEM y lavado sin agua gratis. Usted paga después del servicio." },
 ];
 
 const faqs = [
   {
     q: "¿Hacen cambios de aceite a domicilio en Westchester?",
-    a: `Sí. Vamos a su casa, oficina o flotilla en todo el condado de Westchester. Dentro de ${zoneRadiusMiles.core} millas de nuestra base en Yonkers el traslado es gratis; entre ${zoneRadiusMiles.core} y ${zoneRadiusMiles.extended} millas se cobran $${travelFee.extended} (no se cobra si son 2 o más vehículos en la misma dirección).`,
+    a: `Sí. Vamos a su casa, oficina o flotilla en todo el condado de Westchester. Dentro de ${zoneRadiusMiles.core} millas de nuestra base en Yonkers el traslado es gratis; entre ${zoneRadiusMiles.core} y ${zoneRadiusMiles.extended} millas el traslado cuesta $${travelFee.extended} (sin cargo si son 2 o más vehículos en la misma dirección).`,
   },
   {
     q: "¿Cuánto cuesta?",
@@ -40,7 +47,7 @@ const faqs = [
   },
   {
     q: "¿Cómo cambio o cancelo mi cita?",
-    a: `Llámenos al ${site.phone2Display} o escríbanos por WhatsApp. Las políticas completas están en la página de cancelación.`,
+    a: `Llámenos al ${site.phoneDisplay} o escríbanos por WhatsApp. Las políticas completas están en la página de cancelación (en inglés).`,
   },
 ];
 
@@ -54,7 +61,7 @@ export default function SpanishHome() {
     url: `${siteUrl}/es`,
     provider: { "@id": `${siteUrl}/#business` },
     areaServed: { "@type": "AdministrativeArea", name: "Westchester County, NY" },
-    offers: tiers.map((t) => ({ "@type": "Offer", name: t.name, price: t.price, priceCurrency: "USD" })),
+    offers: tiers.map((t) => ({ "@type": "Offer", name: tierNamesEs[t.id] ?? t.name, price: t.price, priceCurrency: "USD" })),
   };
 
   return (
@@ -113,7 +120,7 @@ export default function SpanishHome() {
             <ul className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
               {tiers.map((t) => (
                 <li key={t.id} className="rounded-2xl bg-white p-5 shadow-sm shadow-navy-900/5">
-                  <h3 className="text-lg font-bold text-navy-900">{t.name}</h3>
+                  <h3 className="text-lg font-bold text-navy-900">{tierNamesEs[t.id] ?? t.name}</h3>
                   <p className="mt-1 text-2xl font-extrabold text-navy-900">{usd(t.price)}</p>
                   <p className="mt-2 text-sm text-muted">Hasta {t.quarts} cuartos de aceite sintético</p>
                   <p className="mt-2 text-sm text-muted">Ejemplos: {t.fits}</p>
@@ -127,13 +134,17 @@ export default function SpanishHome() {
               Dónde trabajamos
             </h2>
             <p className="mt-3 max-w-2xl text-base leading-relaxed text-muted">
-              Salimos de Yonkers. Traslado gratis hasta {zoneRadiusMiles.core} millas; ${travelFee.extended} entre{" "}
-              {zoneRadiusMiles.core} y {zoneRadiusMiles.extended} millas. Horario: {site.hours}.
+              Salimos de Yonkers. Traslado gratis hasta {zoneRadiusMiles.core} millas; ${travelFee.extended} de traslado entre{" "}
+              {zoneRadiusMiles.core} y {zoneRadiusMiles.extended} millas. Horario: lunes a domingo, 8 AM a 6 PM.
             </p>
-            <ul className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm">
+            <ul className="mt-4 flex flex-wrap gap-2 text-sm">
               {towns.map((t) => (
                 <li key={t.name}>
-                  <Link href={townPath(t.name)} hrefLang="en" className="inline-block py-1 font-medium text-royal-600 hover:text-navy-900">
+                  <Link
+                    href={townPath(t.name)}
+                    hrefLang="en"
+                    className="inline-flex min-h-11 items-center rounded-full bg-white px-4 font-semibold text-royal-600 shadow-sm shadow-navy-900/5 transition-colors hover:bg-navy-900/5 hover:text-navy-900"
+                  >
                     {t.name}
                   </Link>
                 </li>

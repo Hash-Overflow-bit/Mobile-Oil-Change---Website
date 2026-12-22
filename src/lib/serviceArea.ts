@@ -6,7 +6,7 @@
 
 export type Zone = "core" | "extended";
 
-// Daily route waves: the ZIP decides the time of day, every day Mon–Sat is open.
+// Daily route waves: the ZIP decides the time of day, open every day, Mon–Sun (confirmed by the client).
 export type ServiceWindow = "morning" | "midday" | "afternoon";
 export const serviceWindows: Record<ServiceWindow, { label: string; time: string }> = {
   morning: { label: "Morning", time: "8:00 – 11:00 AM" },

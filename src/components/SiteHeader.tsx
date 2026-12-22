@@ -24,13 +24,13 @@ function PhoneIcon() {
 export default function SiteHeader() {
   return (
     <header className="sticky top-0 z-50 border-b border-silver-100 bg-white">
-      <div className="mx-auto flex h-20 max-w-[1360px] items-center justify-between gap-6 px-4 sm:px-6 lg:px-10">
+      <div className="mx-auto flex h-20 max-w-[1360px] items-center justify-between gap-6 px-4 max-[399px]:gap-3 max-[399px]:px-3 sm:px-6 lg:px-10">
         {/* Logo: full badge + readable wordmark */}
         <Link href="/" className="flex shrink-0 items-center gap-2.5 sm:gap-3" aria-label={`${site.name} home`}>
-          <Image src="/brand/eml-badge.svg" alt="" width={56} height={56} priority className="h-11 w-11 sm:h-14 sm:w-14" />
+          <Image src="/brand/eml-badge.svg" alt="" width={56} height={56} priority className="h-11 w-11 max-[399px]:h-10 max-[399px]:w-10 sm:h-14 sm:w-14" />
           <span className="whitespace-nowrap leading-none max-[359px]:hidden">
             <span className="block text-[10px] font-semibold tracking-[0.3em] text-royal-600">QUICK</span>
-            <span className="block text-base font-extrabold tracking-tight text-navy-900 sm:text-xl">Mobile Euro Lube</span>
+            <span className="block text-base font-extrabold tracking-tight text-navy-900 max-[399px]:text-sm sm:text-xl">Mobile Euro Lube</span>
           </span>
         </Link>
 
@@ -49,7 +49,7 @@ export default function SiteHeader() {
           </a>
           <Link
             href={site.bookHref}
-            className="btn-shine inline-flex h-11 items-center gap-2 whitespace-nowrap rounded-xl bg-gradient-to-r from-navy-900 to-royal-600 px-3.5 text-sm font-semibold text-white shadow-lg shadow-royal-600/20 sm:h-12 sm:px-5 sm:text-base"
+            className="btn-shine inline-flex h-11 items-center gap-2 whitespace-nowrap rounded-xl bg-gradient-to-r from-navy-900 to-royal-600 px-3.5 text-sm font-semibold text-white shadow-lg shadow-royal-600/20 max-[399px]:px-3 sm:h-12 sm:px-5 sm:text-base"
           >
             <ArrowIcon />
             Book Now

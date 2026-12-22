@@ -1,4 +1,6 @@
-import { travelFee, zoneRadiusMiles } from "@/lib/serviceArea";
+import Link from "next/link";
+import { towns, travelFee, zoneRadiusMiles } from "@/lib/serviceArea";
+import { townPath } from "@/lib/seo";
 import { roadside } from "@/lib/roadside";
 import ServiceAreaExplorer from "@/components/ServiceAreaExplorer";
 
@@ -22,6 +24,19 @@ export default function ServiceArea() {
         </div>
 
         <ServiceAreaExplorer />
+
+        <nav aria-label="Mobile oil change by town" className="mt-14">
+          <h3 className="text-xs font-semibold uppercase tracking-[0.2em] text-navy-900">Mobile oil change by town</h3>
+          <ul className="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-sm">
+            {towns.map((t) => (
+              <li key={t.name}>
+                <Link href={townPath(t.name)} className="inline-block py-1 font-medium text-royal-600 hover:text-navy-900">
+                  {t.name}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
       </div>
     </section>
   );

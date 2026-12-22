@@ -25,8 +25,10 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   const { town: slug } = await params;
   const town = findTown(slug);
   if (!town) return {};
-  const title = `Mobile Oil Change in ${town.name}, NY | European Cars | Quick Mobile Euro Lube`;
-  const description = `Mobile full-synthetic oil change in ${town.name}, NY for BMW, Mercedes, Audi, VW and Porsche, done at your home or office with a free waterless wash. From $${fromPrice}. ${town.zone === "core" ? "Free travel." : `$${travelFee.extended} travel.`} Book online.`;
+  const shortTitle = `Mobile Oil Change in ${town.name}, NY`;
+  // Keep titles under ~62 characters so Google does not cut them off.
+  const title = shortTitle.length + 3 + site.name.length <= 62 ? `${shortTitle} | ${site.name}` : shortTitle;
+  const description = `Mobile full-synthetic oil change in ${town.name}, NY for BMW, Mercedes, Audi, VW and Porsche. Free wash, from $${fromPrice}. ${town.zone === "core" ? "Free travel." : `$${travelFee.extended} travel.`}`;
   return {
     title,
     description,

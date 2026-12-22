@@ -11,8 +11,9 @@ const inter = Inter({
   display: "swap",
 });
 
-const title = "Mobile European Oil Change & Roadside Service in Westchester | Quick Mobile Euro Lube";
-const description = `Full-synthetic, OEM-spec oil changes with a free waterless car wash for BMW, Mercedes, Audi, VW, Porsche and more, at your home, office or fleet lot across Westchester County. From $${Math.min(...tiers.map((t) => t.price))}. Plus fast roadside help: jump-starts, flat tires, fuel and lockouts.`;
+// Title under ~60 characters and description under ~155, so Google does not cut them off in results.
+const title = "Mobile Euro Oil Change Westchester | Quick Mobile Euro Lube";
+const description = `Mobile full-synthetic oil changes for BMW, Mercedes, Audi, VW and Porsche in Westchester. Free waterless wash, from $${Math.min(...tiers.map((t) => t.price))}. Roadside help too.`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),

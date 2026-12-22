@@ -8,8 +8,8 @@ import { site } from "@/lib/site";
 import { towns, travelFee, zoneRadiusMiles } from "@/lib/serviceArea";
 import { fromPrice, siteUrl, townPath } from "@/lib/seo";
 
-const title = "Cambio de aceite a domicilio en Westchester, NY | Quick Mobile Euro Lube";
-const description = `Cambio de aceite sintético completo para BMW, Mercedes, Audi, VW y Porsche en su casa u oficina en Westchester, con lavado sin agua gratis. Desde $${fromPrice}. Reserve en línea; pague después del servicio.`;
+const title = "Cambio de aceite a domicilio Westchester | Quick Mobile Euro Lube";
+const description = `Cambio de aceite sintético a domicilio para BMW, Mercedes, Audi, VW y Porsche en Westchester. Lavado gratis, desde $${fromPrice}. Pague después.`;
 
 export const metadata: Metadata = {
   title,

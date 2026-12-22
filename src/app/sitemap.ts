@@ -8,6 +8,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: siteUrl, lastModified: now, changeFrequency: "monthly", priority: 1 },
     { url: `${siteUrl}/es`, lastModified: now, changeFrequency: "monthly", priority: 0.9 },
     { url: `${siteUrl}/book`, lastModified: now, changeFrequency: "monthly", priority: 0.9 },
+    { url: `${siteUrl}/mobile-oil-change`, lastModified: now, changeFrequency: "monthly", priority: 0.9 },
     ...towns.map((t) => ({
       url: `${siteUrl}${townPath(t.name)}`,
       lastModified: now,

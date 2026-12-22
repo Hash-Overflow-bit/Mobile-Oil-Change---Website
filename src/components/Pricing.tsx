@@ -11,7 +11,7 @@ function Arrow() {
   );
 }
 
-function PriceCard({ tier }: { tier: Tier }) {
+export function PriceCard({ tier }: { tier: Tier }) {
   const dark = tier.featured;
   return (
     <li

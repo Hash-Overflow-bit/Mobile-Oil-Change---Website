@@ -41,13 +41,13 @@ export const townContent: Record<string, TownContent> = {
     ],
     areas: ["Downtown White Plains", "Gedney Farms", "The Highlands", "North Broadway", "Rosedale", "Fisher Hill"],
     access: [
-      { title: "Parking garages", body: "We need open air and a flat surface, so we cannot work inside a covered garage. A surface lot, a driveway or a street space works." },
-      { title: "Office parking", body: "Book a slot while you are at work. We handle the car in your lot, and you get a text when it is done." },
+      { title: "Parking garages", body: "A covered garage works too. We need a flat spot with room to work around the car. A surface lot, a driveway or a street space also works." },
+      { title: "Office parking", body: "Book a slot while you are at work. We handle the car in your lot while you work." },
       { title: "Several cars", body: "Two or more cars at one address can be done in a single visit. Book them together." },
     ],
     faqs: [
-      { q: "Can you do an oil change in a White Plains parking garage?", a: "Usually not inside a covered garage. We need open air and a flat surface. A surface lot or driveway at the same building works." },
-      { q: "Do you service cars in downtown White Plains offices?", a: "Yes. Book a slot during your work day and leave the keys as agreed. We finish the job in your lot." },
+      { q: "Can you do an oil change in a White Plains parking garage?", a: "Yes. A covered garage works as long as there is a flat spot with room to work around the car. Tell us where the car is parked when you book." },
+      { q: "Do you service cars in downtown White Plains offices?", a: "Yes. Book a slot during your work day and tell us how to get the key when you book. We finish the job in your lot." },
     ],
     metaDescription: "Mobile oil change in White Plains, NY for BMW, Mercedes, Audi, VW and Porsche. We come to your home or office. Free wash.",
   },
@@ -83,7 +83,7 @@ export const townContent: Record<string, TownContent> = {
     ],
     faqs: [
       { q: "Do you service Edgemont as well as Scarsdale?", a: "Yes. Edgemont uses the same 10583 ZIP and is on the same route." },
-      { q: "Can I book an oil change while I am at work?", a: "Yes. As long as the car is parked where we can reach it and you tell us where the key or fob is, we can service it while you are away." },
+      { q: "Can I book an oil change while I am at work?", a: "Yes. Tell us where the car is parked and how to get the key when you book, and we can arrange the service while you are away." },
     ],
     metaDescription: "Mobile oil change in Scarsdale, NY for BMW, Mercedes, Audi, VW and Porsche. We come to your driveway. Free waterless wash.",
   },

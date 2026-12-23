@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Inter } from "next/font/google";
+import Script from "next/script";
 import "./globals.css";
 import { tiers } from "@/lib/pricing";
 import { localBusinessJsonLd, siteUrl } from "@/lib/seo";
@@ -36,6 +37,9 @@ export const viewport: Viewport = {
   themeColor: "#0a1f44",
 };
 
+// Google Analytics 4 measurement ID (public by design). Only loaded in production builds.
+const gaId = "G-GH7WC2VZFH";
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -49,6 +53,14 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessJsonLd).replace(/</g, "\\u003c") }}
         />
         {children}
+        {process.env.NODE_ENV === "production" && (
+          <>
+            <Script src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`} strategy="afterInteractive" />
+            <Script id="ga4-init" strategy="afterInteractive">
+              {`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${gaId}');`}
+            </Script>
+          </>
+        )}
       </body>
     </html>
   );

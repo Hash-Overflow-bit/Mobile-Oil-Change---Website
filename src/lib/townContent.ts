@@ -303,4 +303,364 @@ export const townContent: Record<string, TownContent> = {
     ],
     metaDescription: "Mobile oil change in Irvington, NY for BMW, Mercedes, Audi, VW and Porsche. We come to your door. Free waterless wash.",
   },
+
+  Greenburgh: {
+    intro: [
+      "Greenburgh is a large town made up of several communities, including Hartsdale, Edgemont, Fairview and Greenville, plus the villages along the Hudson. It has no ZIP of its own, so many drivers are not sure which town they live in. We cover all of it.",
+      "Whichever part of Greenburgh you are in, we bring the oil, the filter and the tools to your driveway or office lot, with a free waterless wash.",
+    ],
+    areas: ["Hartsdale", "Edgemont", "Fairview", "Greenville"],
+    access: [
+      { title: "Not sure of your ZIP?", body: "Enter your address ZIP when you book. Greenburgh areas use Hartsdale, Elmsford or White Plains ZIP codes." },
+      { title: "Driveways and garages", body: "Both work. We need a flat spot with room to work around the car." },
+      { title: "Midday route", body: "Greenburgh is on our midday route, so late morning to early afternoon is the best time." },
+    ],
+    faqs: [
+      { q: "Which ZIP codes are Greenburgh?", a: "Greenburgh has no ZIP of its own. Its communities use ZIP codes such as 10530 (Hartsdale), 10523 (Elmsford) and White Plains ZIPs." },
+      { q: "Do you cover Edgemont and Hartsdale?", a: "Yes. Both are part of Greenburgh and are in our service area." },
+    ],
+    metaDescription: "Mobile oil change in Greenburgh, NY for BMW, Mercedes, Audi, VW and Porsche. Hartsdale, Edgemont and more. Free wash.",
+  },
+
+  Hartsdale: {
+    intro: [
+      "Hartsdale is a Greenburgh hamlet around its Metro-North Harlem line station and the shops along Central Park Avenue. Many drivers commute from here, so a mobile oil change at home or work saves a trip to a shop.",
+      "We service BMW, Mercedes, Audi, VW and Porsche, and can pair a visit with neighbors in Scarsdale or White Plains on the same route.",
+    ],
+    areas: ["Hartsdale village", "Central Park Avenue area"],
+    access: [
+      { title: "Station parking", body: "If your car sits at the train station all day, check the lot rules first. Home or office is simpler." },
+      { title: "Driveways and garages", body: "Both work. We need a flat spot with room to work around the car." },
+      { title: "Morning route", body: "Hartsdale is on our morning route, so early slots are common." },
+    ],
+    faqs: [
+      { q: "Can I book while I commute?", a: "Yes. Tell us where the car is parked and how to get the key when you book, and we can arrange the service while you are away." },
+      { q: "Is Hartsdale the same as Greenburgh?", a: "Hartsdale is a community in the town of Greenburgh. Both are in our service area." },
+    ],
+    metaDescription: "Mobile oil change in Hartsdale, NY for BMW, Mercedes, Audi, VW and Porsche. We come to your driveway. Free wash.",
+  },
+
+  Elmsford: {
+    intro: [
+      "Elmsford sits where the Thruway, I-287 and the Saw Mill River Parkway meet, with many offices, warehouses and small businesses. That makes it a good fit for work-site oil changes and for company vans.",
+      "We service European cars and Mercedes Sprinter diesel vans, and can handle several vehicles at one address in the same visit.",
+    ],
+    areas: ["Village center", "Route 119 corridor", "Saw Mill River Road area"],
+    access: [
+      { title: "Business lots", body: "A private lot you have permission to use works. Book a slot while the team is at work." },
+      { title: "Several vehicles", body: "Two or more vehicles at one address can be done in a single visit. Book them together." },
+      { title: "Midday route", body: "Elmsford is on our midday route, so late morning to early afternoon is the best time." },
+    ],
+    faqs: [
+      { q: "Do you service company vans in Elmsford?", a: "Yes, including Mercedes Sprinter diesel vans. Ask about booking several vehicles at one address." },
+      { q: "Can you work at my office in Elmsford?", a: "Yes, with permission to park there for about an hour. Book a slot during your work day." },
+    ],
+    metaDescription: "Mobile oil change in Elmsford, NY for BMW, Mercedes, Audi, VW and Porsche, plus Sprinter vans. We come to your lot.",
+  },
+
+  "Sleepy Hollow": {
+    intro: [
+      "Sleepy Hollow is a Hudson River village with a downtown along Beekman Avenue, the Philipse Manor neighborhood and steep streets up from the water. Hills and limited parking are two good reasons to have the oil change done at your door.",
+      "We service BMW, Mercedes, Audi, VW and Porsche, and can pair a visit with neighbors in Tarrytown on the same midday route.",
+    ],
+    areas: ["Beekman Avenue area", "Philipse Manor", "Hudson waterfront"],
+    access: [
+      { title: "Hills and slopes", body: "Many streets slope. We need level ground, so tell us about your driveway and we will find a flat spot." },
+      { title: "Street parking", body: "If you park on the street, tell us where. We need a legal spot and some room around the car." },
+      { title: "Midday route", body: "Sleepy Hollow is on our midday route, so late morning to early afternoon is the best time." },
+    ],
+    faqs: [
+      { q: "Is Sleepy Hollow the same ZIP as Tarrytown?", a: "Yes. Sleepy Hollow shares Tarrytown's 10591 ZIP. Both are in our service area." },
+      { q: "Can neighbors in Sleepy Hollow and Tarrytown book together?", a: "Yes. They are on the same midday route, so we can often schedule them back to back." },
+    ],
+    metaDescription: "Mobile oil change in Sleepy Hollow, NY for BMW, Mercedes, Audi, VW and Porsche. We come to your door. Free wash.",
+  },
+
+  Tuckahoe: {
+    intro: [
+      "Tuckahoe is a small village between Yonkers, Bronxville and Eastchester, with a Metro-North station and a mix of apartment buildings and houses. Many cars are parked on the street or in shared lots, and we plan around that.",
+      "We service European cars across the village and can pair a visit with neighbors in Bronxville or Eastchester on the same morning route.",
+    ],
+    areas: ["Downtown Tuckahoe", "Marbledale Road area"],
+    access: [
+      { title: "Apartment lots", body: "A private lot you have permission to use works. Check with your building if the lot is shared." },
+      { title: "Street parking", body: "If you park on the street, tell us where. We need a legal spot and some room around the car." },
+      { title: "Morning route", body: "Tuckahoe is on our morning route, so early slots are common." },
+    ],
+    faqs: [
+      { q: "Do you cover Bronxville and Eastchester from Tuckahoe?", a: "Yes. They are next door, on the same morning route." },
+      { q: "Can you service a car parked on the street in Tuckahoe?", a: "Often yes, if the spot is legal, flat and has some room around the car. Tell us where you park when you book." },
+    ],
+    metaDescription: "Mobile oil change in Tuckahoe, NY for BMW, Mercedes, Audi, VW and Porsche. We come to your driveway or lot. Free wash.",
+  },
+
+  Ardsley: {
+    intro: [
+      "Ardsley is a village in Greenburgh with quiet streets, easy access to the Saw Mill River Parkway and the Thruway, and a Metro-North station nearby at Ardsley-on-Hudson. A mobile oil change saves the drive to a shop.",
+      "We service BMW, Mercedes, Audi, VW and Porsche, and can pair a visit with neighbors in Dobbs Ferry or Irvington.",
+    ],
+    areas: ["Ardsley village", "Ashford Avenue area"],
+    access: [
+      { title: "Driveways and garages", body: "Both work. We need a flat spot with room to work around the car." },
+      { title: "Hills and slopes", body: "Some streets slope. We need level ground, so tell us about your driveway and we will find a flat spot." },
+      { title: "Midday route", body: "Ardsley is on our midday route, so late morning to early afternoon is the best time." },
+    ],
+    faqs: [
+      { q: "Do you cover Dobbs Ferry and Irvington from Ardsley?", a: "Yes. They are on the same midday route, so booking together is easy." },
+      { q: "Can I book an oil change while I am at work?", a: "Yes. Tell us where the car is parked and how to get the key when you book, and we can arrange the service while you are away." },
+    ],
+    metaDescription: "Mobile oil change in Ardsley, NY for BMW, Mercedes, Audi, VW and Porsche. We come to your driveway. Free waterless wash.",
+  },
+
+  Edgemont: {
+    intro: [
+      "Edgemont is a community in the town of Greenburgh. It has no ZIP of its own and uses Scarsdale's 10583, so many people say Scarsdale when they mean Edgemont. We cover both.",
+      "Most homes have a driveway or a garage, which suits a mobile oil change. We bring the oil, the filter and the tools to you.",
+    ],
+    areas: ["Edgemont", "Old Army Road area"],
+    access: [
+      { title: "Your ZIP", body: "Enter 10583 when you book. It is the ZIP for Edgemont and Scarsdale." },
+      { title: "Driveways and garages", body: "Both work. We need a flat spot with room to work around the car." },
+      { title: "Morning route", body: "Edgemont is on our morning route, so early slots are common." },
+    ],
+    faqs: [
+      { q: "Is Edgemont a different place from Scarsdale?", a: "Edgemont is a community in the town of Greenburgh that shares Scarsdale's 10583 ZIP. We serve both on the same morning route." },
+      { q: "Which ZIP do I enter for Edgemont?", a: "Use 10583." },
+    ],
+    metaDescription: "Mobile oil change in Edgemont, NY (ZIP 10583) for BMW, Mercedes, Audi, VW and Porsche. We come to your driveway.",
+  },
+
+  Valhalla: {
+    intro: [
+      "Valhalla is a hamlet in Mount Pleasant with a Metro-North station, the Kensico Dam area and Westchester Medical Center nearby. Between commuters and hospital staff, many people cannot spare a weekday for a shop visit.",
+      "We service BMW, Mercedes, Audi, VW and Porsche at your home or at work, and can pair a visit with neighbors in Hawthorne or White Plains.",
+    ],
+    areas: ["Valhalla village", "Kensico Dam area", "Medical Center area"],
+    access: [
+      { title: "Work lots", body: "A private lot you have permission to use works. Check with your employer if the lot is shared." },
+      { title: "Driveways and garages", body: "Both work. We need a flat spot with room to work around the car." },
+      { title: "Midday route", body: "Valhalla is on our midday route, so late morning to early afternoon is the best time." },
+    ],
+    faqs: [
+      { q: "Can you service my car while I work at the medical center?", a: "Only if you have permission to park the car where we work for about an hour. Check with your employer, then book a slot." },
+      { q: "Is Valhalla on the same route as White Plains?", a: "Yes. Both are on our midday route." },
+    ],
+    metaDescription: "Mobile oil change in Valhalla, NY for BMW, Mercedes, Audi, VW and Porsche. We come to your home or work lot.",
+  },
+
+  Purchase: {
+    intro: [
+      "Purchase is a spread-out hamlet in the town of Harrison, with large corporate campuses, SUNY Purchase and quiet residential roads. With long drives between most places, a mobile oil change at home or at work saves real time.",
+      "We service European cars and can pair a visit with neighbors in Harrison or Rye on the same afternoon route.",
+    ],
+    areas: ["Purchase village", "Anderson Hill Road area"],
+    access: [
+      { title: "Corporate campuses", body: "A private lot you have permission to use works. Check with your employer or facility team first." },
+      { title: "Driveways and garages", body: "Both work. We need a flat spot with room to work around the car." },
+      { title: "Afternoon route", body: "Purchase is on our afternoon route, so afternoon slots are the easiest to get." },
+    ],
+    faqs: [
+      { q: "Do you service cars at offices in Purchase?", a: "Yes, with permission to park there for about an hour. Book a slot during the work day." },
+      { q: "Is Purchase part of Harrison?", a: "Purchase is a hamlet in the town of Harrison. Both are in our service area." },
+    ],
+    metaDescription: "Mobile oil change in Purchase, NY for BMW, Mercedes, Audi, VW and Porsche. We come to your home or office lot.",
+  },
+
+  Hawthorne: {
+    intro: [
+      "Hawthorne is a hamlet in Mount Pleasant, centered on Hawthorne Circle and close to the Taconic State Parkway and the Saw Mill River Parkway. It has a Metro-North station and many drivers who commute out of town.",
+      "We bring the oil change to your driveway or office lot, and can pair a visit with neighbors in Valhalla or Thornwood.",
+    ],
+    areas: ["Hawthorne village", "Hawthorne Circle area"],
+    access: [
+      { title: "Driveways and garages", body: "Both work. We need a flat spot with room to work around the car." },
+      { title: "Station parking", body: "If your car sits at the train station all day, check the lot rules first. Home or office is simpler." },
+      { title: "Midday route", body: "Hawthorne is on our midday route, so late morning to early afternoon is the best time." },
+    ],
+    faqs: [
+      { q: "Do you cover Valhalla and Thornwood from Hawthorne?", a: "Yes. They are on the same midday route." },
+      { q: "Can I book while I commute?", a: "Yes. Tell us where the car is parked and how to get the key when you book, and we can arrange the service while you are away." },
+    ],
+    metaDescription: "Mobile oil change in Hawthorne, NY for BMW, Mercedes, Audi, VW and Porsche. We come to your driveway. Free wash.",
+  },
+
+  "Rye Brook": {
+    intro: [
+      "Rye Brook is a village next to Port Chester, with corporate offices along Westchester Avenue and quiet residential streets. It shares Port Chester's ZIP, so many people list Port Chester as their address.",
+      "We bring the oil change to your driveway or office lot, and can pair a visit with neighbors in Port Chester or Rye on the same afternoon route.",
+    ],
+    areas: ["Westchester Avenue offices", "Rye Ridge area"],
+    access: [
+      { title: "Your ZIP", body: "Enter 10573 when you book. It is shared with Port Chester." },
+      { title: "Office lots", body: "A private lot you have permission to use works. Book a slot while the team is at work." },
+      { title: "Afternoon route", body: "Rye Brook is on our afternoon route, so afternoon slots are the easiest to get." },
+    ],
+    faqs: [
+      { q: "Which ZIP do I enter for Rye Brook?", a: "Use 10573. It is shared with Port Chester." },
+      { q: "Can you service my car at a Rye Brook office?", a: "Yes, with permission to park there for about an hour. Book a slot during your work day." },
+    ],
+    metaDescription: "Mobile oil change in Rye Brook, NY for BMW, Mercedes, Audi, VW and Porsche. We come to your home or office lot.",
+  },
+
+  "Port Chester": {
+    intro: [
+      "Port Chester is a busy village on the Connecticut border, with a Metro-North station, a lively downtown and many houses and apartment buildings. Plenty of drivers here do not have a free weekday, so a mobile oil change at home saves time.",
+      "We service European cars and Sprinter vans for local businesses, and can pair a visit with neighbors in Rye Brook or Rye.",
+    ],
+    areas: ["Downtown Port Chester", "Willett Avenue area", "Waterfront"],
+    access: [
+      { title: "Apartment lots", body: "A private lot you have permission to use works. Check with your building if the lot is shared." },
+      { title: "Street parking", body: "If you park on the street, tell us where. We need a legal spot and some room around the car." },
+      { title: "Afternoon route", body: "Port Chester is on our afternoon route, so afternoon slots are the easiest to get." },
+    ],
+    faqs: [
+      { q: "Do you service business vans in Port Chester?", a: "Yes, including Mercedes Sprinter diesel vans. Ask about booking several vehicles at one address." },
+      { q: "Do you also cover Rye Brook from Port Chester?", a: "Yes. Rye Brook shares Port Chester's 10573 ZIP and is on the same afternoon route." },
+    ],
+    metaDescription: "Mobile oil change in Port Chester, NY for BMW, Mercedes, Audi, VW and Porsche, plus Sprinter vans. At your door.",
+  },
+
+  Thornwood: {
+    intro: [
+      "Thornwood is a hamlet in the town of Mount Pleasant, mostly houses with driveways, close to the Taconic State Parkway. It is easy to reach, but a shop visit still costs a good chunk of the day.",
+      "We bring the oil change to your driveway or office lot, and can pair a visit with neighbors in Pleasantville or Hawthorne.",
+    ],
+    areas: ["Thornwood center", "Marble Avenue area"],
+    access: [
+      { title: "Driveways and garages", body: "Both work. We need a flat spot with room to work around the car." },
+      { title: "Work lots", body: "A private lot you have permission to use works. Book a slot while you are at work." },
+      { title: "Midday route", body: "Thornwood is on our midday route, so late morning to early afternoon is the best time." },
+    ],
+    faqs: [
+      { q: "Do you cover Pleasantville from Thornwood?", a: "Yes. Pleasantville is on the same midday route." },
+      { q: "Can neighbors in Thornwood book together?", a: "Yes. If two neighbors book the same midday window, we can schedule them back to back." },
+    ],
+    metaDescription: "Mobile oil change in Thornwood, NY for BMW, Mercedes, Audi, VW and Porsche. We come to your driveway. Free wash.",
+  },
+
+  Pleasantville: {
+    intro: [
+      "Pleasantville is a village with a walkable downtown, a Metro-North Harlem line station and homes with driveways along streets like Manville Road and Wheeler Avenue. Many drivers commute, so an oil change at home fits well.",
+      "We service BMW, Mercedes, Audi, VW and Porsche, and can pair a visit with neighbors in Thornwood or Briarcliff Manor.",
+    ],
+    areas: ["Village center", "Manville Road area", "Wheeler Avenue area"],
+    access: [
+      { title: "Driveways and garages", body: "Both work. We need a flat spot with room to work around the car." },
+      { title: "Village parking", body: "Parking near the village center can be tight. A private driveway or lot is the easiest place for us to work." },
+      { title: "Midday route", body: "Pleasantville is on our midday route, so late morning to early afternoon is the best time." },
+    ],
+    faqs: [
+      { q: "Do you cover Briarcliff Manor from Pleasantville?", a: "Yes. It is on the same midday route." },
+      { q: "Can I book while I commute?", a: "Yes. Tell us where the car is parked and how to get the key when you book, and we can arrange the service while you are away." },
+    ],
+    metaDescription: "Mobile oil change in Pleasantville, NY for BMW, Mercedes, Audi, VW and Porsche. We come to your driveway. Free wash.",
+  },
+
+  "Briarcliff Manor": {
+    intro: [
+      "Briarcliff Manor is a village of winding roads and larger lots, including the Scarborough neighborhood near the Hudson and its own Metro-North station. Distances are long and shops are few, so a mobile oil change saves the drive.",
+      "We service European cars at your home or office and can pair a visit with neighbors in Pleasantville, Ossining or Chappaqua.",
+    ],
+    areas: ["Briarcliff village", "Scarborough", "Pleasantville Road area"],
+    access: [
+      { title: "Long driveways", body: "Many homes have long driveways. Tell us if the car is at the end of one and we will plan to park our van close to it." },
+      { title: "Hills and slopes", body: "Some roads slope. We need level ground, so tell us about the slope and we will find a flat spot." },
+      { title: "Midday route", body: "Briarcliff Manor is on our midday route, so late morning to early afternoon is the best time." },
+    ],
+    faqs: [
+      { q: "Do you cover Scarborough?", a: "Yes. Scarborough is a neighborhood of Briarcliff Manor and is in our service area." },
+      { q: "Do you also serve Ossining and Chappaqua?", a: "Yes. They are on the same midday route, so booking together is easy." },
+    ],
+    metaDescription: "Mobile oil change in Briarcliff Manor, NY for BMW, Mercedes, Audi, VW and Porsche. We come to your driveway.",
+  },
+
+  Ossining: {
+    intro: [
+      "Ossining is a Hudson River town with a downtown on a hill above the water, a Metro-North station and a mix of apartment buildings and houses. Steep streets and limited parking make a shop visit harder than it should be.",
+      "We service BMW, Mercedes, Audi, VW and Porsche, and Sprinter vans for local businesses, and can pair a visit with neighbors in Briarcliff Manor or Croton-on-Hudson.",
+    ],
+    areas: ["Downtown Ossining", "Hudson waterfront", "Route 9 area"],
+    access: [
+      { title: "Hills and slopes", body: "Many streets slope. We need level ground, so tell us about your driveway and we will find a flat spot." },
+      { title: "Apartment lots", body: "A private lot you have permission to use works. Check with your building if the lot is shared." },
+      { title: "Midday route", body: "Ossining is on our midday route, so late morning to early afternoon is the best time." },
+    ],
+    faqs: [
+      { q: "Do you service business vans in Ossining?", a: "Yes, including Mercedes Sprinter diesel vans. Ask about booking several vehicles at one address." },
+      { q: "Do you cover Croton-on-Hudson from Ossining?", a: "Yes. It is on the same midday route." },
+    ],
+    metaDescription: "Mobile oil change in Ossining, NY for BMW, Mercedes, Audi, VW and Porsche, plus Sprinter vans. At your door.",
+  },
+
+  Armonk: {
+    intro: [
+      "Armonk is a hamlet in North Castle, with a small center on Route 22 and larger homes on quiet roads. It is far from most repair shops, so a mobile oil change at home saves a long drive.",
+      "We service BMW, Mercedes, Audi, VW and Porsche at your home or office, and can pair a visit with neighbors in Chappaqua or Pleasantville.",
+    ],
+    areas: ["Armonk hamlet center", "Route 22 corridor"],
+    access: [
+      { title: "Long driveways", body: "Many homes have long driveways. Tell us if the car is at the end of one and we will plan to park our van close to it." },
+      { title: "Office parks", body: "A private lot you have permission to use works. Check with your employer or facility team first." },
+      { title: "Midday route", body: "Armonk is on our midday route, so late morning to early afternoon is the best time." },
+    ],
+    faqs: [
+      { q: "Do you service cars at offices in Armonk?", a: "Yes, with permission to park there for about an hour. Book a slot during the work day." },
+      { q: "Is Armonk in your service area?", a: "Yes. Enter your ZIP (10504) when you book to confirm the details." },
+    ],
+    metaDescription: "Mobile oil change in Armonk, NY for BMW, Mercedes, Audi, VW and Porsche. We come to your home or office lot.",
+  },
+
+  Chappaqua: {
+    intro: [
+      "Chappaqua is a hamlet in the town of New Castle, with a Metro-North Harlem line station, a walkable center and roads like King Street and Roaring Brook Road. Most homes have a driveway or a garage, which suits a mobile oil change.",
+      "We service BMW, Mercedes, Audi, VW and Porsche, and can pair a visit with neighbors in Millwood, Armonk or Briarcliff Manor.",
+    ],
+    areas: ["Chappaqua hamlet center", "King Street area", "Roaring Brook Road area"],
+    access: [
+      { title: "Driveways and garages", body: "Both work. We need a flat spot with room to work around the car." },
+      { title: "Long driveways", body: "Many homes have long driveways. Tell us if the car is at the end of one and we will plan to park our van close to it." },
+      { title: "Midday route", body: "Chappaqua is on our midday route, so late morning to early afternoon is the best time." },
+    ],
+    faqs: [
+      { q: "Do you cover Millwood from Chappaqua?", a: "Yes. Millwood is next door, on the same midday route." },
+      { q: "Can I book while I commute?", a: "Yes. Tell us where the car is parked and how to get the key when you book, and we can arrange the service while you are away." },
+    ],
+    metaDescription: "Mobile oil change in Chappaqua, NY for BMW, Mercedes, Audi, VW and Porsche. We come to your driveway. Free wash.",
+  },
+
+  Millwood: {
+    intro: [
+      "Millwood is a small hamlet in the town of New Castle, with its own center, quiet roads and easy access to the Saw Mill River Parkway. A mobile oil change saves the longer drive to a shop.",
+      "We service European cars at your home or office, and can pair a visit with neighbors in Chappaqua.",
+    ],
+    areas: ["Millwood center", "Saw Mill River Parkway area"],
+    access: [
+      { title: "Driveways and garages", body: "Both work. We need a flat spot with room to work around the car." },
+      { title: "Long driveways", body: "Many homes have long driveways. Tell us if the car is at the end of one and we will plan to park our van close to it." },
+      { title: "Midday route", body: "Millwood is on our midday route, so late morning to early afternoon is the best time." },
+    ],
+    faqs: [
+      { q: "Do you also serve Chappaqua?", a: "Yes. Chappaqua is next door, on the same midday route." },
+      { q: "Is Millwood in your service area?", a: "Yes. Enter your ZIP (10546) when you book to confirm the details." },
+    ],
+    metaDescription: "Mobile oil change in Millwood, NY for BMW, Mercedes, Audi, VW and Porsche. We come to your driveway. Free wash.",
+  },
+
+  "Croton-on-Hudson": {
+    intro: [
+      "Croton-on-Hudson is a river village with a Metro-North station at Croton-Harmon, Croton Point Park on the water and steep streets up from the Hudson. It is at the far northern edge of where we work, and we are glad to make the trip.",
+      "We service BMW, Mercedes, Audi, VW and Porsche, and can pair a visit with neighbors in Ossining.",
+    ],
+    areas: ["Village center", "Harmon", "Croton Point area"],
+    access: [
+      { title: "Hills and slopes", body: "Many streets slope. We need level ground, so tell us about your driveway and we will find a flat spot." },
+      { title: "Station parking", body: "If your car sits at the Croton-Harmon station all day, check the lot rules first. Home or office is simpler." },
+      { title: "Midday route", body: "Croton-on-Hudson is on our midday route, so late morning to early afternoon is the best time." },
+    ],
+    faqs: [
+      { q: "Do you really come to Croton-on-Hudson?", a: "Yes. It is inside our service area. Enter your ZIP (10520) when you book to confirm the details." },
+      { q: "Can neighbors in Croton and Ossining book together?", a: "Yes. They are on the same midday route, so we can often schedule them back to back." },
+    ],
+    metaDescription: "Mobile oil change in Croton-on-Hudson, NY for BMW, Mercedes, Audi, VW and Porsche. We come to your door. Free wash.",
+  },
 };

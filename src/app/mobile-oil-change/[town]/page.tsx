@@ -11,6 +11,7 @@ import { tiers, usd } from "@/lib/pricing";
 import { site } from "@/lib/site";
 import { serviceWindows, towns, travelFee, zoneRadiusMiles } from "@/lib/serviceArea";
 import { fromPrice, siteUrl, townPath, townSlug } from "@/lib/seo";
+import { townContent } from "@/lib/townContent";
 import drivewayPhoto from "@/assets/hero/oil-change-driveway.webp";
 
 type Params = { town: string };
@@ -32,7 +33,10 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   const shortTitle = `Mobile Oil Change in ${town.name}, NY`;
   // Keep titles under ~62 characters so Google does not cut them off.
   const title = shortTitle.length + 3 + site.name.length <= 62 ? `${shortTitle} | ${site.name}` : shortTitle;
-  const description = `Mobile full-synthetic oil change in ${town.name}, NY for BMW, Mercedes, Audi, VW and Porsche. Free wash, from $${fromPrice}. ${town.zone === "core" ? "Free travel." : `$${travelFee.extended} travel.`}`;
+  const custom = townContent[town.name];
+  const description = custom
+    ? `${custom.metaDescription} From $${fromPrice}.`
+    : `Mobile full-synthetic oil change in ${town.name}, NY for BMW, Mercedes, Audi, VW and Porsche. Free wash, from $${fromPrice}. ${town.zone === "core" ? "Free travel." : `$${travelFee.extended} travel.`}`;
   return {
     title,
     description,
@@ -69,7 +73,10 @@ export default async function TownPage({ params }: { params: Promise<Params> }) 
     .sort((a, b) => a.dist - b.dist)
     .slice(0, 6);
 
+  const local = townContent[town.name];
+
   const faqs = [
+    ...(local?.faqs ?? []),
     {
       q: `Do you do mobile oil changes in ${town.name}?`,
       a: `Yes. We come to your home, office or fleet lot in ${town.name}. It is in our ${core ? `core zone (within ${zoneRadiusMiles.core} miles of our Yonkers base), so travel is free` : `extended zone (${zoneRadiusMiles.core}–${zoneRadiusMiles.extended} miles from our Yonkers base), so there is a $${travelFee.extended} travel fee, waived for 2 or more vehicles at one address`}.`,
@@ -188,6 +195,43 @@ export default async function TownPage({ params }: { params: Promise<Params> }) 
             ]}
           />
         </section>
+
+        {/* Local detail (only for towns with hand-written content) */}
+        {local && (
+          <section aria-labelledby="local-title" className="mx-auto max-w-[1360px] px-4 pt-20 sm:px-6 lg:px-10 lg:pt-28">
+            <div className="grid gap-10 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-20">
+              <div>
+                <Eyebrow>Local service</Eyebrow>
+                <div className="mt-3">
+                  <SectionHeading id="local-title">Mobile oil changes in {town.name}</SectionHeading>
+                </div>
+                <p className="mt-8 text-sm font-semibold text-navy-900">Areas we visit</p>
+                <ul className="mt-3 flex flex-wrap gap-2">
+                  {local.areas.map((a) => (
+                    <li key={a} className="rounded-full bg-silver-100 px-3.5 py-1.5 text-sm font-semibold text-navy-900">
+                      {a}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <div>
+                <div className="max-w-2xl space-y-4 text-base leading-relaxed text-muted sm:text-lg">
+                  {local.intro.map((p) => (
+                    <p key={p}>{p}</p>
+                  ))}
+                </div>
+                <dl className="mt-10 divide-y divide-silver-100 border-y border-silver-100">
+                  {local.access.map((a) => (
+                    <div key={a.title} className="py-5">
+                      <dt className="text-lg font-bold text-navy-900">{a.title}</dt>
+                      <dd className="mt-1.5 max-w-2xl leading-relaxed text-muted">{a.body}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </div>
+            </div>
+          </section>
+        )}
 
         {/* How a visit works */}
         <section aria-labelledby="visit-title" className="mx-auto max-w-[1360px] px-4 py-20 sm:px-6 lg:px-10 lg:py-28">

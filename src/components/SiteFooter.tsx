@@ -4,6 +4,7 @@ import Link from "next/link";
 import { site } from "@/lib/site";
 import { tiers } from "@/lib/pricing";
 import { roadsideServices } from "@/lib/roadside";
+import { carServices, roadsidePath, servicePath } from "@/lib/services";
 
 const year = new Date().getFullYear();
 
@@ -94,15 +95,15 @@ export default function SiteFooter() {
           <nav aria-label="Services">
             <h3 className={headingClass}>Services</h3>
             <ul className="mt-3 text-sm">
-              {tiers.map((t) => (
-                <li key={t.id}>
-                  <Link href="/#pricing" className={linkClass}>
-                    {t.name} · ${t.price}
+              {carServices.map((s) => (
+                <li key={s.slug}>
+                  <Link href={servicePath(s.slug)} className={linkClass}>
+                    {s.name} oil change · from ${tiers.find((t) => t.id === s.models[0].tierId)?.price}
                   </Link>
                 </li>
               ))}
               <li>
-                <Link href="/#roadside" className={linkClass}>
+                <Link href={roadsidePath} className={linkClass}>
                   Roadside assistance · from {roadsideServices[0].price}
                 </Link>
               </li>

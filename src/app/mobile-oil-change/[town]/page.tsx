@@ -11,6 +11,7 @@ import { tiers, usd } from "@/lib/pricing";
 import { site } from "@/lib/site";
 import { serviceWindows, towns, travelFee, zoneRadiusMiles } from "@/lib/serviceArea";
 import { fromPrice, siteUrl, townPath, townPathEs, townSlug } from "@/lib/seo";
+import { carServices, roadsidePath, servicePath } from "@/lib/services";
 import { townContent } from "@/lib/townContent";
 import { townContentEs } from "@/lib/townContentEs";
 import drivewayPhoto from "@/assets/hero/oil-change-driveway.webp";
@@ -307,6 +308,24 @@ export default async function TownPage({ params }: { params: Promise<Params> }) 
                 <PriceCard key={tier.id} tier={tier} />
               ))}
             </ul>
+            <nav aria-label="Service by make" className="mt-12">
+              <p className="text-sm font-semibold text-navy-900">What we do for each make</p>
+              <ul className="mt-3 flex flex-wrap gap-2">
+                {[
+                  ...carServices.map((s) => ({ href: servicePath(s.slug), label: `${s.name} oil change` })),
+                  { href: roadsidePath, label: "Roadside assistance" },
+                ].map((l) => (
+                  <li key={l.href}>
+                    <Link
+                      href={l.href}
+                      className="inline-flex min-h-11 items-center rounded-full bg-white px-4 text-sm font-semibold text-royal-600 shadow-sm shadow-navy-900/5 transition-colors hover:text-navy-900"
+                    >
+                      {l.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
           </div>
         </section>
 

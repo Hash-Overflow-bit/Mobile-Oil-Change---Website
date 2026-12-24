@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { towns } from "@/lib/serviceArea";
 import { siteUrl, townPath, townPathEs } from "@/lib/seo";
+import { carServices, roadsidePath, servicePath } from "@/lib/services";
 import { townContentEs } from "@/lib/townContentEs";
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -25,6 +26,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: now,
       changeFrequency: "monthly" as const,
       priority: 0.8,
+    })),
+    ...[...carServices.map((s) => servicePath(s.slug)), roadsidePath].map((path) => ({
+      url: `${siteUrl}${path}`,
+      lastModified: now,
+      changeFrequency: "monthly" as const,
+      priority: 0.9,
     })),
     { url: `${siteUrl}/terms`, lastModified: now, changeFrequency: "yearly", priority: 0.2 },
     { url: `${siteUrl}/privacy`, lastModified: now, changeFrequency: "yearly", priority: 0.2 },

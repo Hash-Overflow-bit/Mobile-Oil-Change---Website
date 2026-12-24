@@ -4,6 +4,7 @@ import { site } from "@/lib/site";
 import { tiers } from "@/lib/pricing";
 import { roadsideServices } from "@/lib/roadside";
 import { zoneRadiusMiles } from "@/lib/serviceArea";
+import { servicePath } from "@/lib/services";
 
 const fromPrice = Math.min(...tiers.map((t) => t.price));
 const roadsideFrom = roadsideServices[0].price;
@@ -16,7 +17,18 @@ import engineDetailPhoto from "@/assets/hero/engine-detail.webp";
 
 const trustPoints = ["Free waterless wash", "OEM-spec oil & filters", `$0 travel within ${zoneRadiusMiles.core} mi`, "Fully insured"];
 
-const makes = ["BMW", "Mercedes-Benz", "Audi", "VW", "Volvo", "Porsche", "MINI", "Land Rover"];
+// Makes with their own page link to it.
+const makes: { name: string; slug?: string }[] = [
+  { name: "BMW", slug: "bmw-oil-change" },
+  { name: "Mercedes-Benz", slug: "mercedes-oil-change" },
+  { name: "Audi", slug: "audi-oil-change" },
+  { name: "VW", slug: "volkswagen-oil-change" },
+  { name: "Porsche", slug: "porsche-oil-change" },
+  { name: "Sprinter", slug: "sprinter-oil-change" },
+  { name: "Volvo" },
+  { name: "MINI" },
+  { name: "Land Rover" },
+];
 
 type PhotoTileProps = {
   photo: StaticImageData;
@@ -95,7 +107,10 @@ export default function Hero() {
       {/* Staggered headline: line 1 left, line 2 right. The intro always sits below it: in the gap it overlapped line 1 once the copy grew. */}
       <div className="relative">
         <h1 className="whitespace-nowrap text-[clamp(2rem,10.5vw,7rem)] font-extrabold uppercase leading-[0.92] tracking-[-0.045em] text-navy-900">
-          <span className="block">Oil Changes</span>
+          <span className="mb-4 block whitespace-normal text-[clamp(0.95rem,2.2vw,1.35rem)] font-semibold normal-case leading-snug tracking-normal text-royal-600 sm:mb-5">
+            Mobile service for European cars in Westchester, NY
+          </span>{" "}
+          <span className="block">Oil Changes</span>{" "}
           <span className="block text-right">
             At your <span className="text-gradient-blue">door.</span>
           </span>
@@ -152,8 +167,19 @@ export default function Hero() {
           <p className="mt-8 text-xs font-semibold uppercase tracking-[0.2em] text-royal-600">We service</p>
           <ul className="mt-3 flex flex-wrap gap-2">
             {makes.map((make) => (
-              <li key={make} className="rounded-full bg-silver-100 px-3.5 py-1.5 text-sm font-semibold text-navy-900">
-                {make}
+              <li key={make.name}>
+                {make.slug ? (
+                  <Link
+                    href={servicePath(make.slug)}
+                    className="inline-flex min-h-11 items-center rounded-full bg-silver-100 px-4 text-sm font-semibold text-navy-900 underline decoration-royal-500/40 underline-offset-4 transition-colors hover:bg-sky-200/50 hover:text-royal-600"
+                  >
+                    {make.name}
+                  </Link>
+                ) : (
+                  <span className="inline-flex min-h-11 items-center rounded-full bg-silver-100 px-4 text-sm font-semibold text-navy-900">
+                    {make.name}
+                  </span>
+                )}
               </li>
             ))}
           </ul>

@@ -41,8 +41,8 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
     title,
     description,
     alternates: { canonical: townPath(town.name) },
-    openGraph: { title, description, url: townPath(town.name), type: "website", images: [{ url: "/apple-icon.png", width: 180, height: 180 }] },
-    twitter: { card: "summary", title, description },
+    openGraph: { title, description, url: townPath(town.name), type: "website", images: [{ url: "/opengraph-image", width: 1200, height: 630 }] },
+    twitter: { card: "summary_large_image", title, description },
   };
 }
 
@@ -257,9 +257,12 @@ export default async function TownPage({ params }: { params: Promise<Params> }) 
             <ol className="divide-y divide-silver-100 border-y border-silver-100">
               {visitSteps.map((s, i) => (
                 <li key={s.t} className="grid grid-cols-[3rem_1fr] gap-4 py-6 sm:grid-cols-[4.5rem_1fr] sm:py-8">
-                  <span aria-hidden className="text-4xl font-extrabold leading-none tracking-tight text-royal-500/30 tabular-nums sm:text-5xl">
-                    {String(i + 1).padStart(2, "0")}
-                  </span>
+                  {/* Decorative numeral drawn with CSS so it is not read or contrast-checked as text */}
+                  <span
+                    aria-hidden
+                    data-n={String(i + 1).padStart(2, "0")}
+                    className="text-4xl font-extrabold leading-none tracking-tight text-royal-500/30 tabular-nums before:content-[attr(data-n)] sm:text-5xl"
+                  />
                   <div>
                     <h3 className="text-lg font-bold text-navy-900 sm:text-xl">{s.t}</h3>
                     <p className="mt-1.5 leading-relaxed text-muted">{s.d}</p>

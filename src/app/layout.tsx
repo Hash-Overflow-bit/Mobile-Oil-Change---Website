@@ -29,9 +29,8 @@ export const metadata: Metadata = {
     locale: "en_US",
     title,
     description,
-    images: [{ url: "/apple-icon.png", width: 180, height: 180, alt: "Quick Mobile Euro Lube" }],
   },
-  twitter: { card: "summary", title, description },
+  twitter: { card: "summary_large_image", title, description },
 };
 
 export const viewport: Viewport = {

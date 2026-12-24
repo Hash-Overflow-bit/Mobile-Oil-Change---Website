@@ -15,8 +15,8 @@ export const metadata: Metadata = {
   title,
   description,
   alternates: { canonical: "/es", languages: { en: "/", es: "/es", "x-default": "/" } },
-  openGraph: { title, description, url: "/es", locale: "es_US", type: "website", images: [{ url: "/apple-icon.png", width: 180, height: 180 }] },
-  twitter: { card: "summary", title, description },
+  openGraph: { title, description, url: "/es", locale: "es_US", type: "website", images: [{ url: "/opengraph-image", width: 1200, height: 630 }] },
+  twitter: { card: "summary_large_image", title, description },
 };
 
 const tierNamesEs: Record<string, string> = {

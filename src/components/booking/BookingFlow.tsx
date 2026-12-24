@@ -291,7 +291,7 @@ function StepCard({
       ref={sectionRef}
       aria-labelledby={`step-${n}`}
       className={`scroll-mt-24 rounded-3xl border bg-white p-5 shadow-lg shadow-navy-900/5 transition-opacity sm:p-7 ${
-        locked ? "border-silver-100 opacity-55" : "border-silver-300/70"
+        locked ? "border-silver-100 opacity-90" : "border-silver-300/70"
       }`}
     >
       <h2 id={`step-${n}`} className="flex items-center gap-3 text-lg font-bold text-navy-900 sm:text-xl">

@@ -26,9 +26,9 @@ export default function SiteHeader() {
     <header className="sticky top-0 z-50 border-b border-silver-100 bg-white">
       <div className="mx-auto flex h-20 max-w-[1360px] items-center justify-between gap-6 px-4 max-[399px]:gap-3 max-[399px]:px-3 sm:px-6 lg:px-10">
         {/* Logo: full badge + readable wordmark */}
-        <Link href="/" className="flex shrink-0 items-center gap-2.5 sm:gap-3" aria-label={`${site.name} home`}>
+        <Link href="/" className="flex shrink-0 items-center gap-2.5 sm:gap-3">
           <Image src="/brand/eml-badge.svg" alt="" width={56} height={56} priority className="h-11 w-11 max-[399px]:h-10 max-[399px]:w-10 sm:h-14 sm:w-14" />
-          <span className="whitespace-nowrap leading-none max-[359px]:hidden">
+          <span className="whitespace-nowrap leading-none max-[359px]:sr-only">
             <span className="block text-[10px] font-semibold tracking-[0.3em] text-royal-600">QUICK</span>
             <span className="block text-base font-extrabold tracking-tight text-navy-900 max-[399px]:text-sm sm:text-xl">Mobile Euro Lube</span>
           </span>

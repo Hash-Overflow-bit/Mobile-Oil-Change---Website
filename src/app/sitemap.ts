@@ -3,7 +3,8 @@ import { towns } from "@/lib/serviceArea";
 import { siteUrl, townPath } from "@/lib/seo";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const now = new Date();
+  // Date the page content last changed. Update when copy or prices change.
+  const now = new Date("2026-12-24");
   return [
     { url: siteUrl, lastModified: now, changeFrequency: "monthly", priority: 1 },
     { url: `${siteUrl}/es`, lastModified: now, changeFrequency: "monthly", priority: 0.9 },

@@ -78,7 +78,7 @@ export default function SiteFooter() {
         {/* Columns */}
         <div className="grid grid-cols-2 gap-x-6 gap-y-12 py-14 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)_minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-10">
           <div className="col-span-2 lg:col-span-1">
-            <Link href="/" className="inline-flex items-center gap-3" aria-label={`${site.name} home`}>
+            <Link href="/" className="inline-flex items-center gap-3">
               <Image src="/brand/eml-badge.svg" alt="" width={72} height={72} className="h-[72px] w-[72px]" />
               <span className="leading-none">
                 <span className="block text-[10px] font-semibold tracking-[0.3em] text-sky-400">QUICK</span>
@@ -135,7 +135,6 @@ export default function SiteFooter() {
                     href={site.whatsappHref}
                     target="_blank"
                     rel="noopener noreferrer"
-                    aria-label={`WhatsApp ${site.phone2Display}`}
                     className="inline-flex items-center gap-1.5 py-1 transition-colors hover:text-white"
                   >
                     {site.phone2Display}

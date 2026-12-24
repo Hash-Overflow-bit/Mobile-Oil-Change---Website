@@ -19,6 +19,7 @@ import {
 } from "@/lib/booking";
 import { site } from "@/lib/site";
 import WhatsAppIcon from "@/components/WhatsAppIcon";
+import { track } from "@/lib/analytics";
 
 type ZipState = { zip: string; coverage: Coverage | null; checked: boolean };
 
@@ -63,6 +64,10 @@ export default function BookingFlow() {
     const next = readZip(value);
     setZipState(next);
     setShowCalendar(false);
+    // One event per completed 5-digit ZIP (not per keystroke). No ZIP is sent, only the result.
+    if (next.checked && next.zip !== zipState.zip) {
+      track("zip_checked", { result: next.coverage ? next.coverage.status : "outside" });
+    }
     // On phones, bring step 2 into view once the ZIP is confirmed.
     if (next.coverage && !zipState.coverage && window.innerWidth < 1024) {
       requestAnimationFrame(() => step2Ref.current?.scrollIntoView({ behavior: "smooth", block: "start" }));
@@ -110,7 +115,11 @@ export default function BookingFlow() {
               <legend className="text-sm text-muted">Choose the engine size. We confirm it with your VIN.</legend>
               <div className="mt-4 grid gap-3 sm:grid-cols-2">
                 {tiers.map((t) => (
-                  <TierOption key={t.id} tier={t} checked={tierId === t.id} onSelect={() => setTierId(t.id)} />
+                  <TierOption key={t.id} tier={t} checked={tierId === t.id} onSelect={() => {
+                      setTierId(t.id);
+                      track("service_selected", { tier: t.id });
+                    }}
+                  />
                 ))}
               </div>
               <p className="mt-3 text-xs text-muted">
@@ -169,7 +178,10 @@ export default function BookingFlow() {
                 tier={tier}
                 cars={cars}
                 extras={extras}
-                onPickTime={() => setShowCalendar(true)}
+                onPickTime={() => {
+                  setShowCalendar(true);
+                  track("calendar_open", { tier: tier.id, cars, zone: coverage.status });
+                }}
               />
             ) : (
               <p className="text-sm text-muted">

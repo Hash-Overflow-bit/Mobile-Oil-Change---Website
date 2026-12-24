@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Inter } from "next/font/google";
 import Script from "next/script";
+import AnalyticsEvents from "@/components/AnalyticsEvents";
 import "./globals.css";
 import { tiers } from "@/lib/pricing";
 import { localBusinessJsonLd, siteUrl } from "@/lib/seo";
@@ -53,6 +54,7 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessJsonLd).replace(/</g, "\\u003c") }}
         />
         {children}
+        <AnalyticsEvents />
         {process.env.NODE_ENV === "production" && (
           <>
             <Script src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`} strategy="afterInteractive" />

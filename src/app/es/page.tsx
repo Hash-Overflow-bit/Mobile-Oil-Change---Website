@@ -2,11 +2,11 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
-import BookButton from "@/components/BookButton";
 import { tiers, usd } from "@/lib/pricing";
 import { site } from "@/lib/site";
 import { towns, travelFee, zoneRadiusMiles } from "@/lib/serviceArea";
-import { fromPrice, siteUrl, townPath } from "@/lib/seo";
+import { fromPrice, siteUrl, townPath, townPathEs } from "@/lib/seo";
+import { townContentEs } from "@/lib/townContentEs";
 
 const title = "Cambio de aceite a domicilio Westchester | Quick Mobile Euro Lube";
 const description = `Cambio de aceite sintético a domicilio para BMW, Mercedes, Audi, VW y Porsche en Westchester. Lavado gratis, desde $${fromPrice}. Pague después.`;
@@ -88,12 +88,17 @@ export default function SpanishHome() {
               servicio.
             </p>
             <div className="mt-6 flex flex-wrap items-center gap-4">
-              <BookButton label="Reserve su cambio de aceite" />
+              <Link
+                href="/es/reservar"
+                className="btn-shine inline-flex h-13 items-center gap-2 rounded-xl bg-gradient-to-r from-navy-900 via-navy-800 to-royal-600 px-6 font-semibold text-white shadow-xl shadow-royal-600/25"
+              >
+                Reserve su cambio de aceite
+              </Link>
               <a href={site.phoneHref} className="font-semibold text-navy-900 hover:text-royal-600">
                 Llame: {site.phoneDisplay}
               </a>
             </div>
-            <p className="mt-3 text-sm text-muted">El formulario de reserva está en inglés. Si prefiere, llámenos y le ayudamos en español.</p>
+            <p className="mt-3 text-sm text-muted">Puede reservar en español. Solo el calendario de horarios está en inglés; si prefiere, llámenos y le ayudamos en español.</p>
           </div>
         </div>
 
@@ -141,8 +146,8 @@ export default function SpanishHome() {
               {towns.map((t) => (
                 <li key={t.name}>
                   <Link
-                    href={townPath(t.name)}
-                    hrefLang="en"
+                    href={townContentEs[t.name] ? townPathEs(t.name) : townPath(t.name)}
+                    hrefLang={townContentEs[t.name] ? "es" : "en"}
                     className="inline-flex min-h-11 items-center rounded-full bg-white px-4 font-semibold text-royal-600 shadow-sm shadow-navy-900/5 transition-colors hover:bg-navy-900/5 hover:text-navy-900"
                   >
                     {t.name}

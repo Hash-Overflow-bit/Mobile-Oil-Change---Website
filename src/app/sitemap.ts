@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { towns } from "@/lib/serviceArea";
-import { siteUrl, townPath } from "@/lib/seo";
+import { siteUrl, townPath, townPathEs } from "@/lib/seo";
+import { townContentEs } from "@/lib/townContentEs";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   // Date the page content last changed. Update when copy or prices change.
@@ -9,6 +10,15 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: siteUrl, lastModified: now, changeFrequency: "monthly", priority: 1 },
     { url: `${siteUrl}/es`, lastModified: now, changeFrequency: "monthly", priority: 0.9 },
     { url: `${siteUrl}/book`, lastModified: now, changeFrequency: "monthly", priority: 0.9 },
+    { url: `${siteUrl}/es/reservar`, lastModified: now, changeFrequency: "monthly", priority: 0.8 },
+    ...towns
+      .filter((t) => townContentEs[t.name])
+      .map((t) => ({
+        url: `${siteUrl}${townPathEs(t.name)}`,
+        lastModified: now,
+        changeFrequency: "monthly" as const,
+        priority: 0.7,
+      })),
     { url: `${siteUrl}/mobile-oil-change`, lastModified: now, changeFrequency: "monthly", priority: 0.9 },
     ...towns.map((t) => ({
       url: `${siteUrl}${townPath(t.name)}`,

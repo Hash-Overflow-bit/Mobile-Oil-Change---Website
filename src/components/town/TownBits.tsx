@@ -36,7 +36,19 @@ export function FactStrip({ facts }: { facts: { label: string; value: string; no
   );
 }
 
-export function CtaBand({ heading }: { heading: React.ReactNode }) {
+export function CtaBand({
+  heading,
+  body = "Pick your car, see the price, choose a time. You pay after the job is done.",
+  bookLabel = "Book your oil change",
+  bookHref = site.bookHref,
+  callLabel = "Call",
+}: {
+  heading: React.ReactNode;
+  body?: string;
+  bookLabel?: string;
+  bookHref?: string;
+  callLabel?: string;
+}) {
   return (
     <section aria-labelledby="cta-title" className="px-4 pb-20 sm:px-6 lg:px-10 lg:pb-28">
       <div className="mx-auto max-w-[1360px] overflow-hidden rounded-[2rem] bg-gradient-to-br from-navy-950 via-navy-900 to-navy-800 px-6 py-14 text-white sm:px-12 lg:py-16">
@@ -46,15 +58,15 @@ export function CtaBand({ heading }: { heading: React.ReactNode }) {
               {heading}
             </SectionHeading>
             <p className="mt-3 max-w-xl text-base leading-relaxed text-silver-300">
-              Pick your car, see the price, choose a time. You pay after the job is done.
+              {body}
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-4">
             <Link
-              href={site.bookHref}
+              href={bookHref}
               className="btn-shine inline-flex h-13 items-center gap-2 rounded-xl bg-white px-6 font-semibold text-navy-900"
             >
-              Book your oil change
+              {bookLabel}
               <svg aria-hidden viewBox="0 0 20 20" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2">
                 <path d="M3 10h13M11 5l5 5-5 5" strokeLinecap="round" strokeLinejoin="round" />
               </svg>
@@ -63,7 +75,7 @@ export function CtaBand({ heading }: { heading: React.ReactNode }) {
               href={site.phoneHref}
               className="inline-flex h-13 items-center rounded-xl border border-white/25 px-6 font-semibold text-white transition-colors hover:border-white hover:bg-white/10"
             >
-              Call {site.phoneDisplay}
+              {callLabel} {site.phoneDisplay}
             </Link>
           </div>
         </div>

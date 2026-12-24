@@ -4,6 +4,7 @@
 import { tiers, addOns, discounts, usd, type Tier } from "@/lib/pricing";
 import { serviceWindows, travelFee, type ServiceWindow, type ZipResult } from "@/lib/serviceArea";
 import { site } from "@/lib/site";
+import type { Lang } from "@/lib/bookingCopy";
 
 type AcuityConfig = {
   owner: string;
@@ -40,26 +41,45 @@ export type Estimate = {
   isFrom: boolean; // add-ons are "from" prices, so the total is a starting price
 };
 
-export function estimate(tier: Tier, cars: number, coverage: Coverage, extras: string[] = []): Estimate {
-  const multi = cars >= 2;
-  const lines: EstimateLine[] = [{ label: `${tier.name} × ${cars}`, amount: tier.price * cars }];
+const esTierNames: Record<string, string> = {
+  "euro-4-cyl": "Euro 4 cilindros",
+  "euro-6-cyl": "Euro 6 cilindros / V6",
+  "euro-v8": "Euro V8",
+  "sprinter-diesel": "Sprinter diésel",
+};
+const esAddOnNames: Record<string, string> = {
+  "Engine & cabin air filters": "Filtros de aire del motor y de la cabina",
+  "Wiper blades": "Plumillas limpiaparabrisas",
+};
 
-  if (multi) lines.push({ label: `Multi-car discount (${usd(discounts.multiVehicle)} × ${cars})`, amount: -discounts.multiVehicle * cars });
+export function estimate(tier: Tier, cars: number, coverage: Coverage, extras: string[] = [], lang: Lang = "en"): Estimate {
+  const es = lang === "es";
+  const multi = cars >= 2;
+  const lines: EstimateLine[] = [{ label: `${es ? esTierNames[tier.id] ?? tier.name : tier.name} × ${cars}`, amount: tier.price * cars }];
+
+  if (multi)
+    lines.push({
+      label: `${es ? "Descuento por varios autos" : "Multi-car discount"} (${usd(discounts.multiVehicle)} × ${cars})`,
+      amount: -discounts.multiVehicle * cars,
+    });
 
   // Add-ons are fitted per car; the price varies by model, so count the starting price.
   const picked = addOns.filter((a) => extras.includes(a.name));
   for (const a of picked) {
-    lines.push({ label: `${a.name} (from ${usd(a.from)}${cars > 1 ? ` × ${cars}` : ""})`, amount: a.from * cars });
+    lines.push({
+      label: `${es ? esAddOnNames[a.name] ?? a.name : a.name} (${es ? "desde" : "from"} ${usd(a.from)}${cars > 1 ? ` × ${cars}` : ""})`,
+      amount: a.from * cars,
+    });
   }
 
   if (coverage.status === "extended") {
     lines.push(
       multi
-        ? { label: "Travel", amount: 0, note: "waived for 2+ cars" }
-        : { label: "Travel (Extended zone)", amount: travelFee.extended },
+        ? { label: es ? "Traslado" : "Travel", amount: 0, note: es ? "sin cargo con 2+ autos" : "waived for 2+ cars" }
+        : { label: es ? "Traslado (zona extendida)" : "Travel (Extended zone)", amount: travelFee.extended },
     );
   } else {
-    lines.push({ label: "Travel", amount: 0, note: "included" });
+    lines.push({ label: es ? "Traslado" : "Travel", amount: 0, note: es ? "incluido" : "included" });
   }
 
   const total = lines.reduce((sum, l) => sum + l.amount, 0);
@@ -70,8 +90,11 @@ export function findTier(id: string | null | undefined): Tier | undefined {
   return tiers.find((t) => t.id === id);
 }
 
-export function windowText(w: ServiceWindow): string {
-  return `${serviceWindows[w].label} (${serviceWindows[w].time})`;
+const esWindowLabel: Record<ServiceWindow, string> = { morning: "Mañana", midday: "Mediodía", afternoon: "Tarde" };
+
+export function windowText(w: ServiceWindow, lang: Lang = "en"): string {
+  const label = lang === "es" ? esWindowLabel[w] : serviceWindows[w].label;
+  return `${label} (${serviceWindows[w].time})`;
 }
 
 type Request = {
@@ -84,7 +107,20 @@ type Request = {
   isFrom: boolean;
 };
 
-export function smsBody({ zip, coverage, tier, cars, addOns: picked, total, isFrom }: Request): string {
+export function smsBody({ zip, coverage, tier, cars, addOns: picked, total, isFrom }: Request, lang: Lang = "en"): string {
+  if (lang === "es") {
+    return [
+      "¡Hola! Quisiera reservar un cambio de aceite.",
+      `Código postal: ${zip} (${coverage.town}) · ${windowText(coverage.window, "es")}`,
+      `Auto: ${esTierNames[tier.id] ?? tier.name}${cars > 1 ? ` × ${cars}` : ""}`,
+      picked.length ? `Adicionales: ${picked.map((p) => esAddOnNames[p] ?? p).join(", ")}` : null,
+      `Estimado: ${isFrom ? "desde " : ""}${usd(total)}`,
+      "Día y hora preferidos: ",
+      "Año / marca / modelo (o VIN): ",
+    ]
+      .filter(Boolean)
+      .join("\n");
+  }
   return [
     "Hi! I'd like to book an oil change.",
     `ZIP: ${zip} (${coverage.town}) · ${windowText(coverage.window)}`,

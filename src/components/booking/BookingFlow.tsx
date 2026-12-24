@@ -1,9 +1,9 @@
 "use client";
 
-import { useEffect, useId, useRef, useState, type ReactNode } from "react";
+import { createContext, useContext, useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { useSearchParams } from "next/navigation";
-import { tiers, addOns, extraOilPerQuart, usd, type Tier } from "@/lib/pricing";
-import { checkZip, travelFee, zoneRadiusMiles } from "@/lib/serviceArea";
+import { tiers, addOns, usd, type Tier } from "@/lib/pricing";
+import { checkZip } from "@/lib/serviceArea";
 import {
   acuity,
   acuityUrl,
@@ -20,6 +20,13 @@ import {
 import { site } from "@/lib/site";
 import WhatsAppIcon from "@/components/WhatsAppIcon";
 import { track } from "@/lib/analytics";
+import { copy, type Lang } from "@/lib/bookingCopy";
+
+const LangContext = createContext<Lang>("en");
+function useT() {
+  const lang = useContext(LangContext);
+  return { t: copy[lang], lang };
+}
 
 type ZipState = { zip: string; coverage: Coverage | null; checked: boolean };
 
@@ -30,7 +37,8 @@ function readZip(value: string): ZipState {
   return { zip, coverage: r.status === "none" ? null : r, checked: true };
 }
 
-export default function BookingFlow() {
+export default function BookingFlow({ lang = "en" }: { lang?: Lang }) {
+  const t = copy[lang];
   const params = useSearchParams();
   const zipId = useId();
   const step2Ref = useRef<HTMLElement>(null);
@@ -66,7 +74,7 @@ export default function BookingFlow() {
     setShowCalendar(false);
     // One event per completed 5-digit ZIP (not per keystroke). No ZIP is sent, only the result.
     if (next.checked && next.zip !== zipState.zip) {
-      track("zip_checked", { result: next.coverage ? next.coverage.status : "outside" });
+      track("zip_checked", { result: next.coverage ? next.coverage.status : "outside", lang });
     }
     // On phones, bring step 2 into view once the ZIP is confirmed.
     if (next.coverage && !zipState.coverage && window.innerWidth < 1024) {
@@ -75,22 +83,23 @@ export default function BookingFlow() {
   }
 
   return (
+    <LangContext.Provider value={lang}>
     <div className="mx-auto max-w-[1360px] px-4 py-10 sm:px-6 lg:px-10 lg:py-16">
       <Progress step={step} />
 
       <div className="mt-8 grid gap-6 lg:mt-10 lg:grid-cols-[minmax(0,1fr)_400px] lg:items-start lg:gap-10">
         <div className="space-y-6">
           {/* Step 1: ZIP */}
-          <StepCard n={1} title="Where's the car?" done={!!coverage}>
+          <StepCard n={1} title={t.step1Title} done={!!coverage}>
             <label htmlFor={zipId} className="block text-sm text-muted">
-              Enter the ZIP code where we&apos;ll service your car.
+              {t.zipLabel}
             </label>
             <input
               id={zipId}
               type="text"
               inputMode="numeric"
               autoComplete="postal-code"
-              placeholder="e.g. 10701"
+              placeholder={t.zipPlaceholder}
               value={zip}
               onChange={(e) => onZip(e.target.value)}
               className="mt-3 block h-14 w-full max-w-xs rounded-xl border border-silver-300 bg-silver-100/60 px-4 text-xl font-semibold tracking-[0.14em] text-navy-900 outline-none transition-colors placeholder:text-base placeholder:font-normal placeholder:tracking-normal placeholder:text-muted focus:border-royal-500 focus:bg-white"
@@ -100,8 +109,8 @@ export default function BookingFlow() {
               {checked && !coverage && (
                 <div className="rounded-xl bg-silver-100 p-4 text-navy-900">
                   <p>
-                    <span className="font-bold">We may cover your area!</span> Call or text us and we&apos;ll confirm
-                    if we can reach you — we&apos;re always looking to expand.
+                    <span className="font-bold">{t.outsideBold}</span>
+                    {t.outsideRest}
                   </p>
                   <ContactButtons className="mt-4" />
                 </div>
@@ -110,35 +119,33 @@ export default function BookingFlow() {
           </StepCard>
 
           {/* Step 2: car & service */}
-          <StepCard n={2} title="Your car & service" done={!!tier} locked={!coverage} sectionRef={step2Ref}>
+          <StepCard n={2} title={t.step2Title} done={!!tier} locked={!coverage} sectionRef={step2Ref}>
             <fieldset disabled={!coverage}>
-              <legend className="text-sm text-muted">Choose the engine size. We confirm it with your VIN.</legend>
+              <legend className="text-sm text-muted">{t.engineLegend}</legend>
               <div className="mt-4 grid gap-3 sm:grid-cols-2">
                 {tiers.map((t) => (
                   <TierOption key={t.id} tier={t} checked={tierId === t.id} onSelect={() => {
                       setTierId(t.id);
-                      track("service_selected", { tier: t.id });
+                      track("service_selected", { tier: t.id, lang });
                     }}
                   />
                 ))}
               </div>
-              <p className="mt-3 text-xs text-muted">
-                Needs more oil than the tier includes? Extra oil is {usd(extraOilPerQuart)}/qt. V10 / V12 by quote.
-              </p>
+              <p className="mt-3 text-xs text-muted">{t.extraOil}</p>
             </fieldset>
 
             <fieldset disabled={!coverage} className="mt-7">
-              <legend className="font-semibold text-navy-900">How many cars?</legend>
-              <p className="mt-1 text-sm text-muted">2+ cars at the same address: $15 off each and no travel fee.</p>
+              <legend className="font-semibold text-navy-900">{t.carsLegend}</legend>
+              <p className="mt-1 text-sm text-muted">{t.carsNote}</p>
               <CarStepper value={cars} onChange={setCars} />
               {cars > 1 && (
-                <p className="mt-2 text-xs text-muted">Different engine sizes? Book the most common one and tell us in your message.</p>
+                <p className="mt-2 text-xs text-muted">{t.carsMixed}</p>
               )}
             </fieldset>
 
             <fieldset disabled={!coverage} className="mt-7">
-              <legend className="font-semibold text-navy-900">Add-ons</legend>
-              <p className="mt-1 text-sm text-muted">Priced for your car and confirmed before we fit anything.</p>
+              <legend className="font-semibold text-navy-900">{t.addOnsLegend}</legend>
+              <p className="mt-1 text-sm text-muted">{t.addOnsNote}</p>
               <div className="mt-3 space-y-2">
                 {addOns.map((a) => {
                   const on = extras.includes(a.name);
@@ -156,10 +163,10 @@ export default function BookingFlow() {
                         className="h-5 w-5 shrink-0 accent-royal-600"
                       />
                       <span className="min-w-0 flex-1">
-                        <span className="block font-semibold text-navy-900">{a.name}</span>
-                        <span className="block text-xs text-muted">{a.note}</span>
+                        <span className="block font-semibold text-navy-900">{t.addOnName(a.name)}</span>
+                        <span className="block text-xs text-muted">{t.addOnNote(a.name, a.note)}</span>
                       </span>
-                      <span className="shrink-0 text-sm font-semibold text-navy-900">{a.price}</span>
+                      <span className="shrink-0 text-sm font-semibold text-navy-900">{lang === "es" ? a.price.replace("From", "Desde") : a.price}</span>
                     </label>
                   );
                 })}
@@ -170,7 +177,7 @@ export default function BookingFlow() {
 
         {/* Step 3: summary & book */}
         <aside className="lg:sticky lg:top-28">
-          <StepCard n={3} title="Pick a time & book" locked={step < 3}>
+          <StepCard n={3} title={t.step3Title} locked={step < 3}>
             {coverage && tier ? (
               <Summary
                 zip={zip}
@@ -180,12 +187,12 @@ export default function BookingFlow() {
                 extras={extras}
                 onPickTime={() => {
                   setShowCalendar(true);
-                  track("calendar_open", { tier: tier.id, cars, zone: coverage.status });
+                  track("calendar_open", { tier: tier.id, cars, zone: coverage.status, lang });
                 }}
               />
             ) : (
               <p className="text-sm text-muted">
-                {coverage ? "Choose your car above to see your price." : "Enter your ZIP code to get started."}
+                {coverage ? t.step3NoTier : t.step3NoZip}
               </p>
             )}
           </StepCard>
@@ -200,18 +207,18 @@ export default function BookingFlow() {
           <section
             ref={scheduleRef}
             id="schedule"
-            aria-label="Choose your appointment time"
+            aria-label={t.sectionLabel}
             className="mt-10 scroll-mt-24"
           >
             <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
-              <p className="text-sm font-semibold text-navy-900">Pick your {windowText(coverage.window)} time</p>
+              <p className="text-sm font-semibold text-navy-900">{t.pickTimeHeading(windowText(coverage.window, lang))}</p>
               <a
                 href={url}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-sm font-semibold text-royal-600 hover:underline"
               >
-                Open booking page in a new tab ↗
+                {t.openNewTab}
               </a>
             </div>
             <CalendarFrame key={url} url={url} />
@@ -219,17 +226,19 @@ export default function BookingFlow() {
         );
       })()}
     </div>
+    </LangContext.Provider>
   );
 }
 
 // The scheduling page can take a few seconds to load; show a message instead of a blank box.
 function CalendarFrame({ url }: { url: string }) {
+  const { t } = useT();
   const [loaded, setLoaded] = useState(false);
   return (
     <div className="relative h-[900px] w-full">
       <iframe
         src={url}
-        title="Schedule your appointment"
+        title={t.frameTitle}
         onLoad={() => setLoaded(true)}
         className="h-full w-full rounded-2xl border border-silver-300/70"
       />
@@ -239,8 +248,8 @@ function CalendarFrame({ url }: { url: string }) {
           className="absolute inset-0 flex flex-col items-center justify-start gap-4 rounded-2xl border border-silver-300/70 bg-white pt-24"
         >
           <span aria-hidden className="h-9 w-9 animate-spin rounded-full border-[3px] border-silver-300 border-t-royal-500" />
-          <p className="font-semibold text-navy-900">Loading available times…</p>
-          <p className="max-w-xs px-4 text-center text-sm text-muted">This can take a few seconds.</p>
+          <p className="font-semibold text-navy-900">{t.loading}</p>
+          <p className="max-w-xs px-4 text-center text-sm text-muted">{t.loadingNote}</p>
         </div>
       )}
     </div>
@@ -248,9 +257,10 @@ function CalendarFrame({ url }: { url: string }) {
 }
 
 function Progress({ step }: { step: number }) {
-  const labels = ["Location", "Car & service", "Time & book"];
+  const { t } = useT();
+  const labels = t.steps;
   return (
-    <ol className="grid grid-cols-3 gap-2" aria-label={`Step ${step} of 3`}>
+    <ol className="grid grid-cols-3 gap-2" aria-label={t.stepOf(step)}>
       {labels.map((label, i) => {
         const n = i + 1;
         const state = n < step ? "done" : n === step ? "current" : "todo";
@@ -311,21 +321,23 @@ function StepCard({
 }
 
 function CoverageNote({ coverage }: { coverage: Coverage }) {
+  const { t, lang } = useT();
   const extended = coverage.status === "extended";
   return (
     <div className="rounded-xl bg-sky-200/25 p-4 text-navy-900">
       <p className="font-bold">
-        ✓ We cover {coverage.town}. {extended ? `+${usd(travelFee.extended)} travel` : "Free travel"}
-        {extended && <span className="font-normal"> (waived for 2+ cars)</span>}
+        {t.coverOk(coverage.town, extended)}
+        {extended && <span className="font-normal">{t.coverWaived}</span>}
       </p>
       <p className="mt-1">
-        <span className="font-semibold">Your service window:</span> {windowText(coverage.window)}, {bookingRules.days}
+        <span className="font-semibold">{t.windowLabel}</span> {windowText(coverage.window, lang)}, {t.days}
       </p>
     </div>
   );
 }
 
 function TierOption({ tier, checked, onSelect }: { tier: Tier; checked: boolean; onSelect: () => void }) {
+  const { t } = useT();
   return (
     <label
       className={`relative flex cursor-pointer flex-col rounded-2xl border p-4 transition-colors has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-royal-500 has-[:focus-visible]:ring-offset-2 ${
@@ -334,10 +346,10 @@ function TierOption({ tier, checked, onSelect }: { tier: Tier; checked: boolean;
     >
       <input type="radio" name="tier" checked={checked} onChange={onSelect} className="sr-only" />
       <span className="flex items-baseline justify-between gap-3">
-        <span className="font-bold text-navy-900">{tier.name}</span>
+        <span className="font-bold text-navy-900">{t.tierName(tier.id, tier.name)}</span>
         <span className="text-lg font-extrabold text-navy-900">{usd(tier.price)}</span>
       </span>
-      <span className="mt-1 text-xs text-muted">Up to {tier.quarts} qt · {tier.fits}</span>
+      <span className="mt-1 text-xs text-muted">{t.upTo(tier.quarts, tier.fits)}</span>
       {checked && (
         <span aria-hidden className="absolute -right-2 -top-2 flex h-6 w-6 items-center justify-center rounded-full bg-royal-600 text-xs text-white">
           ✓
@@ -348,21 +360,22 @@ function TierOption({ tier, checked, onSelect }: { tier: Tier; checked: boolean;
 }
 
 function CarStepper({ value, onChange }: { value: number; onChange: (n: number) => void }) {
+  const { t } = useT();
   const max = bookingRules.maxCarsOnline;
   const btn =
     "flex h-12 w-12 items-center justify-center rounded-xl border border-silver-300 text-xl font-bold text-navy-900 transition-colors hover:border-royal-500 disabled:cursor-not-allowed disabled:opacity-40";
   return (
     <div className="mt-3 flex items-center gap-3">
-      <button type="button" aria-label="Fewer cars" className={btn} disabled={value <= 1} onClick={() => onChange(value - 1)}>
+      <button type="button" aria-label={t.fewer} className={btn} disabled={value <= 1} onClick={() => onChange(value - 1)}>
         −
       </button>
       <output aria-live="polite" className="w-16 text-center text-2xl font-extrabold text-navy-900">
         {value}
       </output>
-      <button type="button" aria-label="More cars" className={btn} disabled={value >= max} onClick={() => onChange(value + 1)}>
+      <button type="button" aria-label={t.more} className={btn} disabled={value >= max} onClick={() => onChange(value + 1)}>
         +
       </button>
-      {value >= max && <span className="text-xs text-muted">More? Call us for a fleet quote.</span>}
+      {value >= max && <span className="text-xs text-muted">{t.fleet}</span>}
     </div>
   );
 }
@@ -382,14 +395,15 @@ function Summary({
   extras: string[];
   onPickTime: () => void;
 }) {
-  const est = estimate(tier, cars, coverage, extras);
-  const body = smsBody({ zip, coverage, tier, cars, addOns: extras, total: est.total, isFrom: est.isFrom });
+  const { t, lang } = useT();
+  const est = estimate(tier, cars, coverage, extras, lang);
+  const body = smsBody({ zip, coverage, tier, cars, addOns: extras, total: est.total, isFrom: est.isFrom }, lang);
 
   return (
     <div>
       <dl className="space-y-1.5 text-sm">
-        <Row label="Location" value={`${coverage.town} ${zip}`} />
-        <Row label="Window" value={windowText(coverage.window)} />
+        <Row label={t.rowLocation} value={`${coverage.town} ${zip}`} />
+        <Row label={t.rowWindow} value={windowText(coverage.window, lang)} />
       </dl>
 
       <dl className="mt-4 space-y-1.5 border-t border-silver-100 pt-4 text-sm">
@@ -405,16 +419,16 @@ function Summary({
           </div>
         ))}
         <div className="flex items-baseline justify-between gap-4 border-t border-silver-100 pt-3">
-          <dt className="font-bold text-navy-900">Estimated total</dt>
+          <dt className="font-bold text-navy-900">{t.total}</dt>
           <dd className="text-2xl font-extrabold tabular-nums text-navy-900">
-            {est.isFrom && <span className="mr-1 text-sm font-semibold text-muted">from</span>}
+            {est.isFrom && <span className="mr-1 text-sm font-semibold text-muted">{t.from}</span>}
             {usd(est.total)}
           </dd>
         </div>
       </dl>
       <p className="mt-1 text-xs text-muted">
-        {est.isFrom && "Add-ons are priced for your car and confirmed before we fit them. "}
-        Plus sales tax. Final price confirmed after a VIN check. Pay after the service: cash, Zelle or card.
+        {est.isFrom && t.addOnPriced}
+        {t.tax}
       </p>
 
       {acuity ? (
@@ -424,7 +438,7 @@ function Summary({
           className="btn-shine mt-5 flex h-13 w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-navy-900 via-navy-800 to-royal-600 font-semibold text-white shadow-xl shadow-royal-600/25"
         >
           <CalendarIcon />
-          Pick your time
+          {t.pickTime}
         </button>
       ) : (
         <a
@@ -432,7 +446,7 @@ function Summary({
           className="btn-shine mt-5 flex h-13 w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-navy-900 via-navy-800 to-royal-600 font-semibold text-white shadow-xl shadow-royal-600/25"
         >
           <CalendarIcon />
-          Book Now
+          {t.bookNow}
         </a>
       )}
       <div className="mt-3 grid grid-cols-2 gap-3">
@@ -449,14 +463,11 @@ function Summary({
           href={site.phoneHref}
           className="flex h-12 items-center justify-center gap-2 rounded-xl border border-navy-900/15 text-sm font-semibold text-navy-900 transition-colors hover:border-royal-500 hover:text-royal-600"
         >
-          Call us
+          {t.callUs}
         </a>
       </div>
       <p className="mt-4 text-xs leading-relaxed text-muted">
-        {acuity
-          ? `Choose a ${windowText(coverage.window)} time in the calendar below. Prefer to chat? WhatsApp opens with these details filled in.`
-          : "Book Now opens a text to us, and WhatsApp opens a chat, with these details filled in. Add your preferred day and time and we'll confirm."}{" "}
-        Same-day bookings need {bookingRules.sameDayNoticeHours} hours&apos; notice.
+        {acuity ? t.chooseTime(windowText(coverage.window, lang)) : t.textNote} {t.sameDay(bookingRules.sameDayNoticeHours)}
       </p>
     </div>
   );
@@ -472,19 +483,20 @@ function Row({ label, value }: { label: string; value: string }) {
 }
 
 function ContactButtons({ className = "" }: { className?: string }) {
+  const { t } = useT();
   return (
     <div className={`flex flex-wrap gap-3 ${className}`}>
       <a
         href={site.phoneHref}
         className="inline-flex h-11 items-center rounded-xl bg-navy-900 px-5 text-sm font-semibold text-white hover:bg-navy-800"
       >
-        Call {site.phoneDisplay}
+        {t.call} {site.phoneDisplay}
       </a>
       <a
         href={site.phoneHref.replace("tel:", "sms:")}
         className="inline-flex h-11 items-center rounded-xl border border-navy-900/15 px-5 text-sm font-semibold text-navy-900 hover:border-royal-500"
       >
-        Text us
+        {t.textUs}
       </a>
       <a
         href={site.whatsappHref}

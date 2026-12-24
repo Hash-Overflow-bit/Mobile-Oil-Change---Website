@@ -11,6 +11,7 @@ const fromPrice = Math.min(...tiers.map((t) => t.price));
 
 export const metadata: Metadata = {
   title: "Book Your Mobile Oil Change | Quick Mobile Euro Lube",
+  alternates: { canonical: "/book", languages: { en: "/book", es: "/es/reservar", "x-default": "/book" } },
   description: `Book a full-synthetic European oil change at your home, office or fleet lot in Westchester. Check your ZIP, pick your car and see your price. From $${fromPrice}.`,
 };
 

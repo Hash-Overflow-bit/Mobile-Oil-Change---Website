@@ -10,8 +10,9 @@ import { CtaBand, Eyebrow, FactStrip, SectionHeading } from "@/components/town/T
 import { tiers, usd } from "@/lib/pricing";
 import { site } from "@/lib/site";
 import { serviceWindows, towns, travelFee, zoneRadiusMiles } from "@/lib/serviceArea";
-import { fromPrice, siteUrl, townPath, townSlug } from "@/lib/seo";
+import { fromPrice, siteUrl, townPath, townPathEs, townSlug } from "@/lib/seo";
 import { townContent } from "@/lib/townContent";
+import { townContentEs } from "@/lib/townContentEs";
 import drivewayPhoto from "@/assets/hero/oil-change-driveway.webp";
 
 type Params = { town: string };
@@ -40,7 +41,12 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   return {
     title,
     description,
-    alternates: { canonical: townPath(town.name) },
+    alternates: {
+      canonical: townPath(town.name),
+      ...(townContentEs[town.name]
+        ? { languages: { en: townPath(town.name), es: townPathEs(town.name), "x-default": townPath(town.name) } }
+        : {}),
+    },
     openGraph: { title, description, url: townPath(town.name), type: "website", images: [{ url: "/opengraph-image", width: 1200, height: 630 }] },
     twitter: { card: "summary_large_image", title, description },
   };
@@ -139,7 +145,7 @@ export default async function TownPage({ params }: { params: Promise<Params> }) 
 
           <div className="mt-8 grid items-center gap-10 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:gap-14">
             <div>
-              <Eyebrow>{core ? "Core zone" : "Extended zone"} · {miles} mi from Yonkers</Eyebrow>
+              <Eyebrow>{core ? "Core zone" : "Extended zone"} · {miles === 0 ? "Our home base" : `${miles} mi from Yonkers`}</Eyebrow>
               <h1 className="mt-4 text-balance text-[clamp(2.5rem,6.2vw,5rem)] font-extrabold leading-[0.98] tracking-[-0.04em] text-navy-900">
                 Oil changes at your door in <span className="text-gradient-blue inline-block">{town.name}.</span>
               </h1>
@@ -161,6 +167,15 @@ export default async function TownPage({ params }: { params: Promise<Params> }) 
                 <a href={site.phoneHref} className="font-semibold text-royal-600 hover:text-navy-900">
                   {site.phoneDisplay}
                 </a>
+                {townContentEs[town.name] && (
+                  <>
+                    {" "}
+                    ·{" "}
+                    <Link href={townPathEs(town.name)} hrefLang="es" lang="es" className="font-medium hover:text-navy-900">
+                      Versión en español
+                    </Link>
+                  </>
+                )}
               </p>
             </div>
 
@@ -188,7 +203,7 @@ export default async function TownPage({ params }: { params: Promise<Params> }) 
         <section aria-label={`Service details for ${town.name}`} className="mx-auto max-w-[1360px] px-4 sm:px-6 lg:px-10">
           <FactStrip
             facts={[
-              { label: "From Yonkers base", value: `${miles} mi`, note: core ? "Core zone" : "Extended zone" },
+              { label: "From Yonkers base", value: miles === 0 ? "Base" : `${miles} mi`, note: core ? "Core zone" : "Extended zone" },
               { label: "Travel fee", value: travelText, note: core ? `Within ${zoneRadiusMiles.core} miles` : "Waived for 2+ cars at one address" },
               { label: "Visit window", value: win.label, note: win.time },
               { label: "Oil change from", value: usd(fromPrice), note: "Flat rate, free wash included" },

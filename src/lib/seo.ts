@@ -13,6 +13,11 @@ export function townPath(name: string): string {
   return `/mobile-oil-change/${townSlug(name)}`;
 }
 
+/** Spanish town page, e.g. /es/cambio-de-aceite/yonkers */
+export function townPathEs(name: string): string {
+  return `/es/cambio-de-aceite/${townSlug(name)}`;
+}
+
 export const fromPrice = Math.min(...tiers.map((t) => t.price));
 
 // LocalBusiness structured data (site-wide). Only facts that are already shown on the site.

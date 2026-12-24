@@ -77,6 +77,13 @@ const sections: LegalSection[] = [
           improve the website.
         </p>
         <p>
+          We also use Google Analytics to understand how the website is used: which pages are viewed, how visitors
+          find us, roughly where they are (city level), what device and browser they use, and which buttons they
+          tap, such as Book Now, call, text or WhatsApp. On the booking page we record, without your name or ZIP
+          code, that a ZIP check was done and whether we cover it, which engine size was chosen and that the
+          calendar was opened.
+        </p>
+        <p>
           The ZIP code checker on our website runs entirely in your browser. The ZIP code you type is not sent to us.
         </p>
       </>
@@ -149,7 +156,8 @@ const sections: LegalSection[] = [
           <li>Text messaging (Twilio);</li>
           <li>WhatsApp (Meta), if you choose to message us there. Those chats are covered by WhatsApp&apos;s own terms and privacy policy;</li>
           <li>Workflow automation that moves booking details between our tools (Zapier);</li>
-          <li>Email, file storage and customer-records software; and</li>
+          <li>Email, file storage and customer-records software;</li>
+          <li>Website analytics (Google Analytics); and</li>
           <li>Website hosting.</li>
         </ul>
         <p>
@@ -183,8 +191,18 @@ const sections: LegalSection[] = [
     content: (
       <>
         <p>
-          Our website does not currently use advertising cookies, tracking pixels or third-party analytics. If we add
-          analytics or advertising tools in the future, we will update this policy first and, where required, ask for
+          Our website uses Google Analytics 4, a web analytics service provided by Google. It sets cookies (such as
+          &ldquo;_ga&rdquo;) in your browser and sends Google information about your visit, such as pages viewed,
+          the buttons you tap, your approximate location, your device and browser, and your IP address. We use this
+          only to measure and improve the website. We do not use it for advertising and we do not run advertising
+          pixels on the site.
+        </p>
+        <p>
+          You can block or delete cookies in your browser settings, or install Google&apos;s{" "}
+          <a href="https://tools.google.com/dlpage/gaoptout" rel="noopener noreferrer">
+            Google Analytics opt-out browser add-on
+          </a>
+          . If we add advertising tools in the future, we will update this policy first and, where required, ask for
           your consent.
         </p>
         <p>
@@ -317,7 +335,7 @@ export default function PrivacyPage() {
             "We never sell your personal information.",
             "We never share your mobile number or text-message consent with anyone for their marketing.",
             "Card payments made online are handled by Square. We never see or store your full card number.",
-            "Our website has no advertising cookies or tracking pixels.",
+            "We use Google Analytics to see how the website is used (pages and button taps, never your name or ZIP code). We run no advertising cookies or pixels.",
             "You can ask to see, correct or delete your information, and reply STOP to end text messages at any time.",
           ]}
           sections={sections}

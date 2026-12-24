@@ -1,5 +1,5 @@
 // Shared facts for the legal pages. Update effectiveDate whenever any policy text changes.
-export const effectiveDate = "November 27, 2026";
+export const effectiveDate = "December 24, 2026";
 
 export type PolicyKey = "terms" | "privacy" | "cancellation";
 

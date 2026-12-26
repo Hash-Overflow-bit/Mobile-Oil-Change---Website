@@ -141,6 +141,11 @@ export default function Pricing() {
           {addOns.map((a) => `${a.name}: ${a.price.toLowerCase()}`).join(" · ")} · Sales tax applies at your service
           location · Larger engines (V10/V12) by quote
         </p>
+        <p className="mt-2 text-center">
+          <Link href="/pricing" className="inline-flex min-h-11 items-center font-semibold text-royal-600 hover:text-navy-900">
+            Full price list, with travel and roadside
+          </Link>
+        </p>
       </div>
     </section>
   );

@@ -10,7 +10,8 @@ const year = new Date().getFullYear();
 
 const companyLinks = [
   { label: "How It Works", href: "/#how-it-works" },
-  { label: "Pricing", href: "/#pricing" },
+  { label: "Pricing", href: "/pricing" },
+  { label: "About", href: "/about" },
   { label: "Roadside", href: "/#roadside" },
   { label: "Service Areas", href: "/#service-area" },
   { label: "Why Us", href: "/#why-trust-us" },

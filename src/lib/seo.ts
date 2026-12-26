@@ -18,6 +18,15 @@ export function townPathEs(name: string): string {
   return `/es/cambio-de-aceite/${townSlug(name)}`;
 }
 
+/** FAQPage structured data. Pass only questions that are visible on the page. */
+export function faqJsonLd(faqs: { q: string; a: string }[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+  };
+}
+
 export const fromPrice = Math.min(...tiers.map((t) => t.price));
 
 // LocalBusiness structured data (site-wide). Only facts that are already shown on the site.
@@ -29,7 +38,7 @@ export const localBusinessJsonLd = {
   legalName: site.legalName,
   url: siteUrl,
   description:
-    "Mobile European oil changes and roadside help (jump-starts, flat tires, fuel, lockouts) across Westchester County, NY.",
+    "Mobile oil change service in Westchester County, NY that works only on European cars: BMW, Mercedes-Benz, Audi, Volkswagen, Porsche and Mercedes Sprinter diesel vans. Also roadside help.",
   telephone: "+19145107716",
   email: site.email,
   priceRange: `$${fromPrice}–$${Math.max(...tiers.map((t) => t.price))}`,

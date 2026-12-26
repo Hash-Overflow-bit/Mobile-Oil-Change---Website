@@ -53,6 +53,9 @@ export default async function ServicePage({ params }: { params: Promise<Params> 
   });
   const from = Math.min(...rows.map((r) => r.tier.price));
   const included = rows[0].tier.included;
+  // One plain sentence that answers "how much is it?" on its own.
+  const priceParts = rows.map((r) => (rows.length === 1 ? `${usd(r.tier.price)} flat` : `${usd(r.tier.price)} for a ${r.tierId === "euro-4-cyl" ? "4-cylinder" : r.tierId === "euro-6-cyl" ? "6-cylinder" : "V8"}`));
+  const priceAnswer = `A mobile ${s.name} oil change in Westchester costs ${priceParts.length > 1 ? `${priceParts.slice(0, -1).join(", ")} and ${priceParts.at(-1)}` : priceParts[0]}, with oil, filter, labor and the service-light reset included.`;
   const url = `${siteUrl}${servicePath(s.slug)}`;
 
   const jsonLd = [
@@ -133,7 +136,8 @@ export default async function ServicePage({ params }: { params: Promise<Params> 
           <div className="mx-auto grid max-w-[1360px] gap-10 px-4 sm:px-6 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-20 lg:px-10">
             <div>
               <SectionHeading id="price-title">Find your {s.name}, see your price</SectionHeading>
-              <p className="mt-5 leading-relaxed text-muted">{s.modelsNote}</p>
+              <p className="mt-5 text-lg font-medium leading-relaxed text-navy-900">{priceAnswer}</p>
+              <p className="mt-4 leading-relaxed text-muted">{s.modelsNote}</p>
               <p className="mt-4 leading-relaxed text-muted">
                 Travel is free within {zoneRadiusMiles.core} miles of Yonkers and ${travelFee.extended} for {zoneRadiusMiles.core} to{" "}
                 {zoneRadiusMiles.extended} miles. Two or more cars at one address: ${discounts.multiVehicle} off each and no travel fee. Sales

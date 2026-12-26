@@ -10,7 +10,7 @@ import { CtaBand, Eyebrow, FactStrip, SectionHeading } from "@/components/town/T
 import { tiers, usd } from "@/lib/pricing";
 import { site } from "@/lib/site";
 import { serviceWindows, towns, travelFee, zoneRadiusMiles } from "@/lib/serviceArea";
-import { fromPrice, siteUrl, townPath, townPathEs, townSlug } from "@/lib/seo";
+import { faqJsonLd, fromPrice, siteUrl, townPath, townPathEs, townSlug } from "@/lib/seo";
 import { carServices, roadsidePath, servicePath } from "@/lib/services";
 import { townContent } from "@/lib/townContent";
 import { townContentEs } from "@/lib/townContentEs";
@@ -102,7 +102,7 @@ export default async function TownPage({ params }: { params: Promise<Params> }) 
     },
   ];
 
-  const jsonLd = {
+  const serviceJsonLd = {
     "@context": "https://schema.org",
     "@type": "Service",
     name: `Mobile oil change in ${town.name}, NY`,
@@ -112,6 +112,7 @@ export default async function TownPage({ params }: { params: Promise<Params> }) 
     areaServed: { "@type": "City", name: `${town.name}, NY` },
     offers: tiers.map((t) => ({ "@type": "Offer", name: t.name, price: t.price, priceCurrency: "USD" })),
   };
+  const jsonLd = [serviceJsonLd, faqJsonLd(faqs)];
 
   return (
     <>
@@ -151,7 +152,7 @@ export default async function TownPage({ params }: { params: Promise<Params> }) 
                 Oil changes at your door in <span className="text-gradient-blue inline-block">{town.name}.</span>
               </h1>
               <p className="mt-6 max-w-xl text-base leading-relaxed text-muted sm:text-lg">
-                We bring OEM-spec full-synthetic oil to your {town.name} driveway, office or fleet lot, with a free
+                {site.name} brings OEM-spec full-synthetic oil to your {town.name} driveway, office or fleet lot, with a free
                 waterless wash. From {usd(fromPrice)}, {core ? "with free travel" : `with $${travelFee.extended} travel`}.
               </p>
               <div className="mt-8 flex flex-wrap items-center gap-3 sm:gap-4">

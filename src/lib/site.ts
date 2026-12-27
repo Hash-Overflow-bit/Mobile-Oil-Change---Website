@@ -25,6 +25,6 @@ export const site = {
     { label: "Roadside", href: "/#roadside" },
     { label: "Service Areas", href: "/#service-area" },
     { label: "Why Us", href: "/#why-trust-us" },
-    { label: "Contact", href: "/#contact" },
+    { label: "Contact", href: "/contact" },
   ],
 } as const;

@@ -5,7 +5,9 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { site } from "@/lib/site";
 
-const sectionIds = site.nav.map((item) => item.href.split("#")[1]);
+// "/#pricing" -> "pricing". Contact has its own page, but on the homepage it still lights up at the footer (id="contact").
+const sectionId = (href: string) => href.split("#")[1] ?? href.slice(1);
+const sectionIds = site.nav.map((item) => sectionId(item.href));
 
 // Which homepage section is under the header right now ("scroll spy").
 // Cheap: one passive scroll listener, at most one layout read per animation frame.
@@ -60,7 +62,7 @@ export default function NavLinks({ variant }: { variant: "desktop" | "mobile" })
       }
     >
       {site.nav.map((item) => {
-        const isActive = active === item.href.split("#")[1];
+        const isActive = active === sectionId(item.href) || pathname === item.href;
         return (
           <li key={item.href}>
             <Link

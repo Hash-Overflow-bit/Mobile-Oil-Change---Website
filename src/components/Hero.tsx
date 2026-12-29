@@ -108,7 +108,7 @@ export default function Hero() {
       <div className="relative">
         <h1 className="whitespace-nowrap text-[clamp(2rem,10.5vw,7rem)] font-extrabold uppercase leading-[0.92] tracking-[-0.045em] text-navy-900">
           <span className="mb-4 block whitespace-normal text-[clamp(0.95rem,2.2vw,1.35rem)] font-semibold normal-case leading-snug tracking-normal text-royal-600 sm:mb-5">
-            Mobile service for European cars in Westchester, NY
+            Mobile oil change for European cars in Westchester, NY
           </span>{" "}
           <span className="block">Oil Changes</span>{" "}
           <span className="block text-right">

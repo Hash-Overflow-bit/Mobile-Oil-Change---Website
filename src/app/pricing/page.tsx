@@ -15,7 +15,7 @@ import { site } from "@/lib/site";
 
 const path = "/pricing";
 const [four, six, v8, sprinter] = tiers;
-const title = `Mobile Oil Change Prices in Westchester, NY | From ${usd(four.price)}`;
+const title = `Mobile Oil Change Cost in Westchester, NY | From ${usd(four.price)}`;
 const description = `European oil change at your door: ${usd(four.price)} 4-cylinder, ${usd(six.price)} 6-cylinder, ${usd(v8.price)} V8, ${usd(sprinter.price)} Sprinter diesel. Oil, filter and labor included.`;
 
 export const metadata: Metadata = {
@@ -36,6 +36,10 @@ const faqs = [
     a: `${usd(four.price)} for a 4-cylinder Mercedes such as the C300, ${usd(six.price)} for a 6-cylinder such as the E450, and ${usd(v8.price)} for a V8 such as the GLE 580. Sprinter diesel vans are ${usd(sprinter.price)}.`,
   },
   {
+    q: "Why is a European oil change more expensive?",
+    a: "The engine needs full-synthetic oil that meets the car maker's own approval, not just any synthetic, and it often holds more oil than a small domestic or Japanese engine. The filter also has to match the engine.",
+  },
+  {
     q: "Is there a travel fee?",
     a: `Not within ${zoneRadiusMiles.core} miles of our Yonkers base. From ${zoneRadiusMiles.core} to ${zoneRadiusMiles.extended} miles it is ${usd(travelFee.extended)}, and we waive it when we service two or more vehicles at one address.`,
   },
@@ -50,6 +54,21 @@ const faqs = [
   {
     q: "Is tax included?",
     a: "No. New York State and local sales tax is added where it applies, based on where we service the car.",
+  },
+];
+
+const costFactors = [
+  {
+    t: "How much oil the engine holds",
+    d: `This is the main reason our prices step up. The 4-cylinder price covers up to ${four.quarts} quarts, the 6-cylinder up to ${six.quarts}, the V8 up to ${v8.quarts} and the Sprinter diesel up to ${sprinter.quarts}.`,
+  },
+  {
+    t: "The approval the oil has to meet",
+    d: "Each maker sets its own oil standard, such as BMW Longlife or Mercedes-Benz MB approvals. A bottle marked only \"full synthetic\" may not meet it. We match the oil to your car.",
+  },
+  {
+    t: "What the quote leaves out",
+    d: "Some low starting prices are for labor only, or for a small amount of basic oil. When you compare, ask if the oil, filter, service-light reset, travel and disposal are included. Ours covers all of these within the free travel zone.",
   },
 ];
 
@@ -172,6 +191,20 @@ export default function PricingPage() {
                 </ul>
               </div>
             </div>
+          </div>
+        </section>
+
+        <section aria-labelledby="why-title" className="mx-auto max-w-[1360px] px-4 pt-16 sm:px-6 lg:px-10 lg:pt-24">
+          <div className="grid gap-8 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-20">
+            <SectionHeading id="why-title">What sets the cost of a European oil change</SectionHeading>
+            <dl className="divide-y divide-silver-100 border-y border-silver-100">
+              {costFactors.map((c) => (
+                <div key={c.t} className="py-5">
+                  <dt className="text-lg font-bold text-navy-900">{c.t}</dt>
+                  <dd className="mt-1.5 max-w-2xl leading-relaxed text-muted">{c.d}</dd>
+                </div>
+              ))}
+            </dl>
           </div>
         </section>
 

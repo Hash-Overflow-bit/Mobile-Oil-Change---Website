@@ -6,9 +6,9 @@ import { townContentEs } from "@/lib/townContentEs";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   // Date the page content last changed. Update when copy or prices change.
-  const now = new Date("2026-12-26");
+  const now = new Date("2026-12-29");
   const contactAdded = new Date("2026-12-27");
-  const unchanged = new Date("2026-12-24"); // Spanish, booking and legal pages
+  const unchanged = new Date("2026-12-24"); // Spanish home, booking and legal pages
   return [
     { url: siteUrl, lastModified: now, changeFrequency: "monthly", priority: 1 },
     { url: `${siteUrl}/es`, lastModified: unchanged, changeFrequency: "monthly", priority: 0.9 },
@@ -18,7 +18,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       .filter((t) => townContentEs[t.name])
       .map((t) => ({
         url: `${siteUrl}${townPathEs(t.name)}`,
-        lastModified: unchanged,
+        lastModified: now,
         changeFrequency: "monthly" as const,
         priority: 0.7,
       })),

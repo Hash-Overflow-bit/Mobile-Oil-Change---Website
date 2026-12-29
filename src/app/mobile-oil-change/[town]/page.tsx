@@ -10,7 +10,7 @@ import { CtaBand, Eyebrow, FactStrip, SectionHeading } from "@/components/town/T
 import { tiers, usd } from "@/lib/pricing";
 import { site } from "@/lib/site";
 import { serviceWindows, towns, travelFee, zoneRadiusMiles } from "@/lib/serviceArea";
-import { faqJsonLd, fromPrice, siteUrl, townPath, townPathEs, townSlug } from "@/lib/seo";
+import { breadcrumbJsonLd, faqJsonLd, fromPrice, siteUrl, townPath, townPathEs, townSlug } from "@/lib/seo";
 import { carServices, roadsidePath, servicePath } from "@/lib/services";
 import { townContent } from "@/lib/townContent";
 import { townContentEs } from "@/lib/townContentEs";
@@ -112,7 +112,14 @@ export default async function TownPage({ params }: { params: Promise<Params> }) 
     areaServed: { "@type": "City", name: `${town.name}, NY` },
     offers: tiers.map((t) => ({ "@type": "Offer", name: t.name, price: t.price, priceCurrency: "USD" })),
   };
-  const jsonLd = [serviceJsonLd, faqJsonLd(faqs)];
+  const jsonLd = [
+    serviceJsonLd,
+    faqJsonLd(faqs),
+    breadcrumbJsonLd([
+      { name: "Service areas", path: "/mobile-oil-change" },
+      { name: town.name, path: townPath(town.name) },
+    ]),
+  ];
 
   return (
     <>
@@ -149,7 +156,7 @@ export default async function TownPage({ params }: { params: Promise<Params> }) 
             <div>
               <Eyebrow>{core ? "Core zone" : "Extended zone"} · {miles === 0 ? "Our home base" : `${miles} mi from Yonkers`}</Eyebrow>
               <h1 className="mt-4 text-balance text-[clamp(2.5rem,6.2vw,5rem)] font-extrabold leading-[0.98] tracking-[-0.04em] text-navy-900">
-                Oil changes at your door in <span className="text-gradient-blue inline-block">{town.name}.</span>
+                Mobile oil change in <span className="text-gradient-blue inline-block pb-[0.12em]">{town.name}, NY</span>
               </h1>
               <p className="mt-6 max-w-xl text-base leading-relaxed text-muted sm:text-lg">
                 {site.name} brings OEM-spec full-synthetic oil to your {town.name} driveway, office or fleet lot, with a free

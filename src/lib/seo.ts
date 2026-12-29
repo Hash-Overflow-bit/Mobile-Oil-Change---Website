@@ -27,6 +27,20 @@ export function faqJsonLd(faqs: { q: string; a: string }[]) {
   };
 }
 
+/** BreadcrumbList structured data. Mirrors the breadcrumb shown on the page; Home is added first. */
+export function breadcrumbJsonLd(items: { name: string; path: string }[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [{ name: "Home", path: "" }, ...items].map((i, n) => ({
+      "@type": "ListItem",
+      position: n + 1,
+      name: i.name,
+      item: `${siteUrl}${i.path}`,
+    })),
+  };
+}
+
 export const fromPrice = Math.min(...tiers.map((t) => t.price));
 
 // LocalBusiness structured data (site-wide). Only facts that are already shown on the site.

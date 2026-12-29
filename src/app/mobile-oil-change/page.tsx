@@ -8,7 +8,7 @@ import { CtaBand, Eyebrow, SectionHeading } from "@/components/town/TownBits";
 import { usd } from "@/lib/pricing";
 import { site } from "@/lib/site";
 import { serviceWindows, towns, travelFee, zoneRadiusMiles, type ServiceWindow } from "@/lib/serviceArea";
-import { fromPrice, townPath } from "@/lib/seo";
+import { breadcrumbJsonLd, fromPrice, townPath } from "@/lib/seo";
 
 export const metadata: Metadata = {
   title: "Mobile Oil Change Service Areas in Westchester | Quick Mobile Euro Lube",
@@ -29,6 +29,12 @@ export default function ServiceAreasPage() {
     <>
       <SiteHeader />
       <main>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(breadcrumbJsonLd([{ name: "Service areas", path: "/mobile-oil-change" }])).replace(/</g, "\\u003c"),
+          }}
+        />
         <section className="mx-auto max-w-[1360px] px-4 pb-14 pt-8 sm:px-6 lg:px-10 lg:pb-20 lg:pt-12">
           <nav aria-label="Breadcrumb" className="text-sm text-muted">
             <ol className="flex items-center gap-2">
@@ -48,7 +54,7 @@ export default function ServiceAreasPage() {
             <div>
               <Eyebrow>Service areas</Eyebrow>
               <h1 className="mt-4 text-balance text-[clamp(2.5rem,6.2vw,5rem)] font-extrabold leading-[0.98] tracking-[-0.04em] text-navy-900">
-                Every town <span className="text-gradient-blue inline-block">we come to.</span>
+                Mobile oil change <span className="text-gradient-blue inline-block pb-[0.12em]">across Westchester</span>
               </h1>
               <p className="mt-6 max-w-xl text-base leading-relaxed text-muted sm:text-lg">
                 {towns.length} towns across Westchester, all within {zoneRadiusMiles.extended} miles of our Yonkers base.{" "}

@@ -139,7 +139,7 @@ export default async function SpanishTownPage({ params }: { params: Promise<Para
                 {core ? "Zona principal" : "Zona extendida"} · {miles === 0 ? "Nuestra base" : `a ${miles} mi de Yonkers`}
               </Eyebrow>
               <h1 className="mt-4 text-balance text-[clamp(2.25rem,5.6vw,4.5rem)] font-extrabold leading-[1] tracking-[-0.04em] text-navy-900">
-                Cambio de aceite a su puerta en <span className="text-gradient-blue inline-block">{town.name}.</span>
+                Cambio de aceite a domicilio en <span className="text-gradient-blue inline-block">{town.name}.</span>
               </h1>
               <p className="mt-6 max-w-xl text-base leading-relaxed text-muted sm:text-lg">
                 Llevamos aceite sintético con especificación del fabricante a su casa, oficina o flotilla en {town.name}, con lavado sin

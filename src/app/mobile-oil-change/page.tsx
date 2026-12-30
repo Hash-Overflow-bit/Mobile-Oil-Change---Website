@@ -11,7 +11,7 @@ import { serviceWindows, towns, travelFee, zoneRadiusMiles, type ServiceWindow }
 import { breadcrumbJsonLd, fromPrice, townPath } from "@/lib/seo";
 
 export const metadata: Metadata = {
-  title: "Mobile Oil Change Service Areas in Westchester | Quick Mobile Euro Lube",
+  title: "Westchester Mobile Oil Change Areas | Quick Mobile Euro Lube",
   description: `Mobile oil change in ${towns.length} Westchester towns, from Yonkers to Croton-on-Hudson. Free travel within ${zoneRadiusMiles.core} miles. Find your town and book.`,
   alternates: { canonical: "/mobile-oil-change" },
 };

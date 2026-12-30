@@ -7,8 +7,8 @@ import BookingFlow from "@/components/booking/BookingFlow";
 import { fromPrice } from "@/lib/seo";
 import { site } from "@/lib/site";
 
-const title = "Reserve su cambio de aceite a domicilio | Quick Mobile Euro Lube";
-const description = `Reserve un cambio de aceite sintético para su auto europeo en su casa, oficina o flotilla en Westchester. Revise su código postal, elija su auto y vea su precio. Desde $${fromPrice}.`;
+const title = "Reserve su cambio de aceite | Quick Mobile Euro Lube";
+const description = `Reserve un cambio de aceite sintético a domicilio para su auto europeo en Westchester. Elija su auto, vea el precio y reserve. Desde $${fromPrice}.`;
 
 export const metadata: Metadata = {
   title,

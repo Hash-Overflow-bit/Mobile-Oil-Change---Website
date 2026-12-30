@@ -8,7 +8,7 @@ import { towns, travelFee, zoneRadiusMiles } from "@/lib/serviceArea";
 import { fromPrice, siteUrl, townPath, townPathEs } from "@/lib/seo";
 import { townContentEs } from "@/lib/townContentEs";
 
-const title = "Cambio de aceite a domicilio Westchester | Quick Mobile Euro Lube";
+const title = "Cambio de aceite a domicilio | Quick Mobile Euro Lube";
 const description = `Cambio de aceite sintético a domicilio para BMW, Mercedes, Audi, VW y Porsche en Westchester. Lavado gratis, desde $${fromPrice}. Pague después.`;
 
 export const metadata: Metadata = {

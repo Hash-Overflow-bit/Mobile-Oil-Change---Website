@@ -8,7 +8,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // Date the page content last changed. Update when copy or prices change.
   const now = new Date("2026-12-29");
   const contactAdded = new Date("2026-12-27");
-  const bmwUpdated = new Date("2027-01-02"); // BMW cost section
+  const costAdded = new Date("2027-01-02"); // BMW and Mercedes cost sections
+  const costPages = [servicePath("bmw-oil-change"), servicePath("mercedes-oil-change")];
   const unchanged = new Date("2026-12-24"); // Spanish home, booking and legal pages
   return [
     { url: siteUrl, lastModified: now, changeFrequency: "monthly", priority: 1 },
@@ -32,7 +33,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     })),
     ...["/pricing", "/about", ...carServices.map((s) => servicePath(s.slug)), roadsidePath].map((path) => ({
       url: `${siteUrl}${path}`,
-      lastModified: path === servicePath("bmw-oil-change") ? bmwUpdated : now,
+      lastModified: costPages.includes(path) ? costAdded : now,
       changeFrequency: "monthly" as const,
       priority: 0.9,
     })),

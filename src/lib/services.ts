@@ -87,9 +87,9 @@ export const carServices: CarService[] = [
   {
     slug: "mercedes-oil-change",
     name: "Mercedes-Benz",
-    title: "Mobile Mercedes Oil Change in Westchester | From $185",
+    title: "Mobile Mercedes Oil Change Cost, Westchester | From $185",
     metaDescription:
-      "Mercedes-Benz oil change at your home or office in Westchester, NY. MB-approved synthetic oil, OEM-spec filter, reset and free wash. From $185.",
+      "Mercedes oil change cost at your door in Westchester: $185 4-cylinder, $235 6-cylinder, $285 V8, $320 Sprinter. MB-approved oil and filter included.",
     h1: ["Mercedes oil changes,", "at your door."],
     lead: "MB-approved full-synthetic oil, the correct filter and a service-light reset, done where your Mercedes is parked. You see the price before you book and pay after the job.",
     photo: "pouring",
@@ -111,7 +111,26 @@ export const carServices: CarService[] = [
       { title: "When it is due", body: "Most Mercedes cars ask for service about every 10,000 miles or once a year, whichever comes first. The dash shows the countdown." },
       { title: "Two cars at home?", body: "Book them together. Each one is $15 off and there is no travel fee." },
     ],
+    cost: {
+      title: "What a Mercedes oil change costs in total",
+      intro: "Common visits, with travel and discounts already worked out. Sales tax is added on top.",
+      examples: [
+        { label: "C300 or GLC 300", where: `Within ${zoneRadiusMiles.core} miles of Yonkers`, tierIds: ["euro-4-cyl"] },
+        { label: "GLE 450 or E450", where: `Within ${zoneRadiusMiles.core} miles of Yonkers`, tierIds: ["euro-6-cyl"] },
+        { label: "GLE 450 or E450", where: `${zoneRadiusMiles.core} to ${zoneRadiusMiles.extended} miles from Yonkers`, tierIds: ["euro-6-cyl"], extendedTravel: true },
+        { label: "C300 and GLE 450 together", where: "Same driveway, any town we cover", tierIds: ["euro-4-cyl", "euro-6-cyl"], extendedTravel: true },
+        { label: "Sprinter diesel van", where: `Within ${zoneRadiusMiles.core} miles of Yonkers`, tierIds: ["sprinter-diesel"] },
+      ],
+      factors: [
+        { title: "Engine size", body: "This is the biggest part. A 4-cylinder price covers up to 6 quarts, a 6-cylinder up to 8 and a V8 up to 10. A Sprinter diesel takes up to 13." },
+        { title: "The MB sheet number", body: "Your engine needs oil approved under the right Mercedes sheet. It costs more than ordinary synthetic, and it is already in our price." },
+        { title: "Oil change or full service", body: "A dealer quote for Service A or B can include more than oil, so it is not a like-for-like price. Ask what is on the list, and whether tax is in it." },
+      ],
+    },
     faqs: [
+      { q: "Can you get a Mercedes oil change anywhere?", a: "You do not have to go to a Mercedes dealer. Any shop or mobile service can do it if they use oil with the right MB approval and the correct filter. Keep the record of the work in case you ever need it for the warranty." },
+      { q: "How much is an oil change for a Mercedes C300?", a: "$185 for a C300 with the 4-cylinder engine. Oil, filter, labor and the service reset are included. Sales tax is extra, and so is travel beyond our free zone." },
+      { q: "How much is an oil change for a Mercedes GLE?", a: "$235 for a GLE 450 with the 6-cylinder engine and $285 for a GLE 580 with the V8. We confirm the engine by VIN before we come." },
       { q: "Is this the same as Mercedes Service A?", a: "It covers the main part: oil, filter, reset and a visual inspection. The exact Service A checklist depends on your model and year, so check your manual if you need every item on it." },
       { q: "Do you work on AMG models?", a: "Yes for V8 models such as the AMG C63 at our V8 price. For other AMG engines, call with your VIN and we will confirm the price first." },
       { q: "Do you service Mercedes Sprinter vans?", a: "Yes. Sprinter diesels have their own flat price because they take more oil and a different approval. See our Sprinter page." },

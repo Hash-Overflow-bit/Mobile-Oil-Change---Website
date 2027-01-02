@@ -41,6 +41,21 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   };
 }
 
+/** Visit total before tax. Two or more cars: a discount on each and no travel fee. */
+function visitTotal(tierIds: string[], extendedTravel = false) {
+  const prices = tierIds.map((id) => {
+    const tier = tiers.find((t) => t.id === id);
+    if (!tier) throw new Error(`Unknown tier ${id}`);
+    return tier.price;
+  });
+  const base = prices.reduce((a, b) => a + b, 0);
+  if (prices.length > 1) {
+    const off = discounts.multiVehicle * prices.length;
+    return { total: base - off, sum: `${prices.map(usd).join(" + ")} − ${usd(off)}` };
+  }
+  return extendedTravel ? { total: base + travelFee.extended, sum: `${usd(base)} + ${usd(travelFee.extended)} travel` } : { total: base, sum: "" };
+}
+
 export default async function ServicePage({ params }: { params: Promise<Params> }) {
   const { service: slug } = await params;
   const s = carServices.find((x) => x.slug === slug);
@@ -174,6 +189,47 @@ export default async function ServicePage({ params }: { params: Promise<Params> 
             </div>
           </div>
         </section>
+
+        {/* Worked totals */}
+        {s.cost && (
+          <section aria-labelledby="cost-title" className="mx-auto max-w-[1360px] px-4 pt-20 sm:px-6 lg:px-10 lg:pt-28">
+            <SectionHeading id="cost-title">{s.cost.title}</SectionHeading>
+            <p className="mt-5 max-w-2xl leading-relaxed text-muted sm:text-lg">{s.cost.intro}</p>
+            <div className="mt-10 grid gap-12 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)] lg:gap-20">
+              <dl className="divide-y divide-silver-100 self-start border-y border-silver-100">
+                {s.cost.examples.map((e) => {
+                  const { total, sum } = visitTotal(e.tierIds, e.extendedTravel);
+                  return (
+                    <div key={e.label + e.where} className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-6 py-5">
+                      <dt>
+                        <span className="block text-lg font-bold text-navy-900">{e.label}</span>
+                        <span className="mt-1 block leading-relaxed text-muted">{e.where}</span>
+                      </dt>
+                      <dd className="text-right">
+                        <span className="block text-2xl font-extrabold tracking-tight text-navy-900">{usd(total)}</span>
+                        {sum && <span className="mt-1 block text-sm text-muted">{sum}</span>}
+                      </dd>
+                    </div>
+                  );
+                })}
+              </dl>
+              <div>
+                <h3 className="text-lg font-bold text-navy-900">What changes the price</h3>
+                <dl className="mt-4 space-y-5">
+                  {s.cost.factors.map((f) => (
+                    <div key={f.title}>
+                      <dt className="font-semibold text-navy-900">{f.title}</dt>
+                      <dd className="mt-1 leading-relaxed text-muted">{f.body}</dd>
+                    </div>
+                  ))}
+                </dl>
+                <Link href="/pricing" className="mt-4 inline-flex min-h-11 items-center font-semibold text-royal-600 hover:text-navy-900">
+                  See all prices
+                </Link>
+              </div>
+            </div>
+          </section>
+        )}
 
         {/* Oil spec */}
         <section aria-labelledby="spec-title" className="mx-auto max-w-[1360px] px-4 py-20 sm:px-6 lg:px-10 lg:py-28">

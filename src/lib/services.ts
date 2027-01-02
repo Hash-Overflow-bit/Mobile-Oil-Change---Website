@@ -3,6 +3,8 @@
 // Oil approvals are examples of what each maker publishes; the exact one is confirmed by VIN before the visit.
 // The roadside page has its own route (/services/roadside-assistance).
 
+import { zoneRadiusMiles } from "@/lib/serviceArea";
+
 export type CarService = {
   slug: string;
   /** Short name used in links and headings, e.g. "BMW". */
@@ -21,15 +23,22 @@ export type CarService = {
   approvals: string[];
   tips: { title: string; body: string }[];
   faqs: { q: string; a: string }[];
+  /** Optional cost section: worked totals (computed from pricing.ts) and what moves the price. */
+  cost?: {
+    title: string;
+    intro: string;
+    examples: { label: string; where: string; tierIds: string[]; extendedTravel?: boolean }[];
+    factors: { title: string; body: string }[];
+  };
 };
 
 export const carServices: CarService[] = [
   {
     slug: "bmw-oil-change",
     name: "BMW",
-    title: "Mobile BMW Oil Change in Westchester, NY | From $185",
+    title: "Mobile BMW Oil Change Cost, Westchester NY | From $185",
     metaDescription:
-      "BMW oil change at your home or office in Westchester. BMW-approved full-synthetic oil, OEM-spec filter, service reset and free wash. From $185.",
+      "BMW oil change cost at your door in Westchester: $185 4-cylinder, $235 6-cylinder, $285 V8. BMW-approved oil, filter, labor and reset included.",
     h1: ["BMW oil changes,", "in your driveway."],
     lead: "Skip the dealer waiting room. We bring BMW-approved synthetic oil and the right filter to your home, office or fleet lot, and reset the service reminder before we leave.",
     photo: "engineBay",
@@ -51,7 +60,25 @@ export const carServices: CarService[] = [
       { title: "When it is due", body: "BMW's service display counts down for you, usually up to 10,000 miles or 12 months. Short trips and city driving are a good reason to go sooner." },
       { title: "The reset", body: "The oil service reminder stays on until it is reset. That is part of the visit, not an extra." },
     ],
+    cost: {
+      title: "What a BMW oil change costs in total",
+      intro: "Four common visits, with travel and discounts already worked out. Sales tax is added on top.",
+      examples: [
+        { label: "330i or X3 30i", where: `Within ${zoneRadiusMiles.core} miles of Yonkers`, tierIds: ["euro-4-cyl"] },
+        { label: "X5 40i or M340i", where: `Within ${zoneRadiusMiles.core} miles of Yonkers`, tierIds: ["euro-6-cyl"] },
+        { label: "X5 40i or M340i", where: `${zoneRadiusMiles.core} to ${zoneRadiusMiles.extended} miles from Yonkers`, tierIds: ["euro-6-cyl"], extendedTravel: true },
+        { label: "330i and X5 40i together", where: "Same driveway, any town we cover", tierIds: ["euro-4-cyl", "euro-6-cyl"], extendedTravel: true },
+      ],
+      factors: [
+        { title: "Engine size", body: "This is the biggest part. A 4-cylinder price covers up to 6 quarts, a 6-cylinder up to 8 and a V8 up to 10." },
+        { title: "The oil approval", body: "Your BMW needs oil with the right Longlife rating. It costs more than ordinary synthetic, and it is already in our price." },
+        { title: "Dealer or shop quotes", body: "Prices vary, and some dealers run specials below ours. Check that the quote covers your engine, all the oil it needs, the filter and the tax. Then count the drive and the wait." },
+      ],
+    },
     faqs: [
+      { q: "How much is an oil change for a BMW X5?", a: "$235 for an X5 40i with the 6-cylinder engine and $285 for an X5 M60i with the V8. Oil, filter, labor and the service reset are included. Sales tax is extra, and so is travel beyond our free zone." },
+      { q: "How much is an oil change for a BMW 3 Series?", a: "$185 for a 330i, which has a 4-cylinder engine, and $235 for an M340i, which has a 6-cylinder. A full M3 is priced by quote." },
+      { q: "How often does a BMW need an oil change?", a: "Follow the service display in the car. It is usually up to 10,000 miles or 12 months, whichever comes first. Many owners go sooner if they mostly make short trips." },
       { q: "Will a mobile oil change affect my BMW warranty?", a: "No. Under the Magnuson-Moss Act you can have maintenance done outside the dealer. What matters is the correct oil and filter, and a record of the work. You get a digital service record after each visit." },
       { q: "Do you service BMW M cars?", a: "M Performance models such as the M340i are flat-rate. For full M cars, call us with your VIN and we will quote the oil and the amount it needs." },
       { q: "Can you replace a BMW battery too?", a: "Yes. We fit AGM batteries on-site and register the new battery to the car, which BMWs need. It is on our roadside price list." },
